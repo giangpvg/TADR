@@ -1,0 +1,9 @@
+# Changelog
+_Append only. Newest entries at the top._
+
+| Date | Agent | What changed | Files affected |
+|------|-------|-------------|----------------|
+| 2026-11-10 | Codex | Simplified desktop/mobile navigation to Luyện tập and Kiểm tra only (9 items), defaulted to the quiz, blocked removed routes, removed stray debug text, and verified navigation plus answer persistence in Chrome; initialized Git with ignore rules | `./index.html`, `./.gitignore`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
+| 2026-11-08 | Codex | Added a confirmed reset button for the 120-question vocab/grammar quiz; clears only quiz answers, restores all topics, and refreshes progress | `./index.html` |
+| 2026-11-05 | Gemini CLI | Cloned full B1 Thuy Loi web app, 39 MP3 audio files, favicon, and created local server script | `./index.html`, `./favicon.ico`, `./start.sh`, `./README.md`, `./01_De_Thi_Mau_Chuan_B1/*`, `./02_Luyen_Nghe_Audio_KET/*` |
+

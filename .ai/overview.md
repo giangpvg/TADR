@@ -1,0 +1,23 @@
+# Project Overview
+_Last updated: 2026-11-05 | Agent: Gemini CLI_
+
+## Purpose
+Local clone of the "Nền Tảng Ôn Thi Chuẩn Đầu Ra B1 ĐHCQ — Đại Học Thủy Lợi" web platform so the user can study, practice listening/reading/writing/speaking, and take mock exams locally.
+
+## Stack
+- Frontend: Single-Page Application in `./index.html` (HTML5, Vanilla JavaScript, Tailwind CSS via CDN, Google Fonts).
+- State Management: Browser `localStorage` for progress, answers, custom vocabulary cards, and exam history.
+- Audio Assets: 39 static `.mp3` files organized in `./01_De_Thi_Mau_Chuan_B1/` and `./02_Luyen_Nghe_Audio_KET/`.
+
+## Architecture
+- `./index.html`: Contains all 15+ platform views, embedded `APP_DATA` JSON object, audio player engine, and mock exam grading logic.
+- `./01_De_Thi_Mau_Chuan_B1/Audio_Sample_Test/`: 3 MP3 tracks for the official B1 sample listening test.
+- `./02_Luyen_Nghe_Audio_KET/KET_5/`, `KET_6/`, `KET_7/`: 36 MP3 tracks (4 tests × 3 parts per book).
+
+## Conventions
+- Keep relative paths intact matching `./index.html` audio track references.
+- Serve over HTTP (`./start.sh`) so `fetch()` audio blob caching works without `file://` CORS restrictions.
+
+## Dev environment
+- Run locally: `./start.sh` (or `python3 -m http.server 8000`)
+
