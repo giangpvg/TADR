@@ -33,3 +33,7 @@ Clone the entire website `https://b1-thuyloi-new.dingschoolz.workers.dev/` inclu
 - Removed stray debug text above the main content.
 - Verified all nine routes on desktop and mobile, blocked removed routes, quiz answer persistence after reload, and no JavaScript errors using headless Chrome.
 - Initialized local Git tracking with a `.gitignore` because the workspace had no repository.
+
+## Completed support link removal — 2026-11-10
+- Removed all four FB Dev contact links from the desktop sidebar, desktop utility bar, mobile header, and mobile drawer.
+- Verified in headless Chrome that no Facebook links or FB Dev labels remain on desktop/mobile, the nine retained menu items remain available, and no JavaScript errors occur.
