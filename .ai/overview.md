@@ -1,5 +1,5 @@
 # Project Overview
-_Last updated: 2026-11-05 | Agent: Gemini CLI_
+_Last updated: 2026-11-10 | Agent: Codex_
 
 ## Purpose
 Local clone of the "Nền Tảng Ôn Thi Chuẩn Đầu Ra B1 ĐHCQ — Đại Học Thủy Lợi" web platform so the user can study, practice listening/reading/writing/speaking, and take mock exams locally.
@@ -15,6 +15,7 @@ Local clone of the "Nền Tảng Ôn Thi Chuẩn Đầu Ra B1 ĐHCQ — Đại H
 - `./02_Luyen_Nghe_Audio_KET/KET_5/`, `KET_6/`, `KET_7/`: 36 MP3 tracks (4 tests × 3 parts per book).
 
 ## Conventions
+- Maintain the light theme in `./index.html`: shared `primaryPalette` for blue accents, semantic status colors in Tailwind config, and CSS variables for navigation and focus styling.
 - Keep relative paths intact matching `./index.html` audio track references.
 - Serve over HTTP (`./start.sh`) so `fetch()` audio blob caching works without `file://` CORS restrictions.
 

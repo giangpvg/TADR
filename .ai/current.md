@@ -37,3 +37,10 @@ Clone the entire website `https://b1-thuyloi-new.dingschoolz.workers.dev/` inclu
 ## Completed support link removal — 2026-11-10
 - Removed all four FB Dev contact links from the desktop sidebar, desktop utility bar, mobile header, and mobile drawer.
 - Verified in headless Chrome that no Facebook links or FB Dev labels remain on desktop/mobile, the nine retained menu items remain available, and no JavaScript errors occur.
+
+## Completed professional light theme — 2026-11-10
+- Applied a white and pale gray interface with a restrained blue accent, including desktop navigation, mobile header/drawer, and the audio player, following the request for a brighter appearance.
+- Centralized the accent palette in `primaryPalette` inside `./index.html`, shared by existing blue, indigo, purple, and brand classes so generated components remain consistent.
+- Softened success, error, and warning colors. Active navigation uses a pale blue fill, dark text, and a narrow accent border.
+- Updated navigation and audio state class assignments for light surfaces; learning data and saved answer storage remain intact.
+- Verified all nine desktop routes, mobile menu, audio speed/loop/status colors, no JavaScript errors, and at least 4.5:1 contrast for active menu text and correct/incorrect answers. Reviewed desktop and mobile screenshots.

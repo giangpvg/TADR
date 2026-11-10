@@ -10,23 +10,79 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    const primaryPalette = {
+      50: '#f2f7fc',
+      100: '#e4eff9',
+      200: '#c5dcec',
+      300: '#9fc3dc',
+      400: '#709fbe',
+      500: '#3d789f',
+      600: '#326b94',
+      700: '#2b587b',
+      800: '#274a66',
+      900: '#233e54',
+      950: '#142a3d'
+    };
+
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#1e3a8a'
+            brand: primaryPalette,
+            blue: primaryPalette,
+            indigo: primaryPalette,
+            purple: primaryPalette,
+            slate: {
+              50: '#f7f9fc',
+              100: '#eef3f8',
+              200: '#d9e2e8',
+              300: '#bac9d3',
+              400: '#8b9eac',
+              500: '#536c7b',
+              600: '#465f70',
+              700: '#364c5c',
+              800: '#243b4b',
+              900: '#182d3c',
+              950: '#0e1e29'
             },
             navy: {
-              800: '#1e293b',
-              900: '#0f172a',
-              950: '#020617'
+              800: '#203e50',
+              900: '#132b3a',
+              950: '#0d1f2b'
+            },
+            emerald: {
+              50: '#eef7f2',
+              100: '#d9ecdf',
+              200: '#b7d8c5',
+              300: '#91bfa7',
+              400: '#6da387',
+              500: '#448565',
+              600: '#287454',
+              700: '#226048',
+              800: '#204e3c',
+              900: '#1b4032'
+            },
+            rose: {
+              50: '#fcf1f2',
+              100: '#f7dfe2',
+              200: '#ebbec5',
+              300: '#d79ca6',
+              500: '#b75462',
+              600: '#a33f50',
+              700: '#883444',
+              800: '#712d3b',
+              900: '#5d2833'
+            },
+            amber: {
+              50: '#faf6ed',
+              100: '#f2e7ca',
+              200: '#e4d1a1',
+              300: '#cdb37a',
+              500: '#a58035',
+              600: '#896425',
+              700: '#715020',
+              800: '#5c411d',
+              900: '#4c371d'
             }
           },
           fontFamily: {
@@ -44,6 +100,36 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --color-accent: #326b94;
+      --color-canvas: #f7f9fc;
+      --color-focus: #3d789f;
+      --color-nav-active: #e4eff9;
+      --color-nav-highlight: #5484a6;
+    }
+
+    body { accent-color: var(--color-accent); }
+
+    .nav-item.bg-blue-600 {
+      background-color: var(--color-nav-active);
+      color: #244f70;
+      box-shadow: inset 3px 0 0 var(--color-nav-highlight);
+    }
+    .nav-item.bg-blue-600:hover { background-color: #d8e8f5; }
+
+    #desktopSidebar .sidebar-group-title,
+    #mobileNavContainer > div > span:first-child { color: #536c7b; }
+
+    .platform-view .text-slate-400 { color: #5d7483; }
+    .platform-view > .bg-white {
+      box-shadow: 0 4px 24px rgba(19, 43, 58, 0.035);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+
     /* 3D Flashcard Flip */
     .perspective { perspective: 1200px; }
     .transform-style-3d { transform-style: preserve-3d; }
@@ -55,7 +141,7 @@
       height: 14px;
       width: 14px;
       border-radius: 50%;
-      background: #2563eb;
+      background: var(--color-accent);
       cursor: pointer;
       -webkit-appearance: none;
       box-shadow: 0 0 4px rgba(0,0,0,0.3);
@@ -64,16 +150,16 @@
       height: 14px;
       width: 14px;
       border-radius: 50%;
-      background: #2563eb;
+      background: var(--color-accent);
       cursor: pointer;
       box-shadow: 0 0 4px rgba(0,0,0,0.3);
     }
 
     /* Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f8fafc; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-track { background: var(--color-canvas); }
+    ::-webkit-scrollbar-thumb { background: #bac9d3; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8b9eac; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex antialiased selection:bg-blue-600 selection:text-white">
@@ -81,33 +167,33 @@
   <!-- ======================================================== -->
   <!-- 1. FIXED DESKTOP SIDEBAR                                 -->
   <!-- ======================================================== -->
-  <aside id="desktopSidebar" class="hidden lg:flex flex-col justify-between w-64 bg-navy-900 border-r border-slate-800 text-white h-screen fixed left-0 top-0 z-40 transition-all duration-300 select-none">
+  <aside id="desktopSidebar" class="hidden lg:flex flex-col justify-between w-64 bg-white border-r border-slate-200 text-slate-800 h-screen fixed left-0 top-0 z-40 transition-all duration-300 select-none">
     
     <!-- Top Branding & Progress -->
     <div>
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-3 overflow-hidden">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-lg font-black text-white shadow-md shadow-blue-500/20 flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-lg font-black text-white shadow-md shadow-blue-500/20 flex-shrink-0">
             🎓
           </div>
           <div id="sidebarBrandText" class="truncate transition-opacity duration-200">
-            <h1 class="text-sm font-black tracking-tight text-white leading-tight">B1 THỦY LỢI</h1>
-            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Chuẩn Đầu Ra ĐHCQ</span>
+            <h1 class="text-sm font-black tracking-tight text-slate-800 leading-tight">B1 THỦY LỢI</h1>
+            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Chuẩn Đầu Ra ĐHCQ</span>
           </div>
         </div>
-        <button onclick="toggleSidebarCollapse()" id="sidebarToggleBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Thu gọn / Mở rộng menu">
+        <button onclick="toggleSidebarCollapse()" id="sidebarToggleBtn" class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" title="Thu gọn / Mở rộng menu">
           ◀
         </button>
       </div>
 
       <!-- Live Overall Progress Bar in Sidebar -->
-      <div id="sidebarProgressBox" class="p-3 mx-3 mt-3 mb-1 bg-slate-800/60 rounded-xl border border-slate-700/50">
-        <div class="flex justify-between items-center text-[10px] font-bold text-slate-300 mb-1.5">
+      <div id="sidebarProgressBox" class="p-3 mx-3 mt-3 mb-1 bg-slate-50 rounded-xl border border-slate-200">
+        <div class="flex justify-between items-center text-[10px] font-bold text-slate-600 mb-1.5">
           <span>Tiến độ tổng quan</span>
-          <span id="globalProgressPercent" class="text-blue-400 font-mono">0%</span>
+          <span id="globalProgressPercent" class="text-blue-600 font-mono">0%</span>
         </div>
-        <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
-          <div id="globalProgressBar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+          <div id="globalProgressBar" class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
@@ -120,19 +206,19 @@
           <button onclick="switchView('vocab_quiz')" id="nav-vocab_quiz" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-white bg-blue-600 font-bold transition">
             <span class="text-base">🎯</span> <span class="nav-label truncate">Trắc Nghiệm (120 Câu)</span>
           </button>
-          <button onclick="switchView('transform')" id="nav-transform" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <button onclick="switchView('transform')" id="nav-transform" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">✍️</span> <span class="nav-label truncate">Viết Lại Câu (10 Dạng)</span>
           </button>
-          <button onclick="switchView('reading')" id="nav-reading" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <button onclick="switchView('reading')" id="nav-reading" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">🪧</span> <span class="nav-label truncate">Đọc Hiểu & Biển Báo</span>
           </button>
-          <button onclick="switchView('listening')" id="nav-listening" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <button onclick="switchView('listening')" id="nav-listening" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">🎧</span> <span class="nav-label truncate">Luyện Nghe KET & Đáp Án</span>
           </button>
-          <button onclick="switchView('speaking')" id="nav-speaking" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <button onclick="switchView('speaking')" id="nav-speaking" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">🎙️</span> <span class="nav-label truncate">Speaking Studio (3 Phần)</span>
           </button>
-          <button onclick="switchView('writing')" id="nav-writing" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <button onclick="switchView('writing')" id="nav-writing" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">✉️</span> <span class="nav-label truncate">Viết Thư (80-100 Từ)</span>
           </button>
         </div>
@@ -140,13 +226,13 @@
         <!-- Group 2: KIỂM TRA -->
         <div class="space-y-1">
           <span class="sidebar-group-title px-2 text-[10px] font-black uppercase tracking-wider text-slate-500">KIỂM TRA</span>
-          <button onclick="switchView('sample_test')" id="nav-sample_test" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-amber-300 hover:bg-slate-800 transition">
+          <button onclick="switchView('sample_test')" id="nav-sample_test" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">⭐</span> <span class="nav-label truncate">Đề Thi Mẫu B1 ĐHCQ</span>
           </button>
-          <button onclick="switchView('mock_exam')" id="nav-mock_exam" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-300 hover:bg-slate-800 font-bold transition">
+          <button onclick="switchView('mock_exam')" id="nav-mock_exam" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">⏱️</span> <span class="nav-label truncate">Thi Thử 75 Phút (80đ)</span>
           </button>
-          <button onclick="switchView('history')" id="nav-history" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <button onclick="switchView('history')" id="nav-history" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="text-base">📜</span> <span class="nav-label truncate">Lịch Sử & Thống Kê Sai</span>
           </button>
         </div>
@@ -155,12 +241,12 @@
     </div>
 
     <!-- Bottom User Storage Info -->
-    <div class="p-3 border-t border-slate-800 text-[11px] space-y-2">
-      <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-800/80 text-emerald-300 border border-emerald-500/20">
+    <div class="p-3 border-t border-slate-200 text-[11px] space-y-2">
+      <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-50 text-emerald-700 border border-emerald-500/20">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
         <span id="sidebarStorageText" class="truncate font-medium">Lưu riêng trên máy bạn</span>
       </div>
-      <button onclick="confirmResetAll()" class="w-full py-1.5 px-2 bg-slate-800 hover:bg-rose-950/60 hover:text-rose-300 text-slate-400 rounded-lg text-center transition flex items-center justify-center gap-1">
+      <button onclick="confirmResetAll()" class="w-full py-1.5 px-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 rounded-lg text-center transition flex items-center justify-center gap-1">
         <span>🔄</span> <span class="truncate">Đặt lại dữ liệu</span>
       </button>
     </div>
@@ -170,19 +256,19 @@
   <!-- ======================================================== -->
   <!-- 2. MOBILE HEADER & SLIDE-OUT DRAWER                      -->
   <!-- ======================================================== -->
-  <div class="lg:hidden fixed top-0 left-0 right-0 z-40 bg-navy-900 border-b border-slate-800 text-white px-4 py-3 flex items-center justify-between shadow-md">
+  <div class="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white border-b border-slate-200 text-slate-800 px-4 py-3 flex items-center justify-between shadow-md">
     <div class="flex items-center gap-2.5">
       <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-sm font-bold text-white shadow">
         🎓
       </div>
       <div>
-        <h2 class="text-xs font-black text-white leading-tight">B1 THỦY LỢI</h2>
-        <span class="text-[9px] text-blue-400 font-bold">Chuẩn Đầu Ra ĐHCQ</span>
+        <h2 class="text-xs font-black text-slate-800 leading-tight">B1 THỦY LỢI</h2>
+        <span class="text-[9px] text-blue-600 font-bold">Chuẩn Đầu Ra ĐHCQ</span>
       </div>
     </div>
     
     <div class="flex items-center gap-2">
-      <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+      <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900">
         ☰
       </button>
     </div>
@@ -190,14 +276,14 @@
 
   <!-- Mobile Drawer Backdrop -->
   <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-start" onclick="toggleMobileDrawer()">
-    <div class="w-72 bg-navy-900 text-white h-full p-4 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="w-72 bg-white text-slate-800 h-full p-4 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
       <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2">
             <span class="text-xl">🎓</span>
-            <span class="font-black text-sm text-white">Menu Ôn Thi B1</span>
+            <span class="font-black text-sm text-slate-800">Menu Ôn Thi B1</span>
           </div>
-          <button onclick="toggleMobileDrawer()" class="p-1 rounded-lg text-slate-400 hover:text-white text-base">✕</button>
+          <button onclick="toggleMobileDrawer()" class="p-1 rounded-lg text-slate-600 hover:text-slate-900 text-base">✕</button>
         </div>
 
         <nav class="space-y-4 text-xs font-semibold" id="mobileNavContainer">
@@ -205,8 +291,8 @@
         </nav>
       </div>
 
-      <div class="pt-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-2">
-        <button onclick="confirmResetAll()" class="w-full py-2 bg-slate-800 rounded-lg text-center text-rose-300">
+      <div class="pt-4 border-t border-slate-200 text-[11px] text-slate-600 space-y-2">
+        <button onclick="confirmResetAll()" class="w-full py-2 bg-slate-100 rounded-lg text-center text-rose-700">
           🔄 Đặt lại toàn bộ tiến độ
         </button>
       </div>
@@ -1087,20 +1173,20 @@ Thanks for your letter..." class="w-full p-4 border border-slate-300 rounded-xl 
   <!-- ======================================================== -->
   <!-- 4. FLOATING BOTTOM STICKY AUDIO PLAYER                   -->
   <!-- ======================================================== -->
-  <div id="stickyAudioPlayerBar" class="fixed bottom-0 left-0 lg:left-64 right-0 z-40 bg-navy-900/95 backdrop-blur-md border-t border-slate-800 text-white shadow-2xl px-4 py-2.5 transition-all duration-300 select-none">
+  <div id="stickyAudioPlayerBar" class="fixed bottom-0 left-0 lg:left-64 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 text-slate-800 shadow-lg px-4 py-2.5 transition-all duration-300 select-none">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
       
       <!-- Left: Track Info & Badge -->
       <div class="flex items-center gap-3 w-full md:w-1/3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/30 flex items-center justify-center text-lg flex-shrink-0 text-blue-400">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-lg flex-shrink-0 text-blue-600">
           🎧
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
-            <span id="playerStatusBadge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-slate-800 text-slate-400 border border-slate-700">Sẵn sàng</span>
-            <span id="currentTrackTitle" class="text-xs font-bold text-white truncate">Chưa chọn bài nghe</span>
+            <span id="playerStatusBadge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">Sẵn sàng</span>
+            <span id="currentTrackTitle" class="text-xs font-bold text-slate-800 truncate">Chưa chọn bài nghe</span>
           </div>
-          <div id="currentTrackPathDisplay" class="text-[10px] text-slate-400 truncate mt-0.5">Chọn bài trong tab Luyện Nghe hoặc tải file từ máy</div>
+          <div id="currentTrackPathDisplay" class="text-[10px] text-slate-600 truncate mt-0.5">Chọn bài trong tab Luyện Nghe hoặc tải file từ máy</div>
         </div>
       </div>
 
@@ -1108,50 +1194,50 @@ Thanks for your letter..." class="w-full p-4 border border-slate-300 rounded-xl 
       <div class="flex flex-col items-center gap-1.5 w-full md:w-5/12">
         <!-- Buttons -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <button onclick="skipAudio(-10)" class="p-1.5 text-slate-400 hover:text-white text-xs font-bold transition rounded-lg hover:bg-slate-800" title="Lùi 10 giây">
+          <button onclick="skipAudio(-10)" class="p-1.5 text-slate-600 hover:text-slate-900 text-xs font-bold transition rounded-lg hover:bg-slate-100" title="Lùi 10 giây">
             ⏪ -10s
           </button>
-          <button onclick="skipAudio(-5)" class="p-1.5 text-slate-400 hover:text-white text-xs font-bold transition rounded-lg hover:bg-slate-800" title="Lùi 5 giây">
+          <button onclick="skipAudio(-5)" class="p-1.5 text-slate-600 hover:text-slate-900 text-xs font-bold transition rounded-lg hover:bg-slate-100" title="Lùi 5 giây">
             -5s
           </button>
           <button onclick="togglePlayPause()" id="audioPlayBtn" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center font-bold text-sm shadow-lg shadow-blue-600/30 transition">
             <span id="playIcon">▶</span>
           </button>
-          <button onclick="skipAudio(5)" class="p-1.5 text-slate-400 hover:text-white text-xs font-bold transition rounded-lg hover:bg-slate-800" title="Tiến 5 giây">
+          <button onclick="skipAudio(5)" class="p-1.5 text-slate-600 hover:text-slate-900 text-xs font-bold transition rounded-lg hover:bg-slate-100" title="Tiến 5 giây">
             +5s
           </button>
-          <button onclick="skipAudio(10)" class="p-1.5 text-slate-400 hover:text-white text-xs font-bold transition rounded-lg hover:bg-slate-800" title="Tiến 10 giây">
+          <button onclick="skipAudio(10)" class="p-1.5 text-slate-600 hover:text-slate-900 text-xs font-bold transition rounded-lg hover:bg-slate-100" title="Tiến 10 giây">
             +10s ⏩
           </button>
         </div>
 
         <!-- Progress Slider & Times -->
         <div class="w-full flex items-center gap-2">
-          <span id="audioCurrentTime" class="text-[10px] font-mono text-slate-400 w-9 text-right">00:00</span>
+          <span id="audioCurrentTime" class="text-[10px] font-mono text-slate-600 w-9 text-right">00:00</span>
           <input type="range" id="audioProgressSlider" min="0" max="100" value="0" step="0.1"
-                 class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
-          <span id="audioDuration" class="text-[10px] font-mono text-slate-400 w-9">00:00</span>
+                 class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-500">
+          <span id="audioDuration" class="text-[10px] font-mono text-slate-600 w-9">00:00</span>
         </div>
       </div>
 
       <!-- Right: Speed, Loop & Volume -->
       <div class="hidden sm:flex items-center justify-end gap-3 w-full md:w-1/4">
         <!-- Speed Buttons -->
-        <div class="flex items-center bg-slate-800/80 p-0.5 rounded-lg border border-slate-700/60 text-[10px] font-bold">
-          <button onclick="setAudioSpeed(0.75)" id="speedBtn-075" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white">0.75x</button>
+        <div class="flex items-center bg-slate-50 p-0.5 rounded-lg border border-slate-200 text-[10px] font-bold">
+          <button onclick="setAudioSpeed(0.75)" id="speedBtn-075" class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">0.75x</button>
           <button onclick="setAudioSpeed(1.0)" id="speedBtn-10" class="px-1.5 py-0.5 rounded bg-blue-600 text-white shadow-sm">1.0x</button>
-          <button onclick="setAudioSpeed(1.25)" id="speedBtn-125" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white">1.25x</button>
+          <button onclick="setAudioSpeed(1.25)" id="speedBtn-125" class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">1.25x</button>
         </div>
 
-        <button onclick="toggleLoop()" id="audioLoopBtn" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded text-[10px] font-bold border border-slate-700" title="Lặp lại bài">
+        <button onclick="toggleLoop()" id="audioLoopBtn" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded text-[10px] font-bold border border-slate-200" title="Lặp lại bài">
           🔁
         </button>
 
         <!-- Volume -->
         <div class="flex items-center gap-1.5">
-          <span class="text-xs text-slate-400">🔊</span>
+          <span class="text-xs text-slate-600">🔊</span>
           <input type="range" min="0" max="100" value="100" onchange="setAudioVolume(this.value)" oninput="setAudioVolume(this.value)"
-                 class="w-16 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                 class="w-16 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-500">
         </div>
       </div>
 
@@ -1482,7 +1568,7 @@ async function playTrack(path, title) {
     player.play().catch(e => console.warn(e));
     updateAudioUI(true);
     if (badge) {
-      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-700 border border-emerald-500/30';
       badge.innerText = 'Đang phát (Bộ nhớ đệm)';
     }
     return;
@@ -1490,7 +1576,7 @@ async function playTrack(path, title) {
 
   // 3. Not yet cached: show loading state
   if (badge) {
-    badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30';
+    badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-500/20 text-blue-700 border border-blue-200';
     badge.innerText = 'Đang đệm âm thanh...';
   }
 
@@ -1527,13 +1613,13 @@ async function playTrack(path, title) {
       player.play().catch(e => console.warn(e));
     }
     if (badge) {
-      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-700 border border-emerald-500/30';
       badge.innerText = 'Đang phát (Tua mượt)';
     }
   } catch (err) {
     console.warn('Blob fetch not available, running on direct stream:', err);
     if (badge && state.audio.isPlaying) {
-      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-700 border border-emerald-500/30';
       badge.innerText = 'Đang phát';
     }
   }
@@ -1626,7 +1712,7 @@ function setAudioSpeed(speed) {
       if (s === speed) {
         btn.className = 'px-1.5 py-0.5 rounded bg-blue-600 text-white shadow-sm';
       } else {
-        btn.className = 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white';
+        btn.className = 'px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900';
       }
     }
   });
@@ -1650,7 +1736,7 @@ function toggleLoop() {
     if (state.audio.isLoop) {
       loopBtn.className = 'px-2 py-0.5 bg-blue-600 text-white rounded text-[10px] font-bold border border-blue-500';
     } else {
-      loopBtn.className = 'px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded text-[10px] font-bold border border-slate-700';
+      loopBtn.className = 'px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded text-[10px] font-bold border border-slate-200';
     }
   }
 }
@@ -1661,10 +1747,10 @@ function updateAudioUI(isPlaying) {
   const badge = document.getElementById('playerStatusBadge');
   if (badge) {
     if (isPlaying) {
-      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-700 border border-emerald-500/30';
       badge.innerText = 'Đang phát';
     } else {
-      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-slate-800 text-slate-400 border border-slate-700';
+      badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200';
       badge.innerText = 'Tạm dừng';
     }
   }
@@ -1769,18 +1855,18 @@ function switchView(viewId) {
 
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
-    btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+    btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
   });
 
   const desktopBtn = document.getElementById('nav-' + viewId);
   if (desktopBtn) {
-    desktopBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+    desktopBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
     desktopBtn.classList.add('bg-blue-600', 'text-white', 'font-bold');
   }
 
   const mobileBtn = document.getElementById('mobileNav-' + viewId);
   if (mobileBtn) {
-    mobileBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+    mobileBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
     mobileBtn.classList.add('bg-blue-600', 'text-white', 'font-bold');
   }
 
