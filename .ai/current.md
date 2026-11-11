@@ -14,10 +14,17 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
   - Audited and verified all answer keys against original Cambridge transcripts and audio recordings, correcting errors present in raw answer sheets (e.g. KET 5 T3 P2, KET 6 T1 P2/P3, KET 6 T2 P2/P3, KET 7 T3 P2/P3).
 - **Interactive Practice Runner:**
   - Injected `#ketPracticeContainer` with interactive KET selector (5/6/7), Test selector (1/2/3/4), Part selector tabs (Part 1 Chọn Tranh, Part 2 Nối Thông Tin, Part 3 Trắc Nghiệm), real-time progress bar, audio banner, direct `#page=` PDF link, and image lightbox modal.
-  - Implemented 3 specialized question interaction engines:
-    1. Part 1 (Picture Choice): High-resolution cropped image strip with click-to-zoom modal, A/B/C buttons.
-    2. Part 2 (Matching): Visual reference options card A–H with pill selector buttons.
-    3. Part 3 (Multiple Choice): Card-based 3-option multiple choice selection.
+- **Interactive Practice Runner & Question Interactions:**
+  - Injected `#ketPracticeContainer` with interactive KET selector (5/6/7), Test selector (1/2/3/4), Part selector tabs (Part 1 Chọn Tranh, Part 2 Nối Thông Tin, Part 3 Trắc Nghiệm), real-time progress bar, audio banner, direct `#page=` PDF link, and image lightbox modal.
+  - Implemented 2 distinct response/feedback flows:
+    1. **Part 1 (Picture Choice) & Part 3 (Multiple Choice) — Instant Feedback:**
+       - Từng câu hiển thị phản hồi ngay khi người dùng bấm chọn (xanh `✓ Chính xác (+1)` / đỏ `✗ Sai (Đáp án đúng: ...)`).
+       - Hộp giải thích chi tiết `💡 Giải thích: ...` hiển thị ngay bên dưới câu hỏi.
+       - Tự động hoàn thành và lưu điểm số khi trả lời đủ 5 câu.
+    2. **Part 2 (Matching Nối Thông Tin) — Bố cục 2 Cột Chuẩn Cambridge:**
+       - Cột trái: Tiêu đề danh mục, Example 0 mẫu chuẩn `[ B ]`, 5 câu hỏi 6–10 với ô vuông chọn chữ cái `[ A–H ]` dạng overlay select không bị vỡ/cắt chữ.
+       - Cột phải: Bảng đối chiếu 8 lựa chọn A–H gọn gàng kèm badge `[Câu X]` khi đã chọn.
+       - Cơ chế bảo toàn tính khách quan: Bắt buộc làm xong cả 5 câu mới cho nộp bài (`submitKetPart()`); chỉ khi nộp bài mới hiển thị kết quả đúng/sai và giải thích chi tiết cho cả 5 câu.
   - State persistence in `localStorage` (`tadr_listening_practice`) with submission scoring, answer evaluation, detailed Vietnamese explanations, and confirmed reset.
   - Integrated with bottom sticky audio player via `openKetPracticePart(ket, test, part)`.
 
