@@ -6418,29 +6418,26 @@ function openKetPracticePart(ketNum, testNum, partNum) {
 function answerKetQuestion(qId, choice) {
   const partKey = getKetPartKey();
   if (!state.listeningPractice[partKey]) {
-    state.listeningPractice[partKey] = { answers: {}, submitted: false };
+    state.listeningPractice[partKey] = { answers: {} };
   }
   const practiceState = state.listeningPractice[partKey];
   const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
   if (!partData) return;
 
-  if (practiceState.submitted) return;
-
   practiceState.answers[qId] = choice;
 
-  // Với Part 1 & Part 3: Show đáp án đúng luôn khi người dùng chọn
-  // Khi đã hoàn thành cả 5 câu, tự động đánh dấu đã hoàn thành và tính điểm
-  if (partData.type !== 'matching') {
-    const answeredCount = partData.questions.filter(q => practiceState.answers[q.id]).length;
-    if (answeredCount === partData.questions.length) {
-      let score = 0;
-      partData.questions.forEach(q => {
-        if (practiceState.answers[q.id] === q.ans) score++;
-      });
-      practiceState.submitted = true;
-      practiceState.score = score;
-      practiceState.submittedAt = new Date().toISOString();
-    }
+  // Tính số câu đã trả lời và điểm số hiện tại
+  let score = 0;
+  partData.questions.forEach(q => {
+    if (practiceState.answers[q.id] === q.ans) score++;
+  });
+  practiceState.score = score;
+
+  const answeredCount = partData.questions.filter(q => practiceState.answers[q.id]).length;
+  if (answeredCount === partData.questions.length) {
+    practiceState.completed = true;
+    practiceState.submitted = true;
+    practiceState.completedAt = new Date().toISOString();
   }
 
   localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
@@ -6451,42 +6448,7 @@ function answerKetQuestion(qId, choice) {
 }
 
 function submitKetPart() {
-  const partKey = getKetPartKey();
-  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
-  if (!partData) return;
-
-  if (!state.listeningPractice[partKey]) {
-    state.listeningPractice[partKey] = { answers: {}, submitted: false };
-  }
-  const practiceState = state.listeningPractice[partKey];
-  const userAnswers = practiceState.answers || {};
-  const answeredCount = partData.questions.filter(q => userAnswers[q.id]).length;
-  const totalCount = partData.questions.length;
-
-  if (answeredCount < totalCount) {
-    const unans = totalCount - answeredCount;
-    if (partData.type === 'matching') {
-      alert(`Dạng bài nối thông tin cần làm xong hết cả 5 câu trước khi nộp bài! (Bạn còn thiếu ${unans} câu)`);
-      return;
-    } else {
-      if (!confirm(`Bạn còn ${unans} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài không?`)) {
-        return;
-      }
-    }
-  }
-
-  let score = 0;
-  partData.questions.forEach(q => {
-    if (userAnswers[q.id] === q.ans) {
-      score++;
-    }
-  });
-
-  practiceState.submitted = true;
-  practiceState.score = score;
-  practiceState.submittedAt = new Date().toISOString();
-  localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
-
+  // Giữ hàm để tương thích nếu có lời gọi ngoài, cập nhật lại view
   renderKetPractice();
 }
 
@@ -6609,28 +6571,28 @@ function renderKetPartTabs() {
   tabsContainer.innerHTML = parts.map(p => {
     const pKey = getKetPartKey(state.currentKet, state.currentKetTest, p.num);
     const pData = APP_DATA.listening_practice && APP_DATA.listening_practice[pKey];
-    const pState = state.listeningPractice[pKey] || { answers: {}, submitted: false };
+    const pState = state.listeningPractice[pKey] || { answers: {} };
     const isActive = p.num === state.currentKetPart;
 
     let badgeHtml = '';
     if (!pData) {
       badgeHtml = '<span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-600">Đang cập nhật</span>';
-    } else if (pState.submitted) {
-      badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Đã nộp: ${pState.score}/5</span>`;
     } else {
-      const ansCount = Object.keys(pState.answers || {}).length;
-      if (ansCount > 0) {
-        if (pData.type !== 'matching') {
-          let curScore = 0;
-          pData.questions.forEach(q => {
-            if ((pState.answers || {})[q.id] === q.ans) curScore++;
-          });
-          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 border border-blue-300">Đã làm: ${ansCount}/5 (${curScore} đúng)</span>`;
-        } else {
-          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">Đang nối: ${ansCount}/5</span>`;
-        }
-      } else {
+      const userAnswers = pState.answers || {};
+      const ansCount = Object.keys(userAnswers).length;
+      if (ansCount === 0) {
         badgeHtml = '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-500 border border-slate-200">Chưa làm</span>';
+      } else {
+        let curScore = 0;
+        pData.questions.forEach(q => {
+          if (userAnswers[q.id] === q.ans) curScore++;
+        });
+        if (ansCount === pData.questions.length) {
+          const badgeClass = curScore >= 3 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-blue-100 text-blue-800 border-blue-300';
+          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-black ${badgeClass}">✓ Đã làm: ${curScore}/5</span>`;
+        } else {
+          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 border border-blue-300">Đã làm: ${ansCount}/5 (${curScore} đúng)</span>`;
+        }
       }
     }
 
@@ -6800,7 +6762,7 @@ function renderKetPracticeContent() {
 
   } else if (partData.type === 'matching') {
     // PART 2: NỐI THÔNG TIN - 2 CỘT CHUẨN ĐỀ THI CAMBRIDGE
-    // Bài này chỉ hiển thị đáp án đúng sau khi đã xong hết các câu và nộp bài!
+    // Chọn câu nào hiện kết quả đúng/sai và giải thích câu đó ngay lập tức (chuẩn tự luyện như 120 câu)
     const itemsHeader = partData.itemsHeader || 'Danh Sách Mục';
     const optionsHeader = partData.optionsHeader || 'Danh Sách Lựa Chọn (A–H)';
 
@@ -6835,56 +6797,58 @@ function renderKetPracticeContent() {
             <!-- Questions 6 to 10 Rows -->
             ${partData.questions.map(q => {
               const userChoice = userAnswers[q.id];
-              const isCorrect = userChoice === q.ans;
+              const isAnswered = (userChoice !== undefined);
+              const isCorrect = (userChoice === q.ans);
+
               let cardBorder = 'border-slate-200 bg-white';
-              if (isSubmitted) {
+              if (isAnswered) {
                 cardBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+              }
+
+              let boxStyle = 'border-slate-300 bg-slate-50 text-slate-400';
+              if (isAnswered) {
+                boxStyle = isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm' : 'border-rose-500 bg-rose-50 text-rose-800 shadow-sm';
               }
 
               return `
                 <div class="p-3.5 rounded-xl border ${cardBorder} shadow-sm space-y-2.5 transition">
                   <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-black flex-shrink-0">${q.num}</span>
+                      <span class="w-6 h-6 rounded-full ${isAnswered ? (isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700') : 'bg-blue-100 text-blue-700'} text-xs flex items-center justify-center font-black flex-shrink-0">${q.num}</span>
                       <span class="text-sm font-bold text-slate-800 truncate">${q.item}</span>
                     </div>
 
                     <div class="flex items-center gap-2 flex-shrink-0">
-                      ${isSubmitted ? `
-                        <div class="flex items-center gap-2">
-                          ${isCorrect ? `
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                              <span>✓</span> <span>Đúng (+1)</span>
-                            </span>
-                          ` : `
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
-                              <span>✗</span> <span>Đúng: ${q.ans}</span>
-                            </span>
-                          `}
-                          <div class="w-14 h-11 rounded-xl font-black text-base flex items-center justify-center border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : 'bg-rose-50 border-rose-500 text-rose-800'} shadow-sm">
-                            ${userChoice || '—'}
-                          </div>
+                      ${isAnswered ? (
+                        isCorrect ? `
+                          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                            <span>✓</span> <span>Đúng (+1)</span>
+                          </span>
+                        ` : `
+                          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                            <span>✗</span> <span>Đúng: ${q.ans}</span>
+                          </span>
+                        `
+                      ) : ''}
+
+                      <div class="relative w-14 h-11">
+                        <div class="w-full h-full rounded-xl border-2 ${boxStyle} font-black text-base flex items-center justify-center transition">
+                          ${userChoice || '—'}
                         </div>
-                      ` : `
-                        <div class="relative w-14 h-11">
-                          <div class="w-full h-full rounded-xl border-2 ${userChoice ? 'border-blue-600 bg-blue-50 text-blue-900 shadow-sm' : 'border-slate-300 bg-slate-50 text-slate-400'} font-black text-base flex items-center justify-center transition">
-                            ${userChoice || '—'}
-                          </div>
-                          ${userChoice ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-blue-600 text-white text-[9px] font-black flex items-center justify-center pointer-events-none">✓</span>` : ''}
-                          <select onchange="answerKetQuestion('${q.id}', this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-base">
-                            <option value="" disabled ${!userChoice ? 'selected' : ''}>— Chọn (A–H) —</option>
-                            ${partData.options.map(opt => `
-                              <option value="${opt.code}" ${userChoice === opt.code ? 'selected' : ''}>
-                                ${opt.code} — ${opt.text}
-                              </option>
-                            `).join('')}
-                          </select>
-                        </div>
-                      `}
+                        ${isAnswered ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full ${isCorrect ? 'bg-emerald-600' : 'bg-rose-600'} text-white text-[9px] font-black flex items-center justify-center pointer-events-none">${isCorrect ? '✓' : '✗'}</span>` : ''}
+                        <select onchange="answerKetQuestion('${q.id}', this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-base">
+                          <option value="" disabled ${!userChoice ? 'selected' : ''}>— Chọn (A–H) —</option>
+                          ${partData.options.map(opt => `
+                            <option value="${opt.code}" ${userChoice === opt.code ? 'selected' : ''}>
+                              ${opt.code} — ${opt.text}
+                            </option>
+                          `).join('')}
+                        </select>
+                      </div>
                     </div>
                   </div>
 
-                  ${isSubmitted && q.exp ? `
+                  ${isAnswered && q.exp ? `
                     <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900 leading-relaxed mt-1">
                       <p><strong>💡 Giải thích:</strong> ${q.exp}</p>
                     </div>
@@ -6905,13 +6869,26 @@ function renderKetPracticeContent() {
               ${partData.options.map(opt => {
                 const assignedQ = partData.questions.find(q => userAnswers[q.id] === opt.code);
                 let badge = '';
+                let optCardClass = 'border-slate-200 bg-white';
+                let optLetterClass = 'bg-slate-100 text-slate-800 border border-slate-200';
+
                 if (assignedQ) {
-                  badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 flex-shrink-0">Câu ${assignedQ.num}</span>`;
+                  const isQCorrect = (opt.code === assignedQ.ans);
+                  if (isQCorrect) {
+                    optCardClass = 'border-emerald-300 bg-emerald-50/60 shadow-sm';
+                    optLetterClass = 'bg-emerald-600 text-white';
+                    badge = `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex-shrink-0 flex items-center gap-1"><span>✓</span> <span>Câu ${assignedQ.num}</span></span>`;
+                  } else {
+                    optCardClass = 'border-rose-300 bg-rose-50/60 shadow-sm';
+                    optLetterClass = 'bg-rose-600 text-white';
+                    badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 flex-shrink-0 flex items-center gap-1"><span>✗</span> <span>Câu ${assignedQ.num}</span></span>`;
+                  }
                 }
+
                 return `
-                  <div class="p-2.5 rounded-xl border ${assignedQ ? 'border-blue-300 bg-blue-50/50' : 'border-slate-200 bg-white'} flex items-center justify-between gap-2 text-xs shadow-sm transition">
+                  <div class="p-2.5 rounded-xl border ${optCardClass} flex items-center justify-between gap-2 text-xs shadow-sm transition">
                     <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="w-6 h-6 rounded-lg ${assignedQ ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-800 border border-slate-200'} font-black text-xs flex items-center justify-center flex-shrink-0">
+                      <span class="w-6 h-6 rounded-lg ${optLetterClass} font-black text-xs flex items-center justify-center flex-shrink-0">
                         ${opt.code}
                       </span>
                       <span class="font-bold text-slate-700 truncate">${opt.text}</span>
@@ -6926,7 +6903,6 @@ function renderKetPracticeContent() {
         </div>
       </div>
     `;
-
   } else if (partData.type === 'multiple_choice') {
     // PART 3: TRẮC NGHIỆM A/B/C - SHOW ĐÁP ÁN ĐÚNG NGAY KHI CHỌN
     html += `<div class="space-y-4">`;
@@ -7018,92 +6994,52 @@ function renderKetPracticeFooter() {
     return;
   }
 
-  const practiceState = state.listeningPractice[partKey] || { answers: {}, submitted: false };
+  const practiceState = state.listeningPractice[partKey] || { answers: {} };
   const userAnswers = practiceState.answers || {};
   const answeredCount = partData.questions.filter(q => userAnswers[q.id]).length;
   const totalCount = partData.questions.length;
-  const isMatching = (partData.type === 'matching');
-  const isSubmitted = practiceState.submitted;
 
-  // Đối với Matching (Part 2): Phải nộp bài sau khi xong hết cả 5 câu mới tính điểm và show đáp án
-  // Đối với Part 1 & Part 3: Show đáp án từng câu ngay khi chọn; khi làm đủ 5 câu tự động hoàn thành
-  const isFullyCompleted = isMatching ? isSubmitted : (answeredCount === totalCount || isSubmitted);
+  let score = 0;
+  partData.questions.forEach(q => {
+    if (userAnswers[q.id] === q.ans) score++;
+  });
 
-  if (isFullyCompleted) {
-    let score = practiceState.score;
-    if (score === undefined) {
-      score = 0;
-      partData.questions.forEach(q => {
-        if (userAnswers[q.id] === q.ans) score++;
-      });
-      practiceState.score = score;
-    }
+  const isAllAnswered = (answeredCount === totalCount);
+  const pct = Math.round((score / totalCount) * 100);
 
-    const pct = Math.round((score / totalCount) * 100);
-    let badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
-    let message = '🎉 Xuất sắc! Bạn đã vượt qua phần thi này rất tốt.';
-    if (score < 3) {
-      badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
-      message = '💪 Cố gắng thêm nhé! Hãy nghe lại và làm lại để đạt điểm tối đa.';
-    } else if (score < 5) {
+  let message = '';
+  let badgeColor = 'bg-blue-100 text-blue-800 border-blue-300';
+  if (isAllAnswered) {
+    if (score === 5) {
+      badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+      message = '🎉 Xuất sắc! Bạn đã trả lời đúng toàn bộ 5/5 câu.';
+    } else if (score >= 3) {
       badgeColor = 'bg-blue-100 text-blue-800 border-blue-300';
       message = '👏 Làm rất tốt! Hãy xem lại các câu sai để rút kinh nghiệm.';
-    }
-
-    footer.innerHTML = `
-      <div class="flex items-center gap-3">
-        <span class="px-3 py-1.5 rounded-full text-xs font-black uppercase tracking-wider border ${badgeColor}">
-          Điểm số: ${score}/${totalCount} (${pct}%)
-        </span>
-        <span class="text-xs text-slate-600 hidden sm:inline">${message}</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="resetKetPart()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow">
-          <span>🔄</span> <span>Làm lại phần này</span>
-        </button>
-      </div>
-    `;
-  } else {
-    // Đang làm
-    if (isMatching) {
-      const isAllDone = (answeredCount === totalCount);
-      footer.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="text-xs text-slate-600 font-bold">
-            Tiến độ nối: <span class="${isAllDone ? 'text-emerald-600' : 'text-blue-600'} font-black">${answeredCount}/${totalCount}</span> câu đã chọn
-          </div>
-          <div class="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div class="h-full ${isAllDone ? 'bg-emerald-500' : 'bg-blue-600'} rounded-full transition-all duration-300" style="width: ${(answeredCount / totalCount) * 100}%"></div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="submitKetPart()" class="px-5 py-2.5 ${isAllDone ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30 ring-2 ring-emerald-500/20' : 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/30'} text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5">
-            <span>📤</span> <span>${isAllDone ? 'Nộp Bài & Xem Đáp Án' : 'Nộp Bài (Cần đủ 5 câu)'}</span>
-          </button>
-        </div>
-      `;
     } else {
-      let curScore = 0;
-      partData.questions.forEach(q => {
-        if (userAnswers[q.id] === q.ans) curScore++;
-      });
-      footer.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="text-xs text-slate-600 font-bold">
-            Tiến độ: <span class="text-blue-600 font-black">${answeredCount}/${totalCount}</span> câu đã chọn · <span class="text-emerald-600 font-black">${curScore} đúng</span>
-          </div>
-          <div class="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${(answeredCount / totalCount) * 100}%"></div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="resetKetPart()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition flex items-center gap-1">
-            <span>🔄</span> <span>Làm lại</span>
-          </button>
-        </div>
-      `;
+      badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
+      message = '💪 Cố gắng thêm nhé! Bạn có thể bấm "Làm lại" để luyện tập lại phần này.';
     }
   }
+
+  footer.innerHTML = `
+    <div class="flex items-center gap-3">
+      <div class="text-xs text-slate-700 font-bold flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider border ${badgeColor}">
+          ${isAllAnswered ? `Điểm số: ${score}/${totalCount} (${pct}%)` : `Tiến độ: ${answeredCount}/${totalCount} câu · ${score} đúng`}
+        </span>
+        <span class="text-xs text-slate-600 hidden md:inline">${message}</span>
+      </div>
+      <div class="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden hidden sm:block">
+        <div class="h-full ${isAllAnswered ? (score >= 3 ? 'bg-emerald-500' : 'bg-blue-600') : 'bg-blue-600'} rounded-full transition-all duration-300" style="width: ${(answeredCount / totalCount) * 100}%"></div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="resetKetPart()" class="px-3.5 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+        <span>🔄</span> <span>Làm lại phần này</span>
+      </button>
+    </div>
+  `;
 }
 
 function initListeningHub() {

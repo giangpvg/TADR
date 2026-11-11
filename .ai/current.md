@@ -12,20 +12,20 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
   - Audited all 36 audio tracks (`./02_Luyen_Nghe_Audio_KET/KET_{5,6,7}/`) and three original Cambridge PDFs (`./B1_Listening Practice Exercises_Gửi SV/`).
   - Cropped all Part 1 question pictures into high-resolution strips (`assets/listening-practice/{ket5_test1...ket7_test4}/q{1..5}.png` and `example.png`).
   - Audited and verified all answer keys against original Cambridge transcripts and audio recordings, correcting errors present in raw answer sheets (e.g. KET 5 T3 P2, KET 6 T1 P2/P3, KET 6 T2 P2/P3, KET 7 T3 P2/P3).
-- **Interactive Practice Runner:**
+- **Interactive Practice Runner & Question Interactions (Pure Practice Mode - Giống 100% Trắc Nghiệm 120 Câu):**
   - Injected `#ketPracticeContainer` with interactive KET selector (5/6/7), Test selector (1/2/3/4), Part selector tabs (Part 1 Chọn Tranh, Part 2 Nối Thông Tin, Part 3 Trắc Nghiệm), real-time progress bar, audio banner, direct `#page=` PDF link, and image lightbox modal.
-- **Interactive Practice Runner & Question Interactions:**
-  - Injected `#ketPracticeContainer` with interactive KET selector (5/6/7), Test selector (1/2/3/4), Part selector tabs (Part 1 Chọn Tranh, Part 2 Nối Thông Tin, Part 3 Trắc Nghiệm), real-time progress bar, audio banner, direct `#page=` PDF link, and image lightbox modal.
-  - Implemented 2 distinct response/feedback flows:
-    1. **Part 1 (Picture Choice) & Part 3 (Multiple Choice) — Instant Feedback:**
-       - Từng câu hiển thị phản hồi ngay khi người dùng bấm chọn (xanh `✓ Chính xác (+1)` / đỏ `✗ Sai (Đáp án đúng: ...)`).
+  - Tổ chức toàn bộ 3 dạng bài theo cơ chế Tự Luyện Tập (Practice Mode), làm câu nào biết đáp án và xem giải thích ngay câu đó, không có nút "Nộp bài", không kiểm tra hình thức:
+    1. **Part 1 (Picture Choice) & Part 3 (Multiple Choice):**
+       - Chọn đáp án A/B/C -> Hiển thị ngay kết quả đúng (xanh `✓ Chính xác (+1)`) / sai (đỏ `✗ Sai (Đáp án đúng: ...)`).
        - Hộp giải thích chi tiết `💡 Giải thích: ...` hiển thị ngay bên dưới câu hỏi.
-       - Tự động hoàn thành và lưu điểm số khi trả lời đủ 5 câu.
-    2. **Part 2 (Matching Nối Thông Tin) — Bố cục 2 Cột Chuẩn Cambridge:**
-       - Cột trái: Tiêu đề danh mục, Example 0 mẫu chuẩn `[ B ]`, 5 câu hỏi 6–10 với ô vuông chọn chữ cái `[ A–H ]` dạng overlay select không bị vỡ/cắt chữ.
-       - Cột phải: Bảng đối chiếu 8 lựa chọn A–H gọn gàng kèm badge `[Câu X]` khi đã chọn.
-       - Cơ chế bảo toàn tính khách quan: Bắt buộc làm xong cả 5 câu mới cho nộp bài (`submitKetPart()`); chỉ khi nộp bài mới hiển thị kết quả đúng/sai và giải thích chi tiết cho cả 5 câu.
-  - State persistence in `localStorage` (`tadr_listening_practice`) with submission scoring, answer evaluation, detailed Vietnamese explanations, and confirmed reset.
+    2. **Part 2 (Matching Nối Thông Tin — Bố cục 2 Cột Chuẩn Cambridge):**
+       - Cột trái: Tiêu đề danh mục, Example 0 mẫu chuẩn `[ B ]`, 5 câu hỏi 6–10 với ô vuông chọn chữ cái `[ A–H ]` dạng overlay select.
+       - Cột phải: Bảng đối chiếu 8 lựa chọn A–H gọn gàng, hiển thị trạng thái `[✓ Câu X]` hoặc `[✗ Câu X]`.
+       - Ngay khi chọn chữ cái cho từng câu: Ô lập tức đổi màu xanh/đỏ, hiện badge đúng/sai và hộp giải thích chi tiết `💡 Giải thích: ...` ngay dưới câu hỏi.
+    3. **Tiến độ & Làm lại:**
+       - Tabs hiển thị tiến độ tức thời: `✓ Đã làm: X/5` (không còn chữ `Đã nộp`).
+       - Footer hiển thị tiến độ `Tiến độ: X/5 câu · Y đúng` hoặc tổng điểm `Điểm số: X/5 (Y%)` và nút `🔄 Làm lại phần này`.
+  - State persistence in `localStorage` (`tadr_listening_practice`) with real-time scoring, detailed Vietnamese explanations, and confirmed reset.
   - Integrated with bottom sticky audio player via `openKetPracticePart(ket, test, part)`.
 
 ## Todo
