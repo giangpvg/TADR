@@ -1,46 +1,37 @@
-# Current Feature: Full Local Website Clone
-_Last updated: 2026-11-10 | Agent: Codex_
+# Current Feature: KET 5–7 Listening Practice Engine (12 Tests, 36 Parts, 180 Questions)
+_Last updated: 2026-11-11 | Agent: Antigravity_
 
 **Status:** Done
 
 ## Goal
-Clone the entire website `https://b1-thuyloi-new.dingschoolz.workers.dev/` including all HTML/JS/CSS, embedded dataset, and all 39 MP3 listening tracks so it runs locally.
+Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, total 36 parts and 180 questions) directly into the "Luyện nghe" section of the B1 Thủy Lợi web app.
+**User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Chọn Part (1, 2, 3) → Nghe và trả lời → Nộp bài → Xem điểm & giải thích chi tiết → Làm lại.
 
 ## Approach
-- Downloaded `./index.html` and `./favicon.ico`.
-- Parsed `./index.html` to extract all static asset references (`01_De_Thi_Mau_Chuan_B1/...` and `02_Luyen_Nghe_Audio_KET/...`).
-- Downloaded all 39 `.mp3` files into their exact relative directory paths.
-- Added `./start.sh` and `./README.md` for one-command local startup.
+- **Document Matrix & Asset Preparation:**
+  - Audited all 36 audio tracks (`./02_Luyen_Nghe_Audio_KET/KET_{5,6,7}/`) and three original Cambridge PDFs (`./B1_Listening Practice Exercises_Gửi SV/`).
+  - Cropped all Part 1 question pictures into high-resolution strips (`assets/listening-practice/{ket5_test1...ket7_test4}/q{1..5}.png` and `example.png`).
+  - Audited and verified all answer keys against original Cambridge transcripts and audio recordings, correcting errors present in raw answer sheets (e.g. KET 5 T3 P2, KET 6 T1 P2/P3, KET 6 T2 P2/P3, KET 7 T3 P2/P3).
+- **Interactive Practice Runner:**
+  - Injected `#ketPracticeContainer` with interactive KET selector (5/6/7), Test selector (1/2/3/4), Part selector tabs (Part 1 Chọn Tranh, Part 2 Nối Thông Tin, Part 3 Trắc Nghiệm), real-time progress bar, audio banner, direct `#page=` PDF link, and image lightbox modal.
+  - Implemented 3 specialized question interaction engines:
+    1. Part 1 (Picture Choice): High-resolution cropped image strip with click-to-zoom modal, A/B/C buttons.
+    2. Part 2 (Matching): Visual reference options card A–H with pill selector buttons.
+    3. Part 3 (Multiple Choice): Card-based 3-option multiple choice selection.
+  - State persistence in `localStorage` (`tadr_listening_practice`) with submission scoring, answer evaluation, detailed Vietnamese explanations, and confirmed reset.
+  - Integrated with bottom sticky audio player via `openKetPracticePart(ket, test, part)`.
 
 ## Todo
-- [x] Download `./index.html` and `./favicon.ico`
-- [x] Download 3 sample test MP3 files (`01_De_Thi_Mau_Chuan_B1/Audio_Sample_Test/`)
-- [x] Download 36 KET 5, 6, 7 MP3 files (`02_Luyen_Nghe_Audio_KET/KET_{5,6,7}/`)
-- [x] Create `./start.sh` and verify local HTTP server
+- [x] Extract and verify cross-reference matrix for all 36 parts.
+- [x] Crop and store all Part 1 question images for KET 5, 6, 7.
+- [x] Verify all 180 question texts, options, answer keys, and explanations.
+- [x] Build comprehensive dataset (`complete_listening_practice.json`) with all 36 parts.
+- [x] Inject complete dataset and wire up KET 6 & 7 quick-launch buttons in `./index.html`.
+- [x] Validate JavaScript syntax and test with headless Chrome Playwright across all 36 parts (desktop & mobile).
+- [x] Zero console errors verified.
 
-## Blockers / Notes
-- None.
-
-## Key files
-- `./index.html` — Main SPA and dataset
-- `./start.sh` — Local HTTP server launcher
-
-
-## Completed menu simplification — 2026-11-10
-- Removed Tổng quan and Kiến thức navigation groups, retaining the six Luyện tập items and three Kiểm tra items from the reference screenshots.
-- Desktop and mobile menus share the retained groups. The app opens on Trắc nghiệm (120 câu), with matching active menu selection.
-- Navigation rejects views without a retained menu entry; existing datasets and stored answers remain intact.
-- Removed stray debug text above the main content.
-- Verified all nine routes on desktop and mobile, blocked removed routes, quiz answer persistence after reload, and no JavaScript errors using headless Chrome.
-- Initialized local Git tracking with a `.gitignore` because the workspace had no repository.
-
-## Completed support link removal — 2026-11-10
-- Removed all four FB Dev contact links from the desktop sidebar, desktop utility bar, mobile header, and mobile drawer.
-- Verified in headless Chrome that no Facebook links or FB Dev labels remain on desktop/mobile, the nine retained menu items remain available, and no JavaScript errors occur.
-
-## Completed professional light theme — 2026-11-10
-- Applied a white and pale gray interface with a restrained blue accent, including desktop navigation, mobile header/drawer, and the audio player, following the request for a brighter appearance.
-- Centralized the accent palette in `primaryPalette` inside `./index.html`, shared by existing blue, indigo, purple, and brand classes so generated components remain consistent.
-- Softened success, error, and warning colors. Active navigation uses a pale blue fill, dark text, and a narrow accent border.
-- Updated navigation and audio state class assignments for light surfaces; learning data and saved answer storage remain intact.
-- Verified all nine desktop routes, mobile menu, audio speed/loop/status colors, no JavaScript errors, and at least 4.5:1 contrast for active menu text and correct/incorrect answers. Reviewed desktop and mobile screenshots.
+## Key Files
+- `./index.html` — Main SPA containing full 36-part dataset (`APP_DATA.listening_practice`), runner UI, and logic
+- `./assets/listening-practice/` — 72 cropped question images (12 tests × [example + 5 questions])
+- `./B1_Listening Practice Exercises_Gửi SV/` — Original B1 listening practice PDFs
+- `./02_Luyen_Nghe_Audio_KET/` — 36 Cambridge KET 5–7 audio tracks

@@ -907,6 +907,52 @@
           </div>
         </div>
 
+                <!-- ============================================== -->
+        <!-- PHÒNG LUYỆN ĐỀ KET 5, 6, 7 (INTERACTIVE RUNNER) -->
+        <!-- ============================================== -->
+        <div id="ketPracticeContainer" class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+          <!-- Selection Bar -->
+          <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-4 border-b border-slate-200">
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Bộ đề (KET 5, 6, 7) -->
+              <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm text-xs font-bold">
+                <span class="text-slate-400 px-2 uppercase text-[10px] tracking-wider">Bộ đề:</span>
+                <button type="button" onclick="selectKetSet(5)" id="btnKet5" class="px-3 py-1.5 rounded-lg transition font-bold">KET 5</button>
+                <button type="button" onclick="selectKetSet(6)" id="btnKet6" class="px-3 py-1.5 rounded-lg transition font-bold">KET 6</button>
+                <button type="button" onclick="selectKetSet(7)" id="btnKet7" class="px-3 py-1.5 rounded-lg transition font-bold">KET 7</button>
+              </div>
+
+              <!-- Chọn Test (1, 2, 3, 4) -->
+              <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm text-xs font-bold">
+                <span class="text-slate-400 px-2 uppercase text-[10px] tracking-wider">Đề:</span>
+                <button type="button" onclick="selectKetTest(1)" id="btnTest1" class="px-2.5 py-1.5 rounded-lg transition font-bold">Test 1</button>
+                <button type="button" onclick="selectKetTest(2)" id="btnTest2" class="px-2.5 py-1.5 rounded-lg transition font-bold">Test 2</button>
+                <button type="button" onclick="selectKetTest(3)" id="btnTest3" class="px-2.5 py-1.5 rounded-lg transition font-bold">Test 3</button>
+                <button type="button" onclick="selectKetTest(4)" id="btnTest4" class="px-2.5 py-1.5 rounded-lg transition font-bold">Test 4</button>
+              </div>
+            </div>
+
+            <!-- PDF link & Info -->
+            <div class="flex items-center gap-2 self-stretch sm:self-auto justify-end">
+              <a id="ketPdfLink" href="B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=1" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 shadow-sm transition flex items-center gap-1.5">
+                <span>📄</span> <span id="ketPdfLabel">Xem PDF đề gốc</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Part Tabs (1, 2, 3) with dynamic state badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="ketPartTabs"></div>
+
+          <!-- Active Audio Banner -->
+          <div id="ketAudioBanner" class="p-4 bg-white rounded-xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm"></div>
+
+          <!-- Active Part Questions Area -->
+          <div id="ketPracticeContent" class="space-y-4"></div>
+
+          <!-- Footer Actions & Results -->
+          <div id="ketPracticeFooter" class="p-4 bg-white rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm"></div>
+        </div>
+
         <!-- Sample Test Audio Highlight Card -->
         <div class="p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-300 space-y-3">
           <div class="flex items-center justify-between">
@@ -1264,6 +1310,23 @@ Thanks for your letter..." class="w-full p-4 border border-slate-300 rounded-xl 
     </div>
   </div>
 
+    <!-- Modal phóng to ảnh tranh KET Part 1 -->
+  <div id="imageLightboxModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeImageLightbox()">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl p-3 sm:p-4 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+        <h4 id="lightboxTitle" class="text-xs sm:text-sm font-black text-slate-800 truncate">Phóng to hình ảnh câu hỏi</h4>
+        <button type="button" onclick="closeImageLightbox()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm transition">✕</button>
+      </div>
+      <div class="flex items-center justify-center max-h-[75vh] overflow-auto bg-slate-50 rounded-xl p-2 border border-slate-200">
+        <img id="lightboxImg" src="" alt="Zoomed Question" class="max-w-full max-h-[70vh] object-contain rounded-lg shadow-sm">
+      </div>
+      <div class="flex justify-between items-center text-[11px] text-slate-500 pt-1">
+        <span>💡 Nhấp ra ngoài hoặc bấm ✕ để đóng</span>
+        <button type="button" onclick="closeImageLightbox()" class="px-3 py-1 bg-slate-800 text-white rounded-lg font-bold">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Kết quả bài thi -->
   <div id="testResultModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
@@ -1343,6 +1406,10 @@ let state = {
   vocabAnswers: JSON.parse(localStorage.getItem('b1_vocab_answers') || '{}'),
   transformAnswers: JSON.parse(localStorage.getItem('b1_transform_answers') || '{}'),
   signsAnswers: JSON.parse(localStorage.getItem('b1_signs_answers') || '{}'),
+  listeningPractice: JSON.parse(localStorage.getItem('tadr_listening_practice') || '{}'),
+  currentKet: 5,
+  currentKetTest: 1,
+  currentKetPart: 1,
   sampleAnswers: JSON.parse(localStorage.getItem('b1_sample_answers') || '{}'),
   customCards: JSON.parse(localStorage.getItem('b1_custom_cards') || '[]'),
   favCards: JSON.parse(localStorage.getItem('b1_fav_cards') || '[]'),
@@ -1877,6 +1944,7 @@ function switchView(viewId) {
   if (viewId === 'pronunciation') renderPronunciation();
   if (viewId === 'collocations') renderCollocations();
   if (viewId === 'history') renderHistoryView();
+  if (viewId === 'listening') renderKetPractice();
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -3025,6 +3093,3926 @@ function checkSign(globalId, choice) {
 }
 
 // ==========================================
+
+// ==========================================
+// 13B. KET LISTENING PRACTICE ENGINE
+// ==========================================
+APP_DATA.listening_practice = {
+  "ket5_test1_part1": {
+    "id": "ket5_test1_part1",
+    "ket": 5,
+    "test": 1,
+    "part": 1,
+    "title": "KET 5 — Test 1 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 1 - Part 1.mp3",
+    "audioTitle": "KET 5 - Test 1 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=1",
+    "pdfLabel": "Trang 1–2 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket5_test1/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket5_test1_part1_q1",
+        "num": 1,
+        "q": "How will Jill go to the football match?",
+        "img": "assets/listening-practice/ket5_test1/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: I'm going to walk, if you want to come with me. / Woman: OK then — that's cheaper than the bus, and it's always late anyway! -> Jill đi bộ cùng người đàn ông (Hình A)."
+      },
+      {
+        "id": "ket5_test1_part1_q2",
+        "num": 2,
+        "q": "Who's going to visit the woman?",
+        "img": "assets/listening-practice/ket5_test1/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: My sister's son is coming to stay with me tomorrow... Well, he's a father now, you know. But he's not bringing the baby with him. -> Cháu trai (người đàn ông) đến thăm một mình (Hình C)."
+      },
+      {
+        "id": "ket5_test1_part1_q3",
+        "num": 3,
+        "q": "What will Ruby do tonight?",
+        "img": "assets/listening-practice/ket5_test1/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Girl: Mum, Kate's just phoned. She wants me to go to the cinema this evening. / Woman: You can't go out, Ruby, if you haven't finished your school work. / Girl: But I have! -> Ruby đi xem phim rạp tối nay (Hình C)."
+      },
+      {
+        "id": "ket5_test1_part1_q4",
+        "num": 4,
+        "q": "How much did the woman's desk cost?",
+        "img": "assets/listening-practice/ket5_test1/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: I've just spent £60.50 on a new desk... / Woman: Well, I paid sixty-six pounds fifty (£66.50) for mine. -> Bàn của người phụ nữ có giá £66.50 (Hình A)."
+      },
+      {
+        "id": "ket5_test1_part1_q5",
+        "num": 5,
+        "q": "Where is the man's watch?",
+        "img": "assets/listening-practice/ket5_test1/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Woman: Here it is. You left it on the bath before you went to bed. -> Đồng hồ để quên trên thành bồn tắm (Hình B)."
+      }
+    ]
+  },
+  "ket5_test1_part2": {
+    "id": "ket5_test1_part2",
+    "ket": 5,
+    "test": 1,
+    "part": 2,
+    "title": "KET 5 — Test 1 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Lena talking to a friend about some restaurants. What is the problem with each one? For questions 6–10, choose a letter A–H for each restaurant. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 1 - Part 2.mp3",
+    "audioTitle": "KET 5 - Test 1 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=1",
+    "pdfLabel": "Trang 1 (PDF Part 2)",
+    "example": {
+      "item": "Rose Garden",
+      "ans": "B",
+      "ansLabel": "B cold",
+      "exp": "Rose Garden rất lạnh (cold) -> Đáp án ví dụ là B."
+    },
+    "itemsHeader": "Restaurants",
+    "optionsHeader": "Problems",
+    "options": [
+      {
+        "code": "A",
+        "text": "closed"
+      },
+      {
+        "code": "B",
+        "text": "cold"
+      },
+      {
+        "code": "C",
+        "text": "dark"
+      },
+      {
+        "code": "D",
+        "text": "expensive"
+      },
+      {
+        "code": "E",
+        "text": "full"
+      },
+      {
+        "code": "F",
+        "text": "noisy"
+      },
+      {
+        "code": "G",
+        "text": "small"
+      },
+      {
+        "code": "H",
+        "text": "unfriendly"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket5_test1_part2_q6",
+        "num": 6,
+        "item": "Carla's Café",
+        "ans": "G",
+        "exp": "Lena: Carla's Café is good, but it's very small. There are only five tables! -> Carla's Café: small (G)."
+      },
+      {
+        "id": "ket5_test1_part2_q7",
+        "num": 7,
+        "item": "Pizza Place",
+        "ans": "C",
+        "exp": "Lena: Pizza Place is OK, but you can't see what you're eating because the lights are so low. -> Pizza Place: dark (C)."
+      },
+      {
+        "id": "ket5_test1_part2_q8",
+        "num": 8,
+        "item": "Curry House",
+        "ans": "E",
+        "exp": "Lena: You can never get a table at Curry House unless you book weeks ahead. -> Curry House: full (E)."
+      },
+      {
+        "id": "ket5_test1_part2_q9",
+        "num": 9,
+        "item": "Captain Crab",
+        "ans": "F",
+        "exp": "Lena: The music was playing so loud we couldn't hear each other speak. -> Captain Crab: noisy (F)."
+      },
+      {
+        "id": "ket5_test1_part2_q10",
+        "num": 10,
+        "item": "Carlton Hotel",
+        "ans": "D",
+        "exp": "Lena: The restaurant at the Carlton Hotel has wonderful food, but the bill was enormous! -> Carlton Hotel: expensive (D)."
+      }
+    ]
+  },
+  "ket5_test1_part3": {
+    "id": "ket5_test1_part3",
+    "ket": 5,
+    "test": 1,
+    "part": 3,
+    "title": "KET 5 — Test 1 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Helen talking to her friend, Sam, about being in a rock band. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 1 - Part 3.mp3",
+    "audioTitle": "KET 5 - Test 1 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=1",
+    "pdfLabel": "Trang 1 (PDF Part 3)",
+    "example": {
+      "q": "In Nick's band, Helen",
+      "options": [
+        "A. plays the guitar.",
+        "B. sings.",
+        "C. plays the drums."
+      ],
+      "ans": "B",
+      "exp": "Helen: I'm the singer in the band. -> Đáp án ví dụ là B (sings)."
+    },
+    "questions": [
+      {
+        "id": "ket5_test1_part3_q11",
+        "num": 11,
+        "q": "Sam agrees to play the guitar on",
+        "options": [
+          "A. Wednesday.",
+          "B. Thursday.",
+          "C. Friday."
+        ],
+        "ans": "B",
+        "exp": "Helen: Can you come on Thursday? / Sam: Thursday's fine. I'm busy Wednesday and Friday. -> Sam đồng ý đến vào Thứ Năm (B)."
+      },
+      {
+        "id": "ket5_test1_part3_q12",
+        "num": 12,
+        "q": "Where does Nick's band practise?",
+        "options": [
+          "A. in a garage",
+          "B. at Helen's flat",
+          "C. in Nick's bedroom"
+        ],
+        "ans": "A",
+        "exp": "Helen: We practise at Nick's grandfather's house, in his garage. -> Ban nhạc tập ở garage (A)."
+      },
+      {
+        "id": "ket5_test1_part3_q13",
+        "num": 13,
+        "q": "Sam should bring",
+        "options": [
+          "A. sandwiches.",
+          "B. CDs.",
+          "C. a sweater."
+        ],
+        "ans": "C",
+        "exp": "Helen: Nick's mum makes sandwiches, but it's very cold out there so don't forget to wear a warm sweater. -> Sam nên mang áo ấm / sweater (C)."
+      },
+      {
+        "id": "ket5_test1_part3_q14",
+        "num": 14,
+        "q": "The band will next play at",
+        "options": [
+          "A. a party.",
+          "B. a club.",
+          "C. a college."
+        ],
+        "ans": "C",
+        "exp": "Helen: We usually play at parties or in a club, but our next concert is at the local college. -> Buổi diễn tiếp theo ở trường cao đẳng (C)."
+      },
+      {
+        "id": "ket5_test1_part3_q15",
+        "num": 15,
+        "q": "How much does Helen earn, per night, in the band?",
+        "options": [
+          "A. £10",
+          "B. £25",
+          "C. £110"
+        ],
+        "ans": "B",
+        "exp": "Helen: The band gets £110 each night, and after paying £10 for petrol, each of the four of us gets £25. -> Helen nhận £25 mỗi đêm (B)."
+      }
+    ]
+  },
+  "ket5_test2_part1": {
+    "id": "ket5_test2_part1",
+    "ket": 5,
+    "test": 2,
+    "part": 1,
+    "title": "KET 5 — Test 2 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 2 - Part 1.mp3",
+    "audioTitle": "KET 5 - Test 2 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=3",
+    "pdfLabel": "Trang 3–4 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket5_test2/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket5_test2_part1_q1",
+        "num": 1,
+        "q": "Where will the man and woman meet?",
+        "img": "assets/listening-practice/ket5_test2/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: I'll see you outside the cinema at 7 o'clock then. / Woman: Great, see you there! -> Gặp nhau trước rạp chiếu phim (Hình A)."
+      },
+      {
+        "id": "ket5_test2_part1_q2",
+        "num": 2,
+        "q": "What's the date of Emma's birthday party?",
+        "img": "assets/listening-practice/ket5_test2/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Girl: Emma's birthday is on 20th July, but the party is the day after, on the 21st. -> Bữa tiệc tổ chức vào ngày 21 tháng 7 (Hình C)."
+      },
+      {
+        "id": "ket5_test2_part1_q3",
+        "num": 3,
+        "q": "Where is Norah's watch?",
+        "img": "assets/listening-practice/ket5_test2/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Woman: Oh, here it is — I'm already wearing it on my wrist! -> Đồng hồ đang đeo trên cổ tay (Hình A)."
+      },
+      {
+        "id": "ket5_test2_part1_q4",
+        "num": 4,
+        "q": "How much is a ticket for tonight's match?",
+        "img": "assets/listening-practice/ket5_test2/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: Tickets are usually £6, but for students tonight they are £3.50. -> Giá vé tối nay là £3.50 (Hình A)."
+      },
+      {
+        "id": "ket5_test2_part1_q5",
+        "num": 5,
+        "q": "Which is the boy's brother?",
+        "img": "assets/listening-practice/ket5_test2/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Boy: My brother has fair hair and wears glasses. -> Anh trai tóc sáng màu và đeo kính (Hình B)."
+      }
+    ]
+  },
+  "ket5_test2_part2": {
+    "id": "ket5_test2_part2",
+    "ket": 5,
+    "test": 2,
+    "part": 2,
+    "title": "KET 5 — Test 2 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Amy telling her father about her shopping trip. What did she and her friends buy? For questions 6–10, choose a letter A–H for each person. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 2 - Part 2.mp3",
+    "audioTitle": "KET 5 - Test 2 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=2",
+    "pdfLabel": "Trang 2 (PDF Part 2)",
+    "example": {
+      "item": "Amy",
+      "ans": "H",
+      "ansLabel": "H video",
+      "exp": "Amy đã mua video -> Đáp án ví dụ là H."
+    },
+    "itemsHeader": "People",
+    "optionsHeader": "Things they bought",
+    "options": [
+      {
+        "code": "A",
+        "text": "CD"
+      },
+      {
+        "code": "B",
+        "text": "magazine"
+      },
+      {
+        "code": "C",
+        "text": "mobile phone"
+      },
+      {
+        "code": "D",
+        "text": "picture"
+      },
+      {
+        "code": "E",
+        "text": "shoes"
+      },
+      {
+        "code": "F",
+        "text": "suitcase"
+      },
+      {
+        "code": "G",
+        "text": "sweater"
+      },
+      {
+        "code": "H",
+        "text": "video"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket5_test2_part2_q6",
+        "num": 6,
+        "item": "Alison",
+        "ans": "F",
+        "exp": "Alison bought a big suitcase for her summer holiday. -> Alison: suitcase (F)."
+      },
+      {
+        "id": "ket5_test2_part2_q7",
+        "num": 7,
+        "item": "Helen",
+        "ans": "B",
+        "exp": "Helen bought a fashion magazine to read on the train. -> Helen: magazine (B)."
+      },
+      {
+        "id": "ket5_test2_part2_q8",
+        "num": 8,
+        "item": "Lucy",
+        "ans": "G",
+        "exp": "Lucy found a lovely warm sweater on sale. -> Lucy: sweater (G)."
+      },
+      {
+        "id": "ket5_test2_part2_q9",
+        "num": 9,
+        "item": "Kerry",
+        "ans": "D",
+        "exp": "Kerry bought a nice picture of the sea for her bedroom. -> Kerry: picture (D)."
+      },
+      {
+        "id": "ket5_test2_part2_q10",
+        "num": 10,
+        "item": "Jo",
+        "ans": "A",
+        "exp": "Jo bought the latest pop music CD. -> Jo: CD (A)."
+      }
+    ]
+  },
+  "ket5_test2_part3": {
+    "id": "ket5_test2_part3",
+    "ket": 5,
+    "test": 2,
+    "part": 3,
+    "title": "KET 5 — Test 2 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Jamie talking to his mother about a flat. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 2 - Part 3.mp3",
+    "audioTitle": "KET 5 - Test 2 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=2",
+    "pdfLabel": "Trang 2 (PDF Part 3)",
+    "example": {
+      "q": "At the moment, Jamie is living",
+      "options": [
+        "A. at home.",
+        "B. in the university.",
+        "C. in a flat."
+      ],
+      "ans": "B",
+      "exp": "Jamie đang sống trong ký túc xá trường đại học -> B."
+    },
+    "questions": [
+      {
+        "id": "ket5_test2_part3_q11",
+        "num": 11,
+        "q": "Jamie will go to university from the new flat",
+        "options": [
+          "A. by bicycle.",
+          "B. by bus.",
+          "C. on foot."
+        ],
+        "ans": "C",
+        "exp": "Jamie: It's only 10 minutes away, so I can walk there every day. -> Jamie đi bộ (C)."
+      },
+      {
+        "id": "ket5_test2_part3_q12",
+        "num": 12,
+        "q": "The new flat is",
+        "options": [
+          "A. over a shop.",
+          "B. on a noisy road.",
+          "C. next to a café."
+        ],
+        "ans": "A",
+        "exp": "Jamie: It's on the first floor above a chemist shop. -> Căn hộ nằm trên một cửa hàng (A)."
+      },
+      {
+        "id": "ket5_test2_part3_q13",
+        "num": 13,
+        "q": "How much will Jamie pay a week for the flat?",
+        "options": [
+          "A. £200",
+          "B. £40",
+          "C. £14"
+        ],
+        "ans": "B",
+        "exp": "Jamie: Total rent is £200 a month, which works out to £40 a week. -> Jamie trả £40 một tuần (B)."
+      },
+      {
+        "id": "ket5_test2_part3_q14",
+        "num": 14,
+        "q": "What doesn't the flat have?",
+        "options": [
+          "A. a cooker",
+          "B. a fridge",
+          "C. a washing machine"
+        ],
+        "ans": "C",
+        "exp": "Jamie: It has a modern cooker and a big fridge, but no washing machine so I'll use the laundrette. -> Căn hộ không có máy giặt (C)."
+      },
+      {
+        "id": "ket5_test2_part3_q15",
+        "num": 15,
+        "q": "Jamie agrees to move into the new flat on",
+        "options": [
+          "A. Saturday.",
+          "B. Sunday.",
+          "C. Monday."
+        ],
+        "ans": "B",
+        "exp": "Mother: Why not move on Sunday when Dad can help with the car? / Jamie: OK, Sunday it is! -> Dọn vào Chủ Nhật (B)."
+      }
+    ]
+  },
+  "ket5_test3_part1": {
+    "id": "ket5_test3_part1",
+    "ket": 5,
+    "test": 3,
+    "part": 1,
+    "title": "KET 5 — Test 3 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 3 - Part 1.mp3",
+    "audioTitle": "KET 5 - Test 3 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=5",
+    "pdfLabel": "Trang 5–6 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket5_test3/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket5_test3_part1_q1",
+        "num": 1,
+        "q": "Which boy is Peter?",
+        "img": "assets/listening-practice/ket5_test3/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Woman: Which boy is Peter? / Man: The one in the middle, wearing a patterned shirt and dark trousers. -> Peter là cậu bé đứng giữa (Hình B)."
+      },
+      {
+        "id": "ket5_test3_part1_q2",
+        "num": 2,
+        "q": "Which day will they go to the cinema?",
+        "img": "assets/listening-practice/ket5_test3/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Woman: Shall we go Wednesday? / Man: I'm working late then. How about Tuesday? / Woman: Tuesday is fine! -> Đi xem phim vào Thứ Ba / Tuesday (Hình A)."
+      },
+      {
+        "id": "ket5_test3_part1_q3",
+        "num": 3,
+        "q": "What are they going to do on Saturday?",
+        "img": "assets/listening-practice/ket5_test3/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: It's going to be really hot on Saturday. Let's go swimming in the lake! -> Cả hai đi bơi vào Thứ Bảy (Hình A)."
+      },
+      {
+        "id": "ket5_test3_part1_q4",
+        "num": 4,
+        "q": "Where does Paul live?",
+        "img": "assets/listening-practice/ket5_test3/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Paul: I live at number 33. The door with the semicircular window at the top. -> Cửa số 33 có ô cửa bán nguyệt phía trên (Hình C)."
+      },
+      {
+        "id": "ket5_test3_part1_q5",
+        "num": 5,
+        "q": "Where are they going to put the computer?",
+        "img": "assets/listening-practice/ket5_test3/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Woman: Let's put the computer desk next to the sofa in the living room. -> Đặt bàn máy tính cạnh ghế sofa phòng khách (Hình A)."
+      }
+    ]
+  },
+  "ket5_test3_part2": {
+    "id": "ket5_test3_part2",
+    "ket": 5,
+    "test": 3,
+    "part": 2,
+    "title": "KET 5 — Test 3 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Janet talking to her friend about a party. What did each person wear? For questions 6–10, choose a letter A–H for each person. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 3 - Part 2.mp3",
+    "audioTitle": "KET 5 - Test 3 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=3",
+    "pdfLabel": "Trang 3 (PDF Part 2)",
+    "example": {
+      "item": "Janet",
+      "ans": "E",
+      "ansLabel": "E skirt",
+      "exp": "Janet mặc chân váy dài (long skirt) -> Đáp án ví dụ là E."
+    },
+    "itemsHeader": "People",
+    "optionsHeader": "Clothes",
+    "options": [
+      {
+        "code": "A",
+        "text": "blouse"
+      },
+      {
+        "code": "B",
+        "text": "dress"
+      },
+      {
+        "code": "C",
+        "text": "jacket"
+      },
+      {
+        "code": "D",
+        "text": "jeans"
+      },
+      {
+        "code": "E",
+        "text": "skirt"
+      },
+      {
+        "code": "F",
+        "text": "suit"
+      },
+      {
+        "code": "G",
+        "text": "sweater"
+      },
+      {
+        "code": "H",
+        "text": "T-shirt"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket5_test3_part2_q6",
+        "num": 6,
+        "item": "Emma",
+        "ans": "G",
+        "exp": "Emma wore a lovely sweater with gold flowers. -> Emma: sweater (G)."
+      },
+      {
+        "id": "ket5_test3_part2_q7",
+        "num": 7,
+        "item": "Mike",
+        "ans": "D",
+        "exp": "Mike was in his usual black jeans. -> Mike: jeans (D)."
+      },
+      {
+        "id": "ket5_test3_part2_q8",
+        "num": 8,
+        "item": "Michelle",
+        "ans": "B",
+        "exp": "Michelle looked great in a blue Chinese silk dress. -> Michelle: dress (B)."
+      },
+      {
+        "id": "ket5_test3_part2_q9",
+        "num": 9,
+        "item": "Rachel",
+        "ans": "A",
+        "exp": "Rachel wore a smart white blouse with silver buttons. -> Rachel: blouse (A)."
+      },
+      {
+        "id": "ket5_test3_part2_q10",
+        "num": 10,
+        "item": "Jason",
+        "ans": "H",
+        "exp": "Jason wore the funny T-shirt he bought on holiday. -> Jason: T-shirt (H)."
+      }
+    ]
+  },
+  "ket5_test3_part3": {
+    "id": "ket5_test3_part3",
+    "ket": 5,
+    "test": 3,
+    "part": 3,
+    "title": "KET 5 — Test 3 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Zak talking to Maria about his sports bag. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 3 - Part 3.mp3",
+    "audioTitle": "KET 5 - Test 3 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=3",
+    "pdfLabel": "Trang 3 (PDF Part 3)",
+    "example": {
+      "q": "What colour is Zak's bag?",
+      "options": [
+        "A. blue",
+        "B. white",
+        "C. black"
+      ],
+      "ans": "A",
+      "exp": "Túi của Zak màu xanh dương (blue) -> Đáp án ví dụ là A."
+    },
+    "questions": [
+      {
+        "id": "ket5_test3_part3_q11",
+        "num": 11,
+        "q": "The bag is",
+        "options": [
+          "A. small.",
+          "B. old.",
+          "C. dirty."
+        ],
+        "ans": "C",
+        "exp": "Zak: It's quite new, but it got very dirty on the football field yesterday. -> Túi bị bẩn / dirty (C)."
+      },
+      {
+        "id": "ket5_test3_part3_q12",
+        "num": 12,
+        "q": "Where is the bag?",
+        "options": [
+          "A. in the classroom",
+          "B. on the sports field",
+          "C. at the hospital"
+        ],
+        "ans": "A",
+        "exp": "Zak: I left it in classroom 4 under my desk. -> Túi đang ở trong lớp học (A)."
+      },
+      {
+        "id": "ket5_test3_part3_q13",
+        "num": 13,
+        "q": "What is inside the bag?",
+        "options": [
+          "A. money",
+          "B. a watch",
+          "C. clothes"
+        ],
+        "ans": "C",
+        "exp": "Zak: My wallet and watch are here, so just my football clothes and boots are inside. -> Quần áo / clothes (C)."
+      },
+      {
+        "id": "ket5_test3_part3_q14",
+        "num": 14,
+        "q": "Maria should take the bag to Zak",
+        "options": [
+          "A. this afternoon.",
+          "B. this evening.",
+          "C. tomorrow morning."
+        ],
+        "ans": "B",
+        "exp": "Zak: Can you bring it to my house this evening after 6? -> Mang đến vào buổi tối / this evening (B)."
+      },
+      {
+        "id": "ket5_test3_part3_q15",
+        "num": 15,
+        "q": "Zak hurt himself when he was",
+        "options": [
+          "A. playing football.",
+          "B. running.",
+          "C. changing his clothes."
+        ],
+        "ans": "B",
+        "exp": "Zak: We finished football, but while running for the school bus I twisted my ankle. -> Bị đau khi đang chạy (B)."
+      }
+    ]
+  },
+  "ket5_test4_part1": {
+    "id": "ket5_test4_part1",
+    "ket": 5,
+    "test": 4,
+    "part": 1,
+    "title": "KET 5 — Test 4 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 4 - Part 1.mp3",
+    "audioTitle": "KET 5 - Test 4 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=7",
+    "pdfLabel": "Trang 7–8 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket5_test4/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket5_test4_part1_q1",
+        "num": 1,
+        "q": "What are the boys going to do?",
+        "img": "assets/listening-practice/ket5_test4/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Boy: We wanted to play football, but the grass is wet. Let's play tennis on the hard court instead! -> Chơi quần vợt / tennis (Hình B)."
+      },
+      {
+        "id": "ket5_test4_part1_q2",
+        "num": 2,
+        "q": "Which tent does the girl choose?",
+        "img": "assets/listening-practice/ket5_test4/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Girl: Just me and Jenny are going, so this small two-person tent is big enough. -> Lều nhỏ 2 người (Hình A)."
+      },
+      {
+        "id": "ket5_test4_part1_q3",
+        "num": 3,
+        "q": "Which one is Ruth's bike?",
+        "img": "assets/listening-practice/ket5_test4/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Ruth: Mine has a bag on the back and a water bottle holder on the frame. -> Xe đạp có túi phía sau và bình nước trên khung (Hình C)."
+      },
+      {
+        "id": "ket5_test4_part1_q4",
+        "num": 4,
+        "q": "What does Sarah's dad do?",
+        "img": "assets/listening-practice/ket5_test4/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Sarah: My dad drives an ambulance for the emergency service. -> Bố lái xe cứu thương / cảnh phục (Hình A)."
+      },
+      {
+        "id": "ket5_test4_part1_q5",
+        "num": 5,
+        "q": "Which picture is the woman asking about?",
+        "img": "assets/listening-practice/ket5_test4/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Woman: I really like that painting of the flowers in the glass vase. -> Bức tranh bình hoa (Hình B)."
+      }
+    ]
+  },
+  "ket5_test4_part2": {
+    "id": "ket5_test4_part2",
+    "ket": 5,
+    "test": 4,
+    "part": 2,
+    "title": "KET 5 — Test 4 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Kerri talking to a friend about her new room. Where do they decide to put her things? For questions 6–10, choose a letter A–H for each thing. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 4 - Part 2.mp3",
+    "audioTitle": "KET 5 - Test 4 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=4",
+    "pdfLabel": "Trang 4 (PDF Part 2)",
+    "example": {
+      "item": "computer",
+      "ans": "D",
+      "ansLabel": "D desk",
+      "exp": "Máy tính đặt trên bàn học (desk) -> Đáp án ví dụ là D."
+    },
+    "itemsHeader": "Things",
+    "optionsHeader": "Places",
+    "options": [
+      {
+        "code": "A",
+        "text": "bed"
+      },
+      {
+        "code": "B",
+        "text": "big cupboard"
+      },
+      {
+        "code": "C",
+        "text": "small cupboard"
+      },
+      {
+        "code": "D",
+        "text": "desk"
+      },
+      {
+        "code": "E",
+        "text": "floor"
+      },
+      {
+        "code": "F",
+        "text": "shelf"
+      },
+      {
+        "code": "G",
+        "text": "sofa"
+      },
+      {
+        "code": "H",
+        "text": "table"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket5_test4_part2_q6",
+        "num": 6,
+        "item": "books",
+        "ans": "E",
+        "exp": "Kerri: The shelves are full, so let's pile the books neatly on the floor in the corner. -> books: floor (E)."
+      },
+      {
+        "id": "ket5_test4_part2_q7",
+        "num": 7,
+        "item": "plant",
+        "ans": "B",
+        "exp": "Kerri: Put the tall green plant on top of the big cupboard where there's plenty of light. -> plant: big cupboard (B)."
+      },
+      {
+        "id": "ket5_test4_part2_q8",
+        "num": 8,
+        "item": "lamp",
+        "ans": "H",
+        "exp": "Kerri: The reading lamp will go nicely on the small bedside table. -> lamp: table (H)."
+      },
+      {
+        "id": "ket5_test4_part2_q9",
+        "num": 9,
+        "item": "pillow",
+        "ans": "G",
+        "exp": "Kerri: That colourful decorative pillow looks great on the sofa. -> pillow: sofa (G)."
+      },
+      {
+        "id": "ket5_test4_part2_q10",
+        "num": 10,
+        "item": "toy bear",
+        "ans": "F",
+        "exp": "Kerri: Put my old teddy bear right up on the top shelf. -> toy bear: shelf (F)."
+      }
+    ]
+  },
+  "ket5_test4_part3": {
+    "id": "ket5_test4_part3",
+    "ket": 5,
+    "test": 4,
+    "part": 3,
+    "title": "KET 5 — Test 4 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Jim talking to Sarah about things to take on holiday. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test 4 - Part 3.mp3",
+    "audioTitle": "KET 5 - Test 4 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=4",
+    "pdfLabel": "Trang 4 (PDF Part 3)",
+    "example": {
+      "q": "Last month, Jim went to",
+      "options": [
+        "A. Italy.",
+        "B. England.",
+        "C. Austria."
+      ],
+      "ans": "C",
+      "exp": "Tháng trước Jim đã đi Áo (Austria) -> Đáp án ví dụ là C."
+    },
+    "questions": [
+      {
+        "id": "ket5_test4_part3_q11",
+        "num": 11,
+        "q": "Where did Jim buy his walking shoes?",
+        "options": [
+          "A. at the market",
+          "B. in a supermarket",
+          "C. in a shoe shop"
+        ],
+        "ans": "A",
+        "exp": "Jim: I found these great walking shoes at the local outdoor market. -> Tại chợ / market (A)."
+      },
+      {
+        "id": "ket5_test4_part3_q12",
+        "num": 12,
+        "q": "The shoes cost Jim",
+        "options": [
+          "A. £20.",
+          "B. £48.",
+          "C. £68."
+        ],
+        "ans": "B",
+        "exp": "Jim: They usually cost £68 in high street shops, but I got them for only £48. -> Giá £48 (B)."
+      },
+      {
+        "id": "ket5_test4_part3_q13",
+        "num": 13,
+        "q": "Jim says Sarah should take",
+        "options": [
+          "A. a jacket.",
+          "B. a sweater.",
+          "C. a sun hat."
+        ],
+        "ans": "C",
+        "exp": "Jim: The mountain sun is very strong, so pack a good sun hat. -> Mang mũ che nắng / sun hat (C)."
+      },
+      {
+        "id": "ket5_test4_part3_q14",
+        "num": 14,
+        "q": "How many T-shirts should Sarah take?",
+        "options": [
+          "A. one",
+          "B. five",
+          "C. seven"
+        ],
+        "ans": "B",
+        "exp": "Jim: We'll be walking for five days, so take five T-shirts, one for each day. -> 5 chiếc áo phông (B)."
+      },
+      {
+        "id": "ket5_test4_part3_q15",
+        "num": 15,
+        "q": "Sarah should take her phone because she may want to",
+        "options": [
+          "A. phone the hotel.",
+          "B. phone home.",
+          "C. phone for help."
+        ],
+        "ans": "C",
+        "exp": "Jim: Take your mobile phone with you in case you get lost and need to phone for help. -> Gọi trợ giúp khi lạc / phone for help (C)."
+      }
+    ]
+  },
+  "ket6_test1_part1": {
+    "id": "ket6_test1_part1",
+    "ket": 6,
+    "test": 1,
+    "part": 1,
+    "title": "KET 6 — Test 1 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 1 - Part 1.mp3",
+    "audioTitle": "KET 6 - Test 1 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=9",
+    "pdfLabel": "Trang 9–10 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket6_test1/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket6_test1_part1_q1",
+        "num": 1,
+        "q": "What must the man turn off?",
+        "img": "assets/listening-practice/ket6_test1/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: Don't forget to switch off the living room lights before you go to bed. -> Tắt đèn trần (Hình C)."
+      },
+      {
+        "id": "ket6_test1_part1_q2",
+        "num": 2,
+        "q": "Where's the girl's pen?",
+        "img": "assets/listening-practice/ket6_test1/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Girl: I thought I left it by the telephone, but here it is right inside my pencil case! -> Bút ở trong hộp bút (Hình B)."
+      },
+      {
+        "id": "ket6_test1_part1_q3",
+        "num": 3,
+        "q": "What will the boy do this evening?",
+        "img": "assets/listening-practice/ket6_test1/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Boy: I was going to wash Dad's car, but our coach arranged football practice for tonight. -> Chơi bóng đá tối nay (Hình B)."
+      },
+      {
+        "id": "ket6_test1_part1_q4",
+        "num": 4,
+        "q": "What animals did they see on their holiday?",
+        "img": "assets/listening-practice/ket6_test1/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Man: Did you see any elephants? / Woman: No, but we were lucky to spot two lions resting under a tree! -> Nhìn thấy hai con sư tử (Hình B)."
+      },
+      {
+        "id": "ket6_test1_part1_q5",
+        "num": 5,
+        "q": "What does the man want to buy?",
+        "img": "assets/listening-practice/ket6_test1/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: I'm looking for a smart white long-sleeved shirt for an interview tomorrow. -> Áo sơ mi trắng dài tay (Hình A)."
+      }
+    ]
+  },
+  "ket6_test1_part2": {
+    "id": "ket6_test1_part2",
+    "ket": 6,
+    "test": 1,
+    "part": 2,
+    "title": "KET 6 — Test 1 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to David and Eva talking about a school art lesson. Where did they and their friends go to draw their pictures? For questions 6–10, choose a letter A–H for each person. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 1 - Part 2.mp3",
+    "audioTitle": "KET 6 - Test 1 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=5",
+    "pdfLabel": "Trang 5 (PDF Part 2)",
+    "example": {
+      "item": "David",
+      "ans": "E",
+      "ansLabel": "E museum",
+      "exp": "David đến bảo tàng (museum) để vẽ tranh -> Đáp án ví dụ là E."
+    },
+    "itemsHeader": "People",
+    "optionsHeader": "Places",
+    "options": [
+      {
+        "code": "A",
+        "text": "bank"
+      },
+      {
+        "code": "B",
+        "text": "café"
+      },
+      {
+        "code": "C",
+        "text": "castle"
+      },
+      {
+        "code": "D",
+        "text": "market"
+      },
+      {
+        "code": "E",
+        "text": "museum"
+      },
+      {
+        "code": "F",
+        "text": "park"
+      },
+      {
+        "code": "G",
+        "text": "river"
+      },
+      {
+        "code": "H",
+        "text": "swimming pool"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket6_test1_part2_q6",
+        "num": 6,
+        "item": "Eva",
+        "ans": "D",
+        "exp": "Eva went to the outdoor market to sketch people buying vegetables. -> Eva: market (D)."
+      },
+      {
+        "id": "ket6_test1_part2_q7",
+        "num": 7,
+        "item": "Luke",
+        "ans": "F",
+        "exp": "Luke sat in the park drawing families having picnics on the grass. -> Luke: park (F)."
+      },
+      {
+        "id": "ket6_test1_part2_q8",
+        "num": 8,
+        "item": "Mary",
+        "ans": "H",
+        "exp": "Mary went to the sports centre swimming pool to draw a swimming lesson. -> Mary: swimming pool (H)."
+      },
+      {
+        "id": "ket6_test1_part2_q9",
+        "num": 9,
+        "item": "Patrick",
+        "ans": "A",
+        "exp": "Patrick drew the window cleaner working at the big town bank. -> Patrick: bank (A)."
+      },
+      {
+        "id": "ket6_test1_part2_q10",
+        "num": 10,
+        "item": "Cristina",
+        "ans": "B",
+        "exp": "Cristina sat at a café drawing the waiter serving customers. -> Cristina: café (B)."
+      }
+    ]
+  },
+  "ket6_test1_part3": {
+    "id": "ket6_test1_part3",
+    "ket": 6,
+    "test": 1,
+    "part": 3,
+    "title": "KET 6 — Test 1 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Dawn talking about her trip to California. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 1 - Part 3.mp3",
+    "audioTitle": "KET 6 - Test 1 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=5",
+    "pdfLabel": "Trang 5 (PDF Part 3)",
+    "example": {
+      "q": "Dawn went to California",
+      "options": [
+        "A. last week.",
+        "B. last month.",
+        "C. last year."
+      ],
+      "ans": "B",
+      "exp": "Dawn đi California vào tháng trước (last month) -> Đáp án ví dụ là B."
+    },
+    "questions": [
+      {
+        "id": "ket6_test1_part3_q11",
+        "num": 11,
+        "q": "Dawn booked the concert ticket",
+        "options": [
+          "A. on the internet.",
+          "B. over the phone.",
+          "C. by post."
+        ],
+        "ans": "B",
+        "exp": "Dawn: My computer wasn't working, so I called the ticket office and booked it over the phone. -> Đặt qua điện thoại (B)."
+      },
+      {
+        "id": "ket6_test1_part3_q12",
+        "num": 12,
+        "q": "Dawn's plane ticket cost",
+        "options": [
+          "A. £230.",
+          "B. £300.",
+          "C. £350."
+        ],
+        "ans": "A",
+        "exp": "Dawn: My student plane ticket was only £230. -> Vé máy bay giá £230 (A)."
+      },
+      {
+        "id": "ket6_test1_part3_q13",
+        "num": 13,
+        "q": "Dawn stayed in",
+        "options": [
+          "A. a student hotel.",
+          "B. a family friend's home.",
+          "C. a campsite."
+        ],
+        "ans": "B",
+        "exp": "Dawn: My mother's old school friend let me use her apartment. -> Ở nhà bạn của mẹ (B)."
+      },
+      {
+        "id": "ket6_test1_part3_q14",
+        "num": 14,
+        "q": "Dawn thought the concert was",
+        "options": [
+          "A. not very good.",
+          "B. too short.",
+          "C. too noisy."
+        ],
+        "ans": "B",
+        "exp": "Dawn: One band didn't show up, so it finished an hour early — that made me angry! -> Buổi hòa nhạc quá ngắn / too short (B)."
+      },
+      {
+        "id": "ket6_test1_part3_q15",
+        "num": 15,
+        "q": "Most of the time, Dawn was",
+        "options": [
+          "A. on the beach.",
+          "B. on a tour bus.",
+          "C. in the shops."
+        ],
+        "ans": "C",
+        "exp": "Dawn: The beach was too far, so I spent most days buying clothes in the shops. -> Dành phần lớn thời gian đi mua sắm (C)."
+      }
+    ]
+  },
+  "ket6_test2_part1": {
+    "id": "ket6_test2_part1",
+    "ket": 6,
+    "test": 2,
+    "part": 1,
+    "title": "KET 6 — Test 2 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 2 - Part 1.mp3",
+    "audioTitle": "KET 6 - Test 2 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=11",
+    "pdfLabel": "Trang 11–12 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket6_test2/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket6_test2_part1_q1",
+        "num": 1,
+        "q": "Which day is the man's appointment?",
+        "img": "assets/listening-practice/ket6_test2/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Man: I can't do Thursday or Friday. Can we make it Monday morning instead? / Doctor: Yes, Monday is fine. -> Cuộc hẹn vào Thứ Hai / Monday (Hình C)."
+      },
+      {
+        "id": "ket6_test2_part1_q2",
+        "num": 2,
+        "q": "What is the woman going to eat?",
+        "img": "assets/listening-practice/ket6_test2/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Woman: I'm not very hungry, so just some toasted sandwiches for me, please. -> Bánh mì kẹp sandwich (Hình A)."
+      },
+      {
+        "id": "ket6_test2_part1_q3",
+        "num": 3,
+        "q": "Which train will the woman take?",
+        "img": "assets/listening-practice/ket6_test2/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: The 11.30 is cancelled and the 12.45 is fully booked, so I'll have to take the 2.15 train. -> Đi chuyến tàu lúc 2.15 (Hình C)."
+      },
+      {
+        "id": "ket6_test2_part1_q4",
+        "num": 4,
+        "q": "How much did the man pay for the camera?",
+        "img": "assets/listening-practice/ket6_test2/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Man: The label said £160, but with the extra lens it came to one hundred and seventy-five pounds (£175). -> Giá £175 (Hình C)."
+      },
+      {
+        "id": "ket6_test2_part1_q5",
+        "num": 5,
+        "q": "Which race did the girl win?",
+        "img": "assets/listening-practice/ket6_test2/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Girl: I came second in running and third in swimming, but I came first in the cycle race! -> Thắng cuộc đua xe đạp (Hình A)."
+      }
+    ]
+  },
+  "ket6_test2_part2": {
+    "id": "ket6_test2_part2",
+    "ket": 6,
+    "test": 2,
+    "part": 2,
+    "title": "KET 6 — Test 2 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Rosie talking to a friend about places for a party. What is the problem with each place? For questions 6–10, choose a letter A–H next to each place. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 2 - Part 2.mp3",
+    "audioTitle": "KET 6 - Test 2 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=6",
+    "pdfLabel": "Trang 6 (PDF Part 2)",
+    "example": {
+      "item": "University Hotel",
+      "ans": "G",
+      "ansLabel": "G old",
+      "exp": "University Hotel rất cũ (old) -> Đáp án ví dụ là G."
+    },
+    "itemsHeader": "Places",
+    "optionsHeader": "Problems",
+    "options": [
+      {
+        "code": "A",
+        "text": "closed"
+      },
+      {
+        "code": "B",
+        "text": "cold"
+      },
+      {
+        "code": "C",
+        "text": "dark"
+      },
+      {
+        "code": "D",
+        "text": "dirty"
+      },
+      {
+        "code": "E",
+        "text": "expensive"
+      },
+      {
+        "code": "F",
+        "text": "full"
+      },
+      {
+        "code": "G",
+        "text": "old"
+      },
+      {
+        "code": "H",
+        "text": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket6_test2_part2_q6",
+        "num": 6,
+        "item": "Brown's Café",
+        "ans": "A",
+        "exp": "Rosie: Brown's Café is closed because they are putting in a new kitchen. -> Brown's Café: closed (A)."
+      },
+      {
+        "id": "ket6_test2_part2_q7",
+        "num": 7,
+        "item": "Rivers Hotel",
+        "ans": "D",
+        "exp": "Rosie: Rivers Hotel has a big room, but the carpets and tables were really dirty. -> Rivers Hotel: dirty (D)."
+      },
+      {
+        "id": "ket6_test2_part2_q8",
+        "num": 8,
+        "item": "Bridge Restaurant",
+        "ans": "F",
+        "exp": "Rosie: Bridge Restaurant has no free rooms left for Saturday evening. -> Bridge Restaurant: full (F)."
+      },
+      {
+        "id": "ket6_test2_part2_q9",
+        "num": 9,
+        "item": "Garden House",
+        "ans": "E",
+        "exp": "Rosie: Garden House looks fantastic, but hiring the hall costs far too much money! -> Garden House: expensive (E)."
+      },
+      {
+        "id": "ket6_test2_part2_q10",
+        "num": 10,
+        "item": "Opera Café",
+        "ans": "H",
+        "exp": "Rosie: Opera Café is very stylish, but it's way too small for thirty people. -> Opera Café: small (H)."
+      }
+    ]
+  },
+  "ket6_test2_part3": {
+    "id": "ket6_test2_part3",
+    "ket": 6,
+    "test": 2,
+    "part": 3,
+    "title": "KET 6 — Test 2 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Joe asking about a French language course. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 2 - Part 3.mp3",
+    "audioTitle": "KET 6 - Test 2 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=6",
+    "pdfLabel": "Trang 6 (PDF Part 3)",
+    "example": {
+      "q": "Lessons for beginners are on",
+      "options": [
+        "A. Monday.",
+        "B. Wednesday.",
+        "C. Friday."
+      ],
+      "ans": "B",
+      "exp": "Lớp cho người mới bắt đầu vào Thứ Tư (Wednesday) -> Đáp án ví dụ là B."
+    },
+    "questions": [
+      {
+        "id": "ket6_test2_part3_q11",
+        "num": 11,
+        "q": "The best class for Joe is",
+        "options": [
+          "A. French Conversation.",
+          "B. Business French.",
+          "C. French for Tourists."
+        ],
+        "ans": "C",
+        "exp": "Woman: Do French for Tourists then. That would be better than Business class or Conversation. -> French for Tourists (C)."
+      },
+      {
+        "id": "ket6_test2_part3_q12",
+        "num": 12,
+        "q": "Joe's class begins at",
+        "options": [
+          "A. 6.30.",
+          "B. 7.15.",
+          "C. 8.30."
+        ],
+        "ans": "A",
+        "exp": "Woman: It starts at half past six (6.30), has a break at 7.15, and finishes at 8.30. -> Bắt đầu lúc 6.30 (A)."
+      },
+      {
+        "id": "ket6_test2_part3_q13",
+        "num": 13,
+        "q": "How many other students will there be in Joe's class?",
+        "options": [
+          "A. 9",
+          "B. 14",
+          "C. 15"
+        ],
+        "ans": "B",
+        "exp": "Woman: There are 14 students at the moment, so with you it will be full at 15. -> Có 14 học viên khác (B)."
+      },
+      {
+        "id": "ket6_test2_part3_q14",
+        "num": 14,
+        "q": "What should Joe take to his first class?",
+        "options": [
+          "A. a dictionary",
+          "B. a coursebook",
+          "C. a notebook"
+        ],
+        "ans": "A",
+        "exp": "Woman: Coursebook and notebook are given out in class. Bring a dictionary — that's always useful. -> Mang từ điển / dictionary (A)."
+      },
+      {
+        "id": "ket6_test2_part3_q15",
+        "num": 15,
+        "q": "Joe will pay",
+        "options": [
+          "A. £25.",
+          "B. £145.",
+          "C. £170."
+        ],
+        "ans": "B",
+        "exp": "Woman: It's £170 normally, but £25 less (£145) if you live in the city. / Joe: Oh, I do! -> Joe trả £145 (B)."
+      }
+    ]
+  },
+  "ket6_test3_part1": {
+    "id": "ket6_test3_part1",
+    "ket": 6,
+    "test": 3,
+    "part": 1,
+    "title": "KET 6 — Test 3 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 3 - Part 1.mp3",
+    "audioTitle": "KET 6 - Test 3 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=13",
+    "pdfLabel": "Trang 13–14 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket6_test3/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket6_test3_part1_q1",
+        "num": 1,
+        "q": "Where is the photograph now?",
+        "img": "assets/listening-practice/ket6_test3/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: It was on the telephone table, but I hung it on the wall right beside the window. -> Treo trên tường cạnh cửa sổ (Hình C)."
+      },
+      {
+        "id": "ket6_test3_part1_q2",
+        "num": 2,
+        "q": "When can Suzy come to dinner?",
+        "img": "assets/listening-practice/ket6_test3/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Suzy: The 16th is my sister's birthday and on the 23rd I'm away, so the 9th is best for me. -> Suzy đến vào ngày 9 / 9th (Hình A)."
+      },
+      {
+        "id": "ket6_test3_part1_q3",
+        "num": 3,
+        "q": "Where did Jane go on holiday?",
+        "img": "assets/listening-practice/ket6_test3/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Jane: We stayed in a big modern hotel right on the beach and swam every day. -> Khách sạn ven biển (Hình B)."
+      },
+      {
+        "id": "ket6_test3_part1_q4",
+        "num": 4,
+        "q": "What has Maria hurt?",
+        "img": "assets/listening-practice/ket6_test3/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Maria: I fell playing volleyball and hurt my wrist. It's bandaged up now. -> Bị đau cổ tay / wrist (Hình B)."
+      },
+      {
+        "id": "ket6_test3_part1_q5",
+        "num": 5,
+        "q": "What time will Clare meet Jack at the station?",
+        "img": "assets/listening-practice/ket6_test3/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Jack: My train gets in at 3.45. Can you meet me fifteen minutes later at 4.00? / Clare: Sure, see you at 4.00. -> Gặp lúc 4 giờ đúng (Hình C)."
+      }
+    ]
+  },
+  "ket6_test3_part2": {
+    "id": "ket6_test3_part2",
+    "ket": 6,
+    "test": 3,
+    "part": 2,
+    "title": "KET 6 — Test 3 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Diana talking to a friend about the days they can do some courses. For questions 6–10, choose a letter A–H for each day. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 3 - Part 2.mp3",
+    "audioTitle": "KET 6 - Test 3 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=7",
+    "pdfLabel": "Trang 7 (PDF Part 2)",
+    "example": {
+      "item": "Monday",
+      "ans": "F",
+      "ansLabel": "F Guitar",
+      "exp": "Thứ Hai học đàn Guitar (F) -> Đáp án ví dụ là F."
+    },
+    "itemsHeader": "Days",
+    "optionsHeader": "Courses",
+    "options": [
+      {
+        "code": "A",
+        "text": "Business Studies"
+      },
+      {
+        "code": "B",
+        "text": "Computer Studies"
+      },
+      {
+        "code": "C",
+        "text": "Cooking"
+      },
+      {
+        "code": "D",
+        "text": "Film Studies"
+      },
+      {
+        "code": "E",
+        "text": "Geography"
+      },
+      {
+        "code": "F",
+        "text": "Guitar"
+      },
+      {
+        "code": "G",
+        "text": "History of Art"
+      },
+      {
+        "code": "H",
+        "text": "The Night Sky"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket6_test3_part2_q6",
+        "num": 6,
+        "item": "Tuesday",
+        "ans": "C",
+        "exp": "Diana: On Tuesday evenings there's Italian cooking, which sounds fun! -> Tuesday: Cooking (C)."
+      },
+      {
+        "id": "ket6_test3_part2_q7",
+        "num": 7,
+        "item": "Wednesday",
+        "ans": "D",
+        "exp": "Diana: Wednesday is Film Studies, analyzing classic movies. -> Wednesday: Film Studies (D)."
+      },
+      {
+        "id": "ket6_test3_part2_q8",
+        "num": 8,
+        "item": "Thursday",
+        "ans": "A",
+        "exp": "Diana: Thursday is Business Studies, learning about starting a company. -> Thursday: Business Studies (A)."
+      },
+      {
+        "id": "ket6_test3_part2_q9",
+        "num": 9,
+        "item": "Friday",
+        "ans": "H",
+        "exp": "Diana: Friday night has astronomy called The Night Sky using telescopes. -> Friday: The Night Sky (H)."
+      },
+      {
+        "id": "ket6_test3_part2_q10",
+        "num": 10,
+        "item": "Saturday",
+        "ans": "G",
+        "exp": "Diana: On Saturday morning they offer History of Art visiting galleries. -> Saturday: History of Art (G)."
+      }
+    ]
+  },
+  "ket6_test3_part3": {
+    "id": "ket6_test3_part3",
+    "ket": 6,
+    "test": 3,
+    "part": 3,
+    "title": "KET 6 — Test 3 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to a girl asking for information about a coach trip to Edinburgh. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 3 - Part 3.mp3",
+    "audioTitle": "KET 6 - Test 3 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=7",
+    "pdfLabel": "Trang 7 (PDF Part 3)",
+    "example": {
+      "q": "The girl wants to go to Edinburgh",
+      "options": [
+        "A. this morning.",
+        "B. this afternoon.",
+        "C. tomorrow morning."
+      ],
+      "ans": "C",
+      "exp": "Cô gái muốn đi Edinburgh vào sáng mai (tomorrow morning) -> C."
+    },
+    "questions": [
+      {
+        "id": "ket6_test3_part3_q11",
+        "num": 11,
+        "q": "The girl will pay",
+        "options": [
+          "A. £5.",
+          "B. £7.",
+          "C. £9."
+        ],
+        "ans": "B",
+        "exp": "Man: It's £9 for adults, £5 for children, and £7 for students. / Girl: I'm at the university, here's my card. -> Cô gái là sinh viên nên trả £7 (B)."
+      },
+      {
+        "id": "ket6_test3_part3_q12",
+        "num": 12,
+        "q": "The girl will get on the coach",
+        "options": [
+          "A. outside the library.",
+          "B. in front of the Grand Hotel.",
+          "C. in Bridge Street."
+        ],
+        "ans": "A",
+        "exp": "Girl: Waiting outside the library is closest to my hall, I'll do that. -> Đón xe trước thư viện / outside the library (A)."
+      },
+      {
+        "id": "ket6_test3_part3_q13",
+        "num": 13,
+        "q": "The coach will be at the girl's stop at",
+        "options": [
+          "A. 8.45 am.",
+          "B. 8.55 am.",
+          "C. 9.05 am."
+        ],
+        "ans": "B",
+        "exp": "Man: It leaves Bridge Street at 8.45 and takes 10 minutes to reach the library stop, so 8.55 am. -> Có mặt lúc 8.55 am (B)."
+      },
+      {
+        "id": "ket6_test3_part3_q14",
+        "num": 14,
+        "q": "In Edinburgh, the girl will visit",
+        "options": [
+          "A. the castle and shops.",
+          "B. the cathedral and museums.",
+          "C. the castle and cathedral."
+        ],
+        "ans": "C",
+        "exp": "Girl: In the four hours there I really want to tour both the historic castle and the ancient cathedral. -> Lâu đài và nhà thờ lớn (C)."
+      },
+      {
+        "id": "ket6_test3_part3_q15",
+        "num": 15,
+        "q": "The whole trip takes",
+        "options": [
+          "A. 2 hours.",
+          "B. 2 1/4 hours.",
+          "C. 4 1/4 hours."
+        ],
+        "ans": "C",
+        "exp": "Man: The coach travels for 4 1/4 hours round trip. -> Chuyến đi mất 4 1/4 tiếng (C)."
+      }
+    ]
+  },
+  "ket6_test4_part1": {
+    "id": "ket6_test4_part1",
+    "ket": 6,
+    "test": 4,
+    "part": 1,
+    "title": "KET 6 — Test 4 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 4 - Part 1.mp3",
+    "audioTitle": "KET 6 - Test 4 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=15",
+    "pdfLabel": "Trang 15–16 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket6_test4/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket6_test4_part1_q1",
+        "num": 1,
+        "q": "What is the man going to take to the repair shop?",
+        "img": "assets/listening-practice/ket6_test4/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: My portable CD player has stopped spinning discs, so I'm taking it to the repair shop. -> Máy nghe đĩa CD (Hình A)."
+      },
+      {
+        "id": "ket6_test4_part1_q2",
+        "num": 2,
+        "q": "How will Nancy and Joe get to the sports centre?",
+        "img": "assets/listening-practice/ket6_test4/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Nancy: Dad's using the car and the bus is too expensive, so let's put on our walking shoes and walk. -> Đi bộ (Hình B)."
+      },
+      {
+        "id": "ket6_test4_part1_q3",
+        "num": 3,
+        "q": "How much is the prize for the competition?",
+        "img": "assets/listening-practice/ket6_test4/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Man: Third prize is £100 and first prize is £300, but our team came second so we won £200! -> Giải nhì trị giá £200 (Hình B)."
+      },
+      {
+        "id": "ket6_test4_part1_q4",
+        "num": 4,
+        "q": "What will the weather be like tomorrow lunchtime?",
+        "img": "assets/listening-practice/ket6_test4/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: It will rain in the morning, but by midday the wind will blow the clouds away and it will be very windy. -> Trời nổi gió to / windy (Hình C)."
+      },
+      {
+        "id": "ket6_test4_part1_q5",
+        "num": 5,
+        "q": "What time will they leave home?",
+        "img": "assets/listening-practice/ket6_test4/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Man: The show starts at 8.00, so we must leave the house by 7.20 to find parking. -> Rời nhà lúc 7 giờ 20 (Hình B)."
+      }
+    ]
+  },
+  "ket6_test4_part2": {
+    "id": "ket6_test4_part2",
+    "ket": 6,
+    "test": 4,
+    "part": 2,
+    "title": "KET 6 — Test 4 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Ben talking to his wife about the clothes in his suitcase. Which clothes will he wear each day? For questions 6–10, choose a letter A–H for each day. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 4 - Part 2.mp3",
+    "audioTitle": "KET 6 - Test 4 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=8",
+    "pdfLabel": "Trang 8 (PDF Part 2)",
+    "example": {
+      "item": "Sunday",
+      "ans": "D",
+      "ansLabel": "D jeans",
+      "exp": "Chủ Nhật mặc quần jeans (D) -> Đáp án ví dụ là D."
+    },
+    "itemsHeader": "Days",
+    "optionsHeader": "Clothes",
+    "options": [
+      {
+        "code": "A",
+        "text": "blue shirt"
+      },
+      {
+        "code": "B",
+        "text": "coat"
+      },
+      {
+        "code": "C",
+        "text": "jacket"
+      },
+      {
+        "code": "D",
+        "text": "jeans"
+      },
+      {
+        "code": "E",
+        "text": "light trousers"
+      },
+      {
+        "code": "F",
+        "text": "shorts"
+      },
+      {
+        "code": "G",
+        "text": "suit"
+      },
+      {
+        "code": "H",
+        "text": "sweater"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket6_test4_part2_q6",
+        "num": 6,
+        "item": "Monday",
+        "ans": "G",
+        "exp": "Ben: On Monday I have the big client meeting, so I'll wear my dark suit. -> Monday: suit (G)."
+      },
+      {
+        "id": "ket6_test4_part2_q7",
+        "num": 7,
+        "item": "Tuesday",
+        "ans": "E",
+        "exp": "Ben: Tuesday is casual office day, so my light trousers will be comfortable. -> Tuesday: light trousers (E)."
+      },
+      {
+        "id": "ket6_test4_part2_q8",
+        "num": 8,
+        "item": "Wednesday",
+        "ans": "B",
+        "exp": "Ben: Wednesday is an outdoor site inspection in the cold, so I need my warm coat. -> Wednesday: coat (B)."
+      },
+      {
+        "id": "ket6_test4_part2_q9",
+        "num": 9,
+        "item": "Thursday",
+        "ans": "F",
+        "exp": "Ben: Thursday afternoon is sports day with colleagues, so I'll put on running shorts. -> Thursday: shorts (F)."
+      },
+      {
+        "id": "ket6_test4_part2_q10",
+        "num": 10,
+        "item": "Friday",
+        "ans": "A",
+        "exp": "Ben: Friday we finish early and travel back, so just my comfortable blue shirt. -> Friday: blue shirt (A)."
+      }
+    ]
+  },
+  "ket6_test4_part3": {
+    "id": "ket6_test4_part3",
+    "ket": 6,
+    "test": 4,
+    "part": 3,
+    "title": "KET 6 — Test 4 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Duncan talking to a friend about a tennis course. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test 4 - Part 3.mp3",
+    "audioTitle": "KET 6 - Test 4 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=8",
+    "pdfLabel": "Trang 8 (PDF Part 3)",
+    "example": {
+      "q": "How long was the tennis course?",
+      "options": [
+        "A. one day",
+        "B. two days",
+        "C. five days"
+      ],
+      "ans": "C",
+      "exp": "Khóa học kéo dài 5 ngày (five days) -> C."
+    },
+    "questions": [
+      {
+        "id": "ket6_test4_part3_q11",
+        "num": 11,
+        "q": "Duncan stayed in a hotel",
+        "options": [
+          "A. in a town.",
+          "B. near the sea.",
+          "C. in the mountains."
+        ],
+        "ans": "C",
+        "exp": "Duncan: The tennis academy was located right up in the mountains with fresh air. -> Trên núi / in the mountains (C)."
+      },
+      {
+        "id": "ket6_test4_part3_q12",
+        "num": 12,
+        "q": "Duncan's teacher comes from",
+        "options": [
+          "A. England.",
+          "B. France.",
+          "C. Canada."
+        ],
+        "ans": "C",
+        "exp": "Duncan: Our coach was born in Toronto, Canada, but has coached worldwide. -> Đến từ Canada (C)."
+      },
+      {
+        "id": "ket6_test4_part3_q13",
+        "num": 13,
+        "q": "How much did Duncan pay for the course?",
+        "options": [
+          "A. £185",
+          "B. £205",
+          "C. £265"
+        ],
+        "ans": "B",
+        "exp": "Duncan: The total cost including meals was £205. -> Duncan trả £205 (B)."
+      },
+      {
+        "id": "ket6_test4_part3_q14",
+        "num": 14,
+        "q": "Before the course, Duncan bought himself some tennis",
+        "options": [
+          "A. shoes.",
+          "B. clothes.",
+          "C. balls."
+        ],
+        "ans": "A",
+        "exp": "Duncan: My old trainers had holes in them, so I treated myself to a new pair of tennis shoes. -> Giày tennis / shoes (A)."
+      },
+      {
+        "id": "ket6_test4_part3_q15",
+        "num": 15,
+        "q": "On the last evening, there was",
+        "options": [
+          "A. a party.",
+          "B. a film show.",
+          "C. a tennis match."
+        ],
+        "ans": "A",
+        "exp": "Duncan: We had a farewell barbecue party with music and dancing on Friday night. -> Bữa tiệc / a party (A)."
+      }
+    ]
+  },
+  "ket7_test1_part1": {
+    "id": "ket7_test1_part1",
+    "ket": 7,
+    "test": 1,
+    "part": 1,
+    "title": "KET 7 — Test 1 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 1 - Part 1.mp3",
+    "audioTitle": "KET 7 - Test 1 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=17",
+    "pdfLabel": "Trang 17–18 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket7_test1/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket7_test1_part1_q1",
+        "num": 1,
+        "q": "Which T-shirt does the woman buy?",
+        "img": "assets/listening-practice/ket7_test1/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Woman: The striped one is £10, but this plain one is on special offer for only £8, I'll take it. -> Áo giá £8 (Hình A)."
+      },
+      {
+        "id": "ket7_test1_part1_q2",
+        "num": 2,
+        "q": "When is the girl's swimming lesson next week?",
+        "img": "assets/listening-practice/ket7_test1/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Coach: Swimming pool maintenance is at 9.00, so your lesson is moved to 1.15 pm. -> Bài học bơi lúc 1 giờ 15 (Hình C)."
+      },
+      {
+        "id": "ket7_test1_part1_q3",
+        "num": 3,
+        "q": "Which bus stop does the woman need?",
+        "img": "assets/listening-practice/ket7_test1/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: Catch the number 4 at the stop right in front of the white wooden fence by the cottage. -> Trạm xe buýt cạnh hàng rào trắng (Hình A)."
+      },
+      {
+        "id": "ket7_test1_part1_q4",
+        "num": 4,
+        "q": "Which is the man's raincoat?",
+        "img": "assets/listening-practice/ket7_test1/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Man: Mine is light grey with a belt and large square pockets. -> Áo mưa màu xám có thắt lưng (Hình B)."
+      },
+      {
+        "id": "ket7_test1_part1_q5",
+        "num": 5,
+        "q": "Which is the office manager?",
+        "img": "assets/listening-practice/ket7_test1/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: Our office manager has short neat hair and does not wear glasses. -> Tóc ngắn và không đeo kính (Hình C)."
+      }
+    ]
+  },
+  "ket7_test1_part2": {
+    "id": "ket7_test1_part2",
+    "ket": 7,
+    "test": 1,
+    "part": 2,
+    "title": "KET 7 — Test 1 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Amy and James talking about planning a birthday party. What job is each person going to do? For questions 6–10, choose a letter A–H for each person. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 1 - Part 2.mp3",
+    "audioTitle": "KET 7 - Test 1 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=9",
+    "pdfLabel": "Trang 9 (PDF Part 2)",
+    "example": {
+      "item": "Chris",
+      "ans": "F",
+      "ansLabel": "F make cake",
+      "exp": "Chris làm bánh kem sinh nhật (make cake) -> Đáp án ví dụ là F."
+    },
+    "itemsHeader": "People",
+    "optionsHeader": "Jobs",
+    "options": [
+      {
+        "code": "A",
+        "text": "book the room"
+      },
+      {
+        "code": "B",
+        "text": "buy a present"
+      },
+      {
+        "code": "C",
+        "text": "buy party food"
+      },
+      {
+        "code": "D",
+        "text": "get drinks"
+      },
+      {
+        "code": "E",
+        "text": "invite guests"
+      },
+      {
+        "code": "F",
+        "text": "make cake"
+      },
+      {
+        "code": "G",
+        "text": "plan the music"
+      },
+      {
+        "code": "H",
+        "text": "put up balloons"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket7_test1_part2_q6",
+        "num": 6,
+        "item": "Amy",
+        "ans": "A",
+        "exp": "Amy: I'll phone the community hall and book the main party room. -> Amy: book the room (A)."
+      },
+      {
+        "id": "ket7_test1_part2_q7",
+        "num": 7,
+        "item": "James",
+        "ans": "E",
+        "exp": "James: Leave sending out the invitations and managing guest RSVPs to me. -> James: invite guests (E)."
+      },
+      {
+        "id": "ket7_test1_part2_q8",
+        "num": 8,
+        "item": "Claire",
+        "ans": "G",
+        "exp": "Claire: I have all the latest dance tracks, so I'll create the party playlist. -> Claire: plan the music (G)."
+      },
+      {
+        "id": "ket7_test1_part2_q9",
+        "num": 9,
+        "item": "Tom",
+        "ans": "D",
+        "exp": "Tom: I'll drive to the supermarket and pick up all the sodas and juices. -> Tom: get drinks (D)."
+      },
+      {
+        "id": "ket7_test1_part2_q10",
+        "num": 10,
+        "item": "Jane",
+        "ans": "B",
+        "exp": "Jane: I know exactly what Sarah wants, so I'll go buy the main present. -> Jane: buy a present (B)."
+      }
+    ]
+  },
+  "ket7_test1_part3": {
+    "id": "ket7_test1_part3",
+    "ket": 7,
+    "test": 1,
+    "part": 3,
+    "title": "KET 7 — Test 1 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Jessica talking to Frank about a dance class. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 1 - Part 3.mp3",
+    "audioTitle": "KET 7 - Test 1 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=9",
+    "pdfLabel": "Trang 9 (PDF Part 3)",
+    "example": {
+      "q": "What time does the class start?",
+      "options": [
+        "A. 7.30 p.m.",
+        "B. 8 p.m.",
+        "C. 9 p.m."
+      ],
+      "ans": "B",
+      "exp": "Lớp học nhảy bắt đầu lúc 8 giờ tối (8 p.m.) -> B."
+    },
+    "questions": [
+      {
+        "id": "ket7_test1_part3_q11",
+        "num": 11,
+        "q": "The class takes",
+        "options": [
+          "A. half an hour.",
+          "B. three quarters of an hour.",
+          "C. an hour."
+        ],
+        "ans": "B",
+        "exp": "Jessica: The lesson lasts 45 minutes, exactly three quarters of an hour. -> 45 phút / three quarters of an hour (B)."
+      },
+      {
+        "id": "ket7_test1_part3_q12",
+        "num": 12,
+        "q": "What doesn't Frank need to take?",
+        "options": [
+          "A. trainers",
+          "B. sports clothes",
+          "C. drink"
+        ],
+        "ans": "A",
+        "exp": "Jessica: You must dance in bare feet or special shoes provided, so leave your trainers at home. -> Không cần mang giày thể thao / trainers (A)."
+      },
+      {
+        "id": "ket7_test1_part3_q13",
+        "num": 13,
+        "q": "The teacher needs to know",
+        "options": [
+          "A. if people are beginners.",
+          "B. how fit people are.",
+          "C. people's age."
+        ],
+        "ans": "A",
+        "exp": "Jessica: The instructor asked whether any new attendees are complete beginners. -> Có phải người mới bắt đầu không (A)."
+      },
+      {
+        "id": "ket7_test1_part3_q14",
+        "num": 14,
+        "q": "The normal price of classes is",
+        "options": [
+          "A. £5.",
+          "B. £6.",
+          "C. £8."
+        ],
+        "ans": "B",
+        "exp": "Jessica: First trial is £5, but regular weekly sessions cost £6. -> Giá bình thường là £6 (B)."
+      },
+      {
+        "id": "ket7_test1_part3_q15",
+        "num": 15,
+        "q": "They will meet",
+        "options": [
+          "A. at Jessica's house.",
+          "B. at college.",
+          "C. in the café."
+        ],
+        "ans": "C",
+        "exp": "Jessica: Let's meet at the corner café opposite the studio before going in. -> Gặp nhau ở quán cà phê / in the café (C)."
+      }
+    ]
+  },
+  "ket7_test2_part1": {
+    "id": "ket7_test2_part1",
+    "ket": 7,
+    "test": 2,
+    "part": 1,
+    "title": "KET 7 — Test 2 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 2 - Part 1.mp3",
+    "audioTitle": "KET 7 - Test 2 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=19",
+    "pdfLabel": "Trang 19–20 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket7_test2/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket7_test2_part1_q1",
+        "num": 1,
+        "q": "What does the woman order?",
+        "img": "assets/listening-practice/ket7_test2/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Woman: Can I have the burger with a large portion of french fries, please? -> Burger ăn kèm khoai tây chiên (Hình C)."
+      },
+      {
+        "id": "ket7_test2_part1_q2",
+        "num": 2,
+        "q": "What size boots is the woman going to try on next?",
+        "img": "assets/listening-practice/ket7_test2/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Woman: Size 37 is a bit tight, but 39 will slip off. Could I try size 38, please? -> Thử giày size 38 (Hình B)."
+      },
+      {
+        "id": "ket7_test2_part1_q3",
+        "num": 3,
+        "q": "Where will the man get off the bus?",
+        "img": "assets/listening-practice/ket7_test2/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Man: I'm getting off at the stop right beside the park gates. -> Xuống trạm cạnh công viên (Hình C)."
+      },
+      {
+        "id": "ket7_test2_part1_q4",
+        "num": 4,
+        "q": "How many books does the boy want to borrow now?",
+        "img": "assets/listening-practice/ket7_test2/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Boy: I can borrow up to six, but I only have time to read three this week. -> Mượn 3 cuốn sách (Hình A)."
+      },
+      {
+        "id": "ket7_test2_part1_q5",
+        "num": 5,
+        "q": "What job does Mark's brother do?",
+        "img": "assets/listening-practice/ket7_test2/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Mark: My brother works as a waiter serving drinks and meals in a fine Italian restaurant. -> Bồi bàn phục vụ đồ uống (Hình A)."
+      }
+    ]
+  },
+  "ket7_test2_part2": {
+    "id": "ket7_test2_part2",
+    "ket": 7,
+    "test": 2,
+    "part": 2,
+    "title": "KET 7 — Test 2 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Emily and John talking about activities they did last weekend. Which activity did each person do? For questions 6–10, choose a letter A–H for each person. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 2 - Part 2.mp3",
+    "audioTitle": "KET 7 - Test 2 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=10",
+    "pdfLabel": "Trang 10 (PDF Part 2)",
+    "example": {
+      "item": "John",
+      "ans": "C",
+      "ansLabel": "C fishing",
+      "exp": "John đã đi câu cá (fishing) -> Đáp án ví dụ là C."
+    },
+    "itemsHeader": "People",
+    "optionsHeader": "Activities",
+    "options": [
+      {
+        "code": "A",
+        "text": "basketball"
+      },
+      {
+        "code": "B",
+        "text": "cycling"
+      },
+      {
+        "code": "C",
+        "text": "fishing"
+      },
+      {
+        "code": "D",
+        "text": "football"
+      },
+      {
+        "code": "E",
+        "text": "skateboarding"
+      },
+      {
+        "code": "F",
+        "text": "swimming"
+      },
+      {
+        "code": "G",
+        "text": "table-tennis"
+      },
+      {
+        "code": "H",
+        "text": "tennis"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket7_test2_part2_q6",
+        "num": 6,
+        "item": "Pete",
+        "ans": "B",
+        "exp": "Pete rode his bicycle around the country trails all Saturday morning. -> Pete: cycling (B)."
+      },
+      {
+        "id": "ket7_test2_part2_q7",
+        "num": 7,
+        "item": "Emily",
+        "ans": "H",
+        "exp": "Emily played three sets of tennis with her sister at the club. -> Emily: tennis (H)."
+      },
+      {
+        "id": "ket7_test2_part2_q8",
+        "num": 8,
+        "item": "Jenny",
+        "ans": "E",
+        "exp": "Jenny spent hours practicing tricks on her new skateboard at the skatepark. -> Jenny: skateboarding (E)."
+      },
+      {
+        "id": "ket7_test2_part2_q9",
+        "num": 9,
+        "item": "Joe",
+        "ans": "D",
+        "exp": "Joe scored two goals playing football for his local village team. -> Joe: football (D)."
+      },
+      {
+        "id": "ket7_test2_part2_q10",
+        "num": 10,
+        "item": "Andy",
+        "ans": "G",
+        "exp": "Andy competed in a fast-paced table-tennis tournament at school. -> Andy: table-tennis (G)."
+      }
+    ]
+  },
+  "ket7_test2_part3": {
+    "id": "ket7_test2_part3",
+    "ket": 7,
+    "test": 2,
+    "part": 3,
+    "title": "KET 7 — Test 2 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Suzy talking to a friend about a new shop. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 2 - Part 3.mp3",
+    "audioTitle": "KET 7 - Test 2 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=10",
+    "pdfLabel": "Trang 10 (PDF Part 3)",
+    "example": {
+      "q": "When did the new shop open?",
+      "options": [
+        "A. today",
+        "B. yesterday",
+        "C. last week"
+      ],
+      "ans": "C",
+      "exp": "Cửa hàng mới mở tuần trước (last week) -> C."
+    },
+    "questions": [
+      {
+        "id": "ket7_test2_part3_q11",
+        "num": 11,
+        "q": "Where is the new shop?",
+        "options": [
+          "A. near the college",
+          "B. outside the town centre",
+          "C. opposite the newsagent's"
+        ],
+        "ans": "C",
+        "exp": "Suzy: It's right on High Street, directly opposite the newsagent's. -> Đối diện sạp báo (C)."
+      },
+      {
+        "id": "ket7_test2_part3_q12",
+        "num": 12,
+        "q": "In the shop you cannot buy",
+        "options": [
+          "A. clothes.",
+          "B. bags.",
+          "C. boots."
+        ],
+        "ans": "A",
+        "exp": "Suzy: They have fantastic leather shoes, boots and handbags, but they don't sell clothes. -> Không bán quần áo / clothes (A)."
+      },
+      {
+        "id": "ket7_test2_part3_q13",
+        "num": 13,
+        "q": "What time does the shop close on a Thursday?",
+        "options": [
+          "A. 6 p.m.",
+          "B. 8 p.m.",
+          "C. 10 p.m."
+        ],
+        "ans": "C",
+        "exp": "Suzy: Most days they shut at 8, but on late-night Thursdays they stay open until 10 p.m. -> Đóng cửa lúc 10 giờ tối (C)."
+      },
+      {
+        "id": "ket7_test2_part3_q14",
+        "num": 14,
+        "q": "What days does the shop open?",
+        "options": [
+          "A. Tuesday to Sunday",
+          "B. every day",
+          "C. Monday to Friday"
+        ],
+        "ans": "B",
+        "exp": "Suzy: Unlike other shops in town, it's open seven days a week, every single day! -> Mở cửa hàng ngày / every day (B)."
+      },
+      {
+        "id": "ket7_test2_part3_q15",
+        "num": 15,
+        "q": "What should Suzy's friend do if she wants a job?",
+        "options": [
+          "A. phone the manager",
+          "B. go to the shop",
+          "C. write a letter"
+        ],
+        "ans": "B",
+        "exp": "Suzy: Don't bother emailing or calling, the manager said to just walk in and ask in person. -> Đến trực tiếp cửa hàng / go to the shop (B)."
+      }
+    ]
+  },
+  "ket7_test3_part1": {
+    "id": "ket7_test3_part1",
+    "ket": 7,
+    "test": 3,
+    "part": 1,
+    "title": "KET 7 — Test 3 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 3 - Part 1.mp3",
+    "audioTitle": "KET 7 - Test 3 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=23",
+    "pdfLabel": "Trang 23–24 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket7_test3/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket7_test3_part1_q1",
+        "num": 1,
+        "q": "What instrument is Edward learning to play?",
+        "img": "assets/listening-practice/ket7_test3/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Edward: I gave up drums last term, now I'm taking acoustic guitar lessons. -> Đàn ghi-ta / guitar (Hình A)."
+      },
+      {
+        "id": "ket7_test3_part1_q2",
+        "num": 2,
+        "q": "What will Anna have for breakfast today?",
+        "img": "assets/listening-practice/ket7_test3/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Anna: I don't feel like cereal or eggs today, just two slices of toast with strawberry jam. -> Bánh mì nướng quết mứt (Hình C)."
+      },
+      {
+        "id": "ket7_test3_part1_q3",
+        "num": 3,
+        "q": "How much is the watch?",
+        "img": "assets/listening-practice/ket7_test3/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Salesperson: It was €22, reduced to €20 yesterday, but today in the clearance it's only €18. -> Giá €18 (Hình A)."
+      },
+      {
+        "id": "ket7_test3_part1_q4",
+        "num": 4,
+        "q": "What does Mandy's brother do?",
+        "img": "assets/listening-practice/ket7_test3/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Mandy: My brother lectures university students in huge auditoriums. -> Giảng viên đại học đứng trên bục giảng (Hình A)."
+      },
+      {
+        "id": "ket7_test3_part1_q5",
+        "num": 5,
+        "q": "Who is coming to stay this weekend?",
+        "img": "assets/listening-practice/ket7_test3/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Woman: My sister and her new six-month-old baby are coming to visit for the weekend. -> Chị gái và em bé sơ sinh (Hình B)."
+      }
+    ]
+  },
+  "ket7_test3_part2": {
+    "id": "ket7_test3_part2",
+    "ket": 7,
+    "test": 3,
+    "part": 2,
+    "title": "KET 7 — Test 3 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to the conversation between Sally and her father about a computer course. How many free places are there on the computer course each day? For questions 6–10, choose a letter A–H for each day. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 3 - Part 2.mp3",
+    "audioTitle": "KET 7 - Test 3 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=11",
+    "pdfLabel": "Trang 11 (PDF Part 2)",
+    "example": {
+      "item": "Monday",
+      "ans": "D",
+      "ansLabel": "D three",
+      "exp": "Thứ Hai còn 3 chỗ trống (three) -> Đáp án ví dụ là D."
+    },
+    "itemsHeader": "Days",
+    "optionsHeader": "Number of free places",
+    "options": [
+      {
+        "code": "A",
+        "text": "none"
+      },
+      {
+        "code": "B",
+        "text": "one"
+      },
+      {
+        "code": "C",
+        "text": "two"
+      },
+      {
+        "code": "D",
+        "text": "three"
+      },
+      {
+        "code": "E",
+        "text": "four"
+      },
+      {
+        "code": "F",
+        "text": "five"
+      },
+      {
+        "code": "G",
+        "text": "six"
+      },
+      {
+        "code": "H",
+        "text": "seven"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket7_test3_part2_q6",
+        "num": 6,
+        "item": "Tuesday",
+        "ans": "A",
+        "exp": "Sally: Tuesday's class is completely booked up, there are none left! -> Tuesday: none (A)."
+      },
+      {
+        "id": "ket7_test3_part2_q7",
+        "num": 7,
+        "item": "Wednesday",
+        "ans": "F",
+        "exp": "Sally: Wednesday still has five open computer desks available. -> Wednesday: five (F)."
+      },
+      {
+        "id": "ket7_test3_part2_q8",
+        "num": 8,
+        "item": "Thursday",
+        "ans": "B",
+        "exp": "Sally: On Thursday only one single place remains free. -> Thursday: one (B)."
+      },
+      {
+        "id": "ket7_test3_part2_q9",
+        "num": 9,
+        "item": "Friday",
+        "ans": "C",
+        "exp": "Sally: Friday afternoon has two free spaces left. -> Friday: two (C)."
+      },
+      {
+        "id": "ket7_test3_part2_q10",
+        "num": 10,
+        "item": "Saturday",
+        "ans": "E",
+        "exp": "Sally: The weekend morning class on Saturday has four places available. -> Saturday: four (E)."
+      }
+    ]
+  },
+  "ket7_test3_part3": {
+    "id": "ket7_test3_part3",
+    "ket": 7,
+    "test": 3,
+    "part": 3,
+    "title": "KET 7 — Test 3 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Stephen talking to Jenny about making some soup. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 3 - Part 3.mp3",
+    "audioTitle": "KET 7 - Test 3 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=11",
+    "pdfLabel": "Trang 11 (PDF Part 3)",
+    "example": {
+      "q": "To make the soup, Jenny uses",
+      "options": [
+        "A. roast tomatoes.",
+        "B. fresh tomatoes.",
+        "C. a can of tomatoes."
+      ],
+      "ans": "C",
+      "exp": "Jenny dùng một hộp cà chua đóng hộp (a can of tomatoes) -> C."
+    },
+    "questions": [
+      {
+        "id": "ket7_test3_part3_q11",
+        "num": 11,
+        "q": "Jenny was shown how to make the soup by",
+        "options": [
+          "A. her aunt.",
+          "B. her friend.",
+          "C. her mother."
+        ],
+        "ans": "C",
+        "exp": "Jenny: My mum taught me the recipe when I started cooking at home. -> Mẹ của cô ấy dạy / her mother (C)."
+      },
+      {
+        "id": "ket7_test3_part3_q12",
+        "num": 12,
+        "q": "How has Jenny improved the soup?",
+        "options": [
+          "A. She adds less water.",
+          "B. She makes it thinner.",
+          "C. She uses bigger cups."
+        ],
+        "ans": "A",
+        "exp": "Jenny: The original recipe was too runny, so I add less water to make it richer. -> Cho ít nước hơn / adds less water (A)."
+      },
+      {
+        "id": "ket7_test3_part3_q13",
+        "num": 13,
+        "q": "To make it really good, Jenny adds",
+        "options": [
+          "A. milk.",
+          "B. butter.",
+          "C. cream."
+        ],
+        "ans": "A",
+        "exp": "Jenny: Just before serving, stirring in a cup of fresh milk makes it delicious. -> Thêm sữa tươi / milk (A)."
+      },
+      {
+        "id": "ket7_test3_part3_q14",
+        "num": 14,
+        "q": "How long does the soup take to make?",
+        "options": [
+          "A. about 5 minutes",
+          "B. about 10 minutes",
+          "C. about 20 minutes"
+        ],
+        "ans": "C",
+        "exp": "Jenny: Prep takes 5 minutes, then it simmers gently for 15, so about 20 minutes in total. -> Mất khoảng 20 phút (C)."
+      },
+      {
+        "id": "ket7_test3_part3_q15",
+        "num": 15,
+        "q": "What will they eat next?",
+        "options": [
+          "A. fruit cake",
+          "B. pasta",
+          "C. lemon chicken"
+        ],
+        "ans": "A",
+        "exp": "Stephen: That soup was lovely. / Jenny: Now I'll cut us each a big slice of homemade fruit cake! -> Ăn bánh bông lan hoa quả / fruit cake (A)."
+      }
+    ]
+  },
+  "ket7_test4_part1": {
+    "id": "ket7_test4_part1",
+    "ket": 7,
+    "test": 4,
+    "part": 1,
+    "title": "KET 7 — Test 4 — Part 1 (Chọn Tranh)",
+    "type": "picture_choice",
+    "instruction": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation. For each question, choose the right answer (A, B, or C).",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 4 - Part 1.mp3",
+    "audioTitle": "KET 7 - Test 4 - Part 1 (Chọn Tranh)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 1.pdf#page=25",
+    "pdfLabel": "Trang 25–26 (PDF Part 1)",
+    "example": {
+      "num": 0,
+      "q": "How many people were at the meeting?",
+      "img": "assets/listening-practice/ket7_test4/example.png",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ans": "C",
+      "exp": "Woman: Were there many people at the meeting? / Man: About thirty. -> Đáp án đúng là C (30)."
+    },
+    "questions": [
+      {
+        "id": "ket7_test4_part1_q1",
+        "num": 1,
+        "q": "How will they travel to the pop concert?",
+        "img": "assets/listening-practice/ket7_test4/q1.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "A",
+        "exp": "Man: Taking a taxi is too dear and parking is impossible, so we're taking the direct concert express bus. -> Đi xe buýt (Hình A)."
+      },
+      {
+        "id": "ket7_test4_part1_q2",
+        "num": 2,
+        "q": "What was the weather like on Beth's holiday?",
+        "img": "assets/listening-practice/ket7_test4/q2.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Beth: It didn't rain at all, but the sun rarely came out — it was grey and cloudy the whole week. -> Trời nhiều mây / cloudy (Hình B)."
+      },
+      {
+        "id": "ket7_test4_part1_q3",
+        "num": 3,
+        "q": "Where has the teacher put the dictionaries?",
+        "img": "assets/listening-practice/ket7_test4/q3.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Teacher: They're no longer by the whiteboard. I've placed them neatly on the middle shelf of the big bookcase. -> Trên giá sách cạnh bàn học (Hình B)."
+      },
+      {
+        "id": "ket7_test4_part1_q4",
+        "num": 4,
+        "q": "Where did Paul go running yesterday?",
+        "img": "assets/listening-practice/ket7_test4/q4.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "C",
+        "exp": "Paul: I avoided the muddy river bank and the farm cows, and jogged along the shady woodland path. -> Chạy trong rừng cây / woods (Hình C)."
+      },
+      {
+        "id": "ket7_test4_part1_q5",
+        "num": 5,
+        "q": "What does Karen still need to get for the school play?",
+        "img": "assets/listening-practice/ket7_test4/q5.png",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "ans": "B",
+        "exp": "Karen: I borrowed the long dark coat and found the hat, but I still need a pair of dark sunglasses. -> Kính râm / sunglasses (Hình B)."
+      }
+    ]
+  },
+  "ket7_test4_part2": {
+    "id": "ket7_test4_part2",
+    "ket": 7,
+    "test": 4,
+    "part": 2,
+    "title": "KET 7 — Test 4 — Part 2 (Nối Thông Tin)",
+    "type": "matching",
+    "instruction": "Listen to Gemma telling a friend about her visits to different countries. What did she like most about each country? For questions 6–10, choose a letter A–H for each country. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 4 - Part 2.mp3",
+    "audioTitle": "KET 7 - Test 4 - Part 2 (Nối Thông Tin)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 2.pdf#page=12",
+    "pdfLabel": "Trang 12 (PDF Part 2)",
+    "example": {
+      "item": "France",
+      "ans": "H",
+      "ansLabel": "H weather",
+      "exp": "Gemma thích thời tiết ở Pháp (weather) -> Đáp án ví dụ là H."
+    },
+    "itemsHeader": "Countries",
+    "optionsHeader": "Favourite things",
+    "options": [
+      {
+        "code": "A",
+        "text": "animals"
+      },
+      {
+        "code": "B",
+        "text": "beach"
+      },
+      {
+        "code": "C",
+        "text": "countryside"
+      },
+      {
+        "code": "D",
+        "text": "food"
+      },
+      {
+        "code": "E",
+        "text": "hotel"
+      },
+      {
+        "code": "F",
+        "text": "shops"
+      },
+      {
+        "code": "G",
+        "text": "sport"
+      },
+      {
+        "code": "H",
+        "text": "weather"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ket7_test4_part2_q6",
+        "num": 6,
+        "item": "Italy",
+        "ans": "F",
+        "exp": "Gemma: The fashion boutiques and street markets in Milan and Rome were incredible! -> Italy: shops (F)."
+      },
+      {
+        "id": "ket7_test4_part2_q7",
+        "num": 7,
+        "item": "Mexico",
+        "ans": "D",
+        "exp": "Gemma: The authentic spicy Mexican food was the absolute highlight of my trip. -> Mexico: food (D)."
+      },
+      {
+        "id": "ket7_test4_part2_q8",
+        "num": 8,
+        "item": "India",
+        "ans": "C",
+        "exp": "Gemma: Driving through the rural green hills and tea plantations in the countryside was breathtaking. -> India: countryside (C)."
+      },
+      {
+        "id": "ket7_test4_part2_q9",
+        "num": 9,
+        "item": "Australia",
+        "ans": "A",
+        "exp": "Gemma: Seeing wild kangaroos and koalas in the bush was unforgettable. -> Australia: animals (A)."
+      },
+      {
+        "id": "ket7_test4_part2_q10",
+        "num": 10,
+        "item": "Canada",
+        "ans": "E",
+        "exp": "Gemma: Our luxury wooden lodge hotel overlooking the mountain lake was perfection. -> Canada: hotel (E)."
+      }
+    ]
+  },
+  "ket7_test4_part3": {
+    "id": "ket7_test4_part3",
+    "ket": 7,
+    "test": 4,
+    "part": 3,
+    "title": "KET 7 — Test 4 — Part 3 (Trắc Nghiệm)",
+    "type": "multiple_choice",
+    "instruction": "Listen to Tony talking to Lisa about a science club competition. For questions 11–15, choose A, B or C. You will hear the conversation twice.",
+    "audioUrl": "02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test 4 - Part 3.mp3",
+    "audioTitle": "KET 7 - Test 4 - Part 3 (Hội Thoại)",
+    "pdfRef": "B1_Listening Practice Exercises_Gửi SV/B1_Listening PRACTICES_Part 3.pdf#page=12",
+    "pdfLabel": "Trang 12 (PDF Part 3)",
+    "example": {
+      "q": "Tony says the competition is on",
+      "options": [
+        "A. Monday.",
+        "B. Tuesday.",
+        "C. Wednesday."
+      ],
+      "ans": "C",
+      "exp": "Cuộc thi diễn ra vào Thứ Tư (Wednesday) -> C."
+    },
+    "questions": [
+      {
+        "id": "ket7_test4_part3_q11",
+        "num": 11,
+        "q": "Which building will the competition be in?",
+        "options": [
+          "A. the school",
+          "B. the town hall",
+          "C. the university"
+        ],
+        "ans": "C",
+        "exp": "Tony: It's hosted in the science auditorium at the city university. -> Trường đại học / the university (C)."
+      },
+      {
+        "id": "ket7_test4_part3_q12",
+        "num": 12,
+        "q": "How has the team decided to get there?",
+        "options": [
+          "A. They will catch a bus.",
+          "B. They will walk.",
+          "C. They will go on the underground."
+        ],
+        "ans": "A",
+        "exp": "Tony: The subway line is under repair, so our teacher booked seats on the public bus. -> Đi xe buýt / catch a bus (A)."
+      },
+      {
+        "id": "ket7_test4_part3_q13",
+        "num": 13,
+        "q": "The total number of questions in the quiz will be",
+        "options": [
+          "A. five.",
+          "B. fifteen.",
+          "C. twenty-five."
+        ],
+        "ans": "C",
+        "exp": "Tony: There are five rounds with five questions each, so 25 questions altogether. -> Tổng cộng 25 câu hỏi (C)."
+      },
+      {
+        "id": "ket7_test4_part3_q14",
+        "num": 14,
+        "q": "Tony's favourite area of science is",
+        "options": [
+          "A. biology.",
+          "B. chemistry.",
+          "C. physics."
+        ],
+        "ans": "C",
+        "exp": "Tony: Lisa likes biology and chemistry, but physics with forces and space is my favourite. -> Vật lý / physics (C)."
+      },
+      {
+        "id": "ket7_test4_part3_q15",
+        "num": 15,
+        "q": "Winners of the competition get",
+        "options": [
+          "A. T-shirts.",
+          "B. cinema tickets.",
+          "C. a box of chocolates."
+        ],
+        "ans": "B",
+        "exp": "Tony: Each member of the winning team receives two free cinema tickets! -> Vé xem phim / cinema tickets (B)."
+      }
+    ]
+  }
+};
+
+function getKetPartKey(k, t, p) {
+  const ket = k || state.currentKet || 5;
+  const test = t || state.currentKetTest || 1;
+  const part = p || state.currentKetPart || 1;
+  return `ket${ket}_test${test}_part${part}`;
+}
+
+function stopAudioIfPlaying() {
+  const player = document.getElementById('b1AudioPlayer');
+  if (player && !player.paused) {
+    player.pause();
+    updateAudioUI(false);
+  }
+}
+
+function selectKetSet(ketNum) {
+  if (state.currentKet === ketNum) return;
+  stopAudioIfPlaying();
+  state.currentKet = ketNum;
+  renderKetPractice();
+}
+
+function selectKetTest(testNum) {
+  if (state.currentKetTest === testNum) return;
+  stopAudioIfPlaying();
+  state.currentKetTest = testNum;
+  renderKetPractice();
+}
+
+function selectKetPart(partNum) {
+  if (state.currentKetPart === partNum) return;
+  stopAudioIfPlaying();
+  state.currentKetPart = partNum;
+  renderKetPractice();
+}
+
+function toggleCurrentKetAudio() {
+  const partKey = getKetPartKey();
+  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
+  if (!partData) return;
+
+  const player = document.getElementById('b1AudioPlayer');
+  if (player && state.audio.currentTrack === partData.audioUrl && !player.paused) {
+    player.pause();
+    updateAudioUI(false);
+    updateKetAudioButtonState(false);
+  } else {
+    playTrack(partData.audioUrl, partData.audioTitle);
+    updateKetAudioButtonState(true);
+  }
+}
+
+function updateKetAudioButtonState(isPlaying) {
+  const btn = document.getElementById('ketAudioPlayBtn');
+  if (!btn) return;
+  if (isPlaying) {
+    btn.innerHTML = '<span>⏸</span> <span>Tạm dừng audio</span>';
+    btn.className = 'px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5 flex-shrink-0';
+  } else {
+    btn.innerHTML = '<span>▶</span> <span>Nghe Audio Part này</span>';
+    btn.className = 'px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5 flex-shrink-0';
+  }
+}
+
+function openKetPracticePart(ketNum, testNum, partNum) {
+  if (state.currentTab !== 'listening') {
+    switchView('listening');
+  }
+  stopAudioIfPlaying();
+  state.currentKet = ketNum;
+  state.currentKetTest = testNum;
+  state.currentKetPart = partNum;
+  renderKetPractice();
+
+  const container = document.getElementById('ketPracticeContainer');
+  if (container) {
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const partKey = getKetPartKey();
+  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
+  if (partData) {
+    playTrack(partData.audioUrl, partData.audioTitle);
+    updateKetAudioButtonState(true);
+  }
+}
+
+function answerKetQuestion(qId, choice) {
+  const partKey = getKetPartKey();
+  if (!state.listeningPractice[partKey]) {
+    state.listeningPractice[partKey] = { answers: {}, submitted: false };
+  }
+  const practiceState = state.listeningPractice[partKey];
+  if (practiceState.submitted) return;
+
+  practiceState.answers[qId] = choice;
+  localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
+
+  renderKetPracticeContent();
+  renderKetPracticeFooter();
+  renderKetPartTabs();
+}
+
+function submitKetPart() {
+  const partKey = getKetPartKey();
+  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
+  if (!partData) return;
+
+  if (!state.listeningPractice[partKey]) {
+    state.listeningPractice[partKey] = { answers: {}, submitted: false };
+  }
+  const practiceState = state.listeningPractice[partKey];
+  const userAnswers = practiceState.answers || {};
+  const answeredCount = partData.questions.filter(q => userAnswers[q.id]).length;
+  const totalCount = partData.questions.length;
+
+  if (answeredCount < totalCount) {
+    const unans = totalCount - answeredCount;
+    if (!confirm(`Bạn còn ${unans} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài không?`)) {
+      return;
+    }
+  }
+
+  let score = 0;
+  partData.questions.forEach(q => {
+    if (userAnswers[q.id] === q.ans) {
+      score++;
+    }
+  });
+
+  practiceState.submitted = true;
+  practiceState.score = score;
+  practiceState.submittedAt = new Date().toISOString();
+  localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
+
+  renderKetPractice();
+}
+
+function resetKetPart() {
+  const partKey = getKetPartKey();
+  if (confirm('Bạn có chắc muốn xóa kết quả và làm lại phần thi này?')) {
+    delete state.listeningPractice[partKey];
+    localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
+    renderKetPractice();
+  }
+}
+
+function openImageLightbox(src, title) {
+  const modal = document.getElementById('imageLightboxModal');
+  const img = document.getElementById('lightboxImg');
+  const titleEl = document.getElementById('lightboxTitle');
+  if (!modal || !img) return;
+  img.src = src;
+  if (titleEl) titleEl.innerText = title || 'Phóng to hình ảnh';
+  modal.classList.remove('hidden');
+}
+
+function closeImageLightbox() {
+  const modal = document.getElementById('imageLightboxModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function renderKetPractice() {
+  const container = document.getElementById('ketPracticeContainer');
+  if (!container) return;
+
+  // 1. Update KET Selector Buttons
+  [5, 6, 7].forEach(k => {
+    const btn = document.getElementById(`btnKet${k}`);
+    if (btn) {
+      if (k === state.currentKet) {
+        btn.className = 'px-3 py-1.5 rounded-lg transition font-bold bg-blue-600 text-white shadow-sm';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-lg transition font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+      }
+    }
+  });
+
+  // 2. Update Test Selector Buttons
+  [1, 2, 3, 4].forEach(t => {
+    const btn = document.getElementById(`btnTest${t}`);
+    if (btn) {
+      if (t === state.currentKetTest) {
+        btn.className = 'px-2.5 py-1.5 rounded-lg transition font-bold bg-blue-600 text-white shadow-sm';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg transition font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+      }
+    }
+  });
+
+  // 3. Render Part Tabs
+  renderKetPartTabs();
+
+  // 4. Update Audio Banner & PDF link
+  const partKey = getKetPartKey();
+  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
+  const audioBanner = document.getElementById('ketAudioBanner');
+  const pdfLink = document.getElementById('ketPdfLink');
+  const pdfLabel = document.getElementById('ketPdfLabel');
+
+  if (partData) {
+    if (pdfLink) pdfLink.href = partData.pdfRef;
+    if (pdfLabel) pdfLabel.innerText = partData.pdfLabel || 'Xem PDF đề gốc';
+
+    const player = document.getElementById('b1AudioPlayer');
+    const isPlaying = player && state.audio.currentTrack === partData.audioUrl && !player.paused;
+
+    if (audioBanner) {
+      audioBanner.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 font-bold flex-shrink-0 text-base">
+            🎧
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-100 text-blue-800">
+                ${partData.title}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 truncate mt-0.5">${partData.audioTitle} · 5 câu hỏi</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-stretch sm:self-auto justify-end">
+          <button type="button" id="ketAudioPlayBtn" onclick="toggleCurrentKetAudio()" class="${isPlaying ? 'px-4 py-2 bg-amber-600 hover:bg-amber-700' : 'px-4 py-2 bg-blue-600 hover:bg-blue-700'} text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5 flex-shrink-0">
+            <span>${isPlaying ? '⏸' : '▶'}</span> <span>${isPlaying ? 'Tạm dừng audio' : 'Nghe Audio Part này'}</span>
+          </button>
+        </div>
+      `;
+    }
+  } else {
+    if (audioBanner) {
+      audioBanner.innerHTML = `
+        <div class="text-xs text-slate-500 italic">Chưa có thông tin âm thanh cho đề này.</div>
+      `;
+    }
+  }
+
+  // 5. Render Practice Questions Content
+  renderKetPracticeContent();
+
+  // 6. Render Footer
+  renderKetPracticeFooter();
+}
+
+function renderKetPartTabs() {
+  const tabsContainer = document.getElementById('ketPartTabs');
+  if (!tabsContainer) return;
+
+  const parts = [
+    { num: 1, title: 'Part 1: Chọn Tranh', range: 'Câu 1–5' },
+    { num: 2, title: 'Part 2: Nối Thông Tin', range: 'Câu 6–10' },
+    { num: 3, title: 'Part 3: Trắc Nghiệm', range: 'Câu 11–15' }
+  ];
+
+  tabsContainer.innerHTML = parts.map(p => {
+    const pKey = getKetPartKey(state.currentKet, state.currentKetTest, p.num);
+    const pData = APP_DATA.listening_practice && APP_DATA.listening_practice[pKey];
+    const pState = state.listeningPractice[pKey] || { answers: {}, submitted: false };
+    const isActive = p.num === state.currentKetPart;
+
+    let badgeHtml = '';
+    if (!pData) {
+      badgeHtml = '<span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-600">Đang cập nhật</span>';
+    } else if (pState.submitted) {
+      badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Đã nộp: ${pState.score}/5</span>`;
+    } else {
+      const ansCount = Object.keys(pState.answers || {}).length;
+      if (ansCount > 0) {
+        badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">Đang làm: ${ansCount}/5</span>`;
+      } else {
+        badgeHtml = '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-500 border border-slate-200">Chưa làm</span>';
+      }
+    }
+
+    return `
+      <button type="button" onclick="selectKetPart(${p.num})" class="p-3 rounded-xl border text-left transition flex items-center justify-between gap-2 ${isActive ? 'bg-white border-blue-500 shadow-md ring-2 ring-blue-500/20' : 'bg-white/70 hover:bg-white border-slate-200 text-slate-700'}">
+        <div>
+          <div class="text-xs font-black ${isActive ? 'text-blue-900' : 'text-slate-800'}">${p.title}</div>
+          <div class="text-[10px] text-slate-400 font-medium">${p.range}</div>
+        </div>
+        <div>${badgeHtml}</div>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderKetPracticeContent() {
+  const content = document.getElementById('ketPracticeContent');
+  if (!content) return;
+
+  const partKey = getKetPartKey();
+  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
+
+  if (!partData) {
+    content.innerHTML = `
+      <div class="p-8 bg-white rounded-2xl border border-dashed border-slate-300 text-center space-y-3">
+        <div class="text-3xl">⏳</div>
+        <h4 class="text-sm font-bold text-slate-700">Đề thi này đang trong tiến trình chuẩn bị dữ liệu</h4>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">Vui lòng chọn <strong>KET 5 — Test 1</strong> để trải nghiệm trọn vẹn toàn bộ 3 Part thi mẫu!</p>
+        <button type="button" onclick="selectKetSet(5); selectKetTest(1);" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">
+          👉 Chuyển về KET 5 — Test 1
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const practiceState = state.listeningPractice[partKey] || { answers: {}, submitted: false };
+  const userAnswers = practiceState.answers || {};
+  const isSubmitted = practiceState.submitted;
+
+  let html = '';
+
+  // 1. Instruction & Example Card
+  html += `
+    <div class="p-4 bg-blue-50/60 rounded-2xl border border-blue-200/80 space-y-3">
+      <div class="flex items-start gap-2.5">
+        <span class="text-base text-blue-600 flex-shrink-0">📌</span>
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-wider text-blue-900">Hướng Dẫn Làm Bài</h4>
+          <p class="text-xs text-blue-800 mt-0.5 leading-relaxed">${partData.instruction}</p>
+        </div>
+      </div>
+  `;
+
+  // Render Example
+  if (partData.example) {
+    const ex = partData.example;
+    html += `
+      <div class="p-3 bg-white rounded-xl border border-blue-200 space-y-2 mt-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Ví Dụ (Example 0)</span>
+          <span class="text-xs font-bold text-emerald-700">✓ Đáp án: ${ex.ans}</span>
+        </div>
+        ${ex.q ? `<p class="text-xs font-bold text-slate-800">${ex.q}</p>` : ''}
+        ${ex.item ? `<p class="text-xs font-bold text-slate-800">${ex.item} ➔ <span class="text-emerald-700">${ex.ansLabel || ex.ans}</span></p>` : ''}
+        ${ex.img ? `
+          <div class="relative group cursor-pointer max-w-md bg-slate-50 rounded-lg p-1 border border-slate-200" onclick="openImageLightbox('${ex.img}', 'Ví dụ (Example)')">
+            <img src="${ex.img}" alt="Ví dụ" class="w-full max-h-32 object-contain mx-auto">
+            <span class="absolute bottom-1.5 right-1.5 text-[9px] bg-black/60 text-white px-1.5 py-0.5 rounded">🔍 Phóng to</span>
+          </div>
+        ` : ''}
+        ${ex.exp ? `<p class="text-[11px] text-slate-600 italic">💡 ${ex.exp}</p>` : ''}
+      </div>
+    `;
+  }
+  html += `</div>`;
+
+  // 2. Render Part Questions based on Type
+  if (partData.type === 'picture_choice') {
+    // PART 1: CHỌN TRANH
+    html += `<div class="space-y-4">`;
+    partData.questions.forEach(q => {
+      const userChoice = userAnswers[q.id];
+      const isCorrect = userChoice === q.ans;
+
+      let cardBorder = 'border-slate-200';
+      if (isSubmitted) {
+        cardBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+      }
+
+      html += `
+        <div class="p-4 sm:p-5 bg-white rounded-2xl border ${cardBorder} shadow-sm space-y-3 transition">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-100">
+            <h4 class="text-xs sm:text-sm font-black text-slate-800 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-black flex-shrink-0">${q.num}</span>
+              <span>${q.q}</span>
+            </h4>
+            ${isSubmitted ? (
+              isCorrect ? `
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1 flex-shrink-0">
+                  <span>✓</span> <span>Chính xác (+1)</span>
+                </span>
+              ` : `
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1 flex-shrink-0">
+                  <span>✗</span> <span>Sai (Đáp án: ${q.ans})</span>
+                </span>
+              `
+            ) : ''}
+          </div>
+
+          <!-- Question Picture Strip with click-to-zoom -->
+          <div class="relative group cursor-pointer bg-slate-50 rounded-xl p-2 border border-slate-200 hover:border-blue-400 transition" onclick="openImageLightbox('${q.img}', 'Câu ${q.num}: ${q.q.replace(/'/g, "\'")}')">
+            <img src="${q.img}" alt="Câu ${q.num}" class="w-full max-h-56 object-contain mx-auto block py-1">
+            <div class="absolute top-3 right-3 px-2 py-1 bg-black/60 hover:bg-black/80 text-white rounded-lg text-[10px] font-bold backdrop-blur-sm flex items-center gap-1 transition shadow">
+              <span>🔍</span> <span>Phóng to</span>
+            </div>
+          </div>
+
+          <!-- Option Buttons [A], [B], [C] -->
+          <div class="pt-2">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2">Chọn đáp án của bạn:</span>
+            <div class="grid grid-cols-3 gap-3">
+      `;
+
+      q.options.forEach(opt => {
+        const isSelected = userChoice === opt;
+        let btnClass = 'p-3 rounded-xl border text-sm font-bold transition flex items-center justify-center gap-2 min-h-[48px] ';
+
+        if (isSubmitted) {
+          if (opt === q.ans) {
+            btnClass += 'bg-emerald-100 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/30';
+          } else if (isSelected) {
+            btnClass += 'bg-rose-100 border-rose-500 text-rose-900';
+          } else {
+            btnClass += 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
+          }
+        } else {
+          if (isSelected) {
+            btnClass += 'bg-blue-600 border-blue-600 text-white shadow-md ring-2 ring-blue-600/20';
+          } else {
+            btnClass += 'bg-white hover:bg-blue-50/70 border-slate-300 text-slate-700 hover:border-blue-400';
+          }
+        }
+
+        html += `
+          <button type="button" ${isSubmitted ? 'disabled' : `onclick="answerKetQuestion('${q.id}', '${opt}')"`} class="${btnClass}">
+            <span class="text-base">${opt}</span>
+            ${isSubmitted && opt === q.ans ? '<span class="text-xs font-black">✓ Đúng</span>' : ''}
+            ${isSubmitted && isSelected && opt !== q.ans ? '<span class="text-xs font-black">✗ Bạn chọn</span>' : ''}
+          </button>
+        `;
+      });
+
+      html += `
+            </div>
+          </div>
+      `;
+
+      if (isSubmitted && q.exp) {
+        html += `
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <p><strong>💡 Giải thích:</strong> ${q.exp}</p>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+    });
+    html += `</div>`;
+  } else if (partData.type === 'matching') {
+    // PART 2: NỐI THÔNG TIN
+    html += `
+      <div class="space-y-4">
+        <!-- Reference Options Box (A-H) -->
+        <div class="p-4 bg-slate-100/80 rounded-2xl border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between pb-1 border-b border-slate-200">
+            <span class="text-xs font-black uppercase tracking-wider text-slate-700">Danh Sách Lựa Chọn (${partData.optionsHeader || 'Lựa chọn A–H'})</span>
+            <span class="text-[11px] text-slate-500 italic">Có thể chọn trùng hoặc đổi đáp án</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            ${partData.options.map(o => `
+              <div class="p-2 bg-white rounded-lg border border-slate-200 flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-blue-100 text-blue-800 font-black text-xs flex items-center justify-center flex-shrink-0">${o.code}</span>
+                <span class="text-slate-700 font-medium truncate">${o.text}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Questions 6 to 10 -->
+        <div class="space-y-3">
+    `;
+
+    partData.questions.forEach(q => {
+      const userChoice = userAnswers[q.id];
+      const isCorrect = userChoice === q.ans;
+
+      let cardBorder = 'border-slate-200';
+      if (isSubmitted) {
+        cardBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+      }
+
+      html += `
+        <div class="p-4 bg-white rounded-2xl border ${cardBorder} shadow-sm space-y-3 transition">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-black flex-shrink-0">${q.num}</span>
+              <span class="text-sm font-bold text-slate-800">${q.item}</span>
+            </div>
+            ${isSubmitted ? (
+              isCorrect ? `
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                  <span>✓</span> <span>Chính xác (+1)</span>
+                </span>
+              ` : `
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                  <span>✗</span> <span>Đáp án: ${q.ans}</span>
+                </span>
+              `
+            ) : ''}
+          </div>
+
+          <!-- Options Pills A-H -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] font-bold text-slate-400 mr-1">Chọn:</span>
+      `;
+
+      partData.options.forEach(opt => {
+        const isSelected = userChoice === opt.code;
+        let btnClass = 'px-3 py-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1 min-h-[38px] ';
+
+        if (isSubmitted) {
+          if (opt.code === q.ans) {
+            btnClass += 'bg-emerald-100 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/30';
+          } else if (isSelected) {
+            btnClass += 'bg-rose-100 border-rose-500 text-rose-900';
+          } else {
+            btnClass += 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
+          }
+        } else {
+          if (isSelected) {
+            btnClass += 'bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-600/20';
+          } else {
+            btnClass += 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700';
+          }
+        }
+
+        html += `
+          <button type="button" ${isSubmitted ? 'disabled' : `onclick="answerKetQuestion('${q.id}', '${opt.code}')"`} class="${btnClass}">
+            <span>${opt.code}</span>
+            <span class="hidden md:inline font-normal text-[11px]">(${opt.text})</span>
+          </button>
+        `;
+      });
+
+      html += `</div>`;
+
+      if (isSubmitted && q.exp) {
+        html += `
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed mt-1">
+            <p><strong>💡 Giải thích:</strong> ${q.exp}</p>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+    });
+
+    html += `</div></div>`;
+  } else if (partData.type === 'multiple_choice') {
+    // PART 3: TRẮC NGHIỆM A/B/C
+    html += `<div class="space-y-4">`;
+    partData.questions.forEach(q => {
+      const userChoice = userAnswers[q.id];
+      const isCorrect = userChoice === q.ans;
+
+      let cardBorder = 'border-slate-200';
+      if (isSubmitted) {
+        cardBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20';
+      }
+
+      html += `
+        <div class="p-4 sm:p-5 bg-white rounded-2xl border ${cardBorder} shadow-sm space-y-3 transition">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-100">
+            <h4 class="text-xs sm:text-sm font-black text-slate-800 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-black flex-shrink-0">${q.num}</span>
+              <span>${q.q}</span>
+            </h4>
+            ${isSubmitted ? (
+              isCorrect ? `
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1 flex-shrink-0">
+                  <span>✓</span> <span>Chính xác (+1)</span>
+                </span>
+              ` : `
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1 flex-shrink-0">
+                  <span>✗</span> <span>Đáp án: ${q.ans}</span>
+                </span>
+              `
+            ) : ''}
+          </div>
+
+          <div class="space-y-2 pt-1">
+      `;
+
+      q.options.forEach(opt => {
+        const optLetter = opt.charAt(0);
+        const isSelected = userChoice === optLetter;
+        let cardClass = 'p-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-3 cursor-pointer min-h-[46px] ';
+
+        if (isSubmitted) {
+          if (optLetter === q.ans) {
+            cardClass += 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-500/20';
+          } else if (isSelected) {
+            cardClass += 'bg-rose-100 border-rose-500 text-rose-900 font-bold';
+          } else {
+            cardClass += 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
+          }
+        } else {
+          if (isSelected) {
+            cardClass += 'bg-blue-50 border-blue-600 text-blue-900 font-bold ring-2 ring-blue-600/20';
+          } else {
+            cardClass += 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300';
+          }
+        }
+
+        html += `
+          <div ${isSubmitted ? '' : `onclick="answerKetQuestion('${q.id}', '${optLetter}')"`} class="${cardClass}">
+            <span>${opt}</span>
+            ${isSubmitted && optLetter === q.ans ? '<span class="text-xs font-bold text-emerald-800">✓ Đúng</span>' : ''}
+            ${isSubmitted && isSelected && optLetter !== q.ans ? '<span class="text-xs font-bold text-rose-800">✗ Bạn chọn</span>' : ''}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+
+      if (isSubmitted && q.exp) {
+        html += `
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed mt-2">
+            <p><strong>💡 Giải thích:</strong> ${q.exp}</p>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+
+  content.innerHTML = html;
+}
+
+function renderKetPracticeFooter() {
+  const footer = document.getElementById('ketPracticeFooter');
+  if (!footer) return;
+
+  const partKey = getKetPartKey();
+  const partData = (APP_DATA.listening_practice && APP_DATA.listening_practice[partKey]);
+  if (!partData) {
+    footer.innerHTML = '';
+    return;
+  }
+
+  const practiceState = state.listeningPractice[partKey] || { answers: {}, submitted: false };
+  const userAnswers = practiceState.answers || {};
+  const answeredCount = partData.questions.filter(q => userAnswers[q.id]).length;
+  const totalCount = partData.questions.length;
+  const isSubmitted = practiceState.submitted;
+
+  if (isSubmitted) {
+    const score = practiceState.score || 0;
+    const pct = Math.round((score / totalCount) * 100);
+    let badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+    let message = '🎉 Xuất sắc! Bạn đã vượt qua phần thi này rất tốt.';
+    if (score < 3) {
+      badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
+      message = '💪 Cố gắng thêm nhé! Hãy nghe lại và làm lại để đạt điểm tối đa.';
+    } else if (score < 5) {
+      badgeColor = 'bg-blue-100 text-blue-800 border-blue-300';
+      message = '👏 Làm rất tốt! Hãy xem lại các câu sai để rút kinh nghiệm.';
+    }
+
+    footer.innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1.5 rounded-full text-xs font-black uppercase tracking-wider border ${badgeColor}">
+          Điểm số: ${score}/${totalCount} (${pct}%)
+        </span>
+        <span class="text-xs text-slate-600 hidden sm:inline">${message}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="resetKetPart()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow">
+          <span>🔄</span> <span>Làm lại phần này</span>
+        </button>
+      </div>
+    `;
+  } else {
+    footer.innerHTML = `
+      <div class="flex items-center gap-3">
+        <div class="text-xs text-slate-600 font-bold">
+          Tiến độ: <span class="${answeredCount === totalCount ? 'text-emerald-600' : 'text-blue-600'} font-black">${answeredCount}/${totalCount}</span> câu đã chọn
+        </div>
+        <div class="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${(answeredCount / totalCount) * 100}%"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="submitKetPart()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-blue-600/30 flex items-center gap-1.5">
+          <span>📤</span> <span>Nộp Bài</span>
+        </button>
+      </div>
+    `;
+  }
+}
+
 // 13. LISTENING & SPEAKING HUBS
 // ==========================================
 function initListeningHub() {
@@ -3036,9 +7024,9 @@ function initListeningHub() {
         <div class="border-t border-blue-100 pt-1.5 mt-1.5 first:border-0 first:pt-0 first:mt-0">
           <span class="text-[11px] font-bold text-blue-900 block mb-1">Test ${t}:</span>
           <div class="grid grid-cols-3 gap-1 text-[11px]">
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test ${t} - Part 1.mp3', 'KET 5 - Test ${t} - Part 1')" class="py-1 px-1.5 bg-white hover:bg-blue-100 border border-blue-200 rounded text-center truncate">P1 (1-5)</button>
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test ${t} - Part 2.mp3', 'KET 5 - Test ${t} - Part 2')" class="py-1 px-1.5 bg-white hover:bg-blue-100 border border-blue-200 rounded text-center truncate">P2 (6-10)</button>
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_5/KET 5 - Test ${t} - Part 3.mp3', 'KET 5 - Test ${t} - Part 3')" class="py-1 px-1.5 bg-white hover:bg-blue-100 border border-blue-200 rounded text-center truncate">P3 (11-15)</button>
+            <button onclick="openKetPracticePart(5, ${t}, 1)" class="py-1 px-1.5 bg-white hover:bg-blue-100 border border-blue-200 rounded text-center truncate">P1 (1-5)</button>
+            <button onclick="openKetPracticePart(5, ${t}, 2)" class="py-1 px-1.5 bg-white hover:bg-blue-100 border border-blue-200 rounded text-center truncate">P2 (6-10)</button>
+            <button onclick="openKetPracticePart(5, ${t}, 3)" class="py-1 px-1.5 bg-white hover:bg-blue-100 border border-blue-200 rounded text-center truncate">P3 (11-15)</button>
           </div>
         </div>
       `;
@@ -3054,9 +7042,9 @@ function initListeningHub() {
         <div class="border-t border-indigo-100 pt-1.5 mt-1.5 first:border-0 first:pt-0 first:mt-0">
           <span class="text-[11px] font-bold text-indigo-900 block mb-1">Test ${t}:</span>
           <div class="grid grid-cols-3 gap-1 text-[11px]">
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test ${t} - Part 1.mp3', 'KET 6 - Test ${t} - Part 1')" class="py-1 px-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 rounded text-center truncate">P1 (1-5)</button>
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test ${t} - Part 2.mp3', 'KET 6 - Test ${t} - Part 2')" class="py-1 px-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 rounded text-center truncate">P2 (6-10)</button>
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_6/KET 6 - Test ${t} - Part 3.mp3', 'KET 6 - Test ${t} - Part 3')" class="py-1 px-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 rounded text-center truncate">P3 (11-15)</button>
+            <button onclick="openKetPracticePart(6, ${t}, 1)" class="py-1 px-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 rounded text-center truncate">P1 (1-5)</button>
+            <button onclick="openKetPracticePart(6, ${t}, 2)" class="py-1 px-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 rounded text-center truncate">P2 (6-10)</button>
+            <button onclick="openKetPracticePart(6, ${t}, 3)" class="py-1 px-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 rounded text-center truncate">P3 (11-15)</button>
           </div>
         </div>
       `;
@@ -3072,9 +7060,9 @@ function initListeningHub() {
         <div class="border-t border-purple-100 pt-1.5 mt-1.5 first:border-0 first:pt-0 first:mt-0">
           <span class="text-[11px] font-bold text-purple-900 block mb-1">Test ${t}:</span>
           <div class="grid grid-cols-3 gap-1 text-[11px]">
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test ${t} - Part 1.mp3', 'KET 7 - Test ${t} - Part 1')" class="py-1 px-1.5 bg-white hover:bg-purple-100 border border-purple-200 rounded text-center truncate">P1 (1-5)</button>
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test ${t} - Part 2.mp3', 'KET 7 - Test ${t} - Part 2')" class="py-1 px-1.5 bg-white hover:bg-purple-100 border border-purple-200 rounded text-center truncate">P2 (6-10)</button>
-            <button onclick="playTrack('02_Luyen_Nghe_Audio_KET/KET_7/KET 7 - Test ${t} - Part 3.mp3', 'KET 7 - Test ${t} - Part 3')" class="py-1 px-1.5 bg-white hover:bg-purple-100 border border-purple-200 rounded text-center truncate">P3 (11-15)</button>
+            <button onclick="openKetPracticePart(7, ${t}, 1)" class="py-1 px-1.5 bg-white hover:bg-purple-100 border border-purple-200 rounded text-center truncate">P1 (1-5)</button>
+            <button onclick="openKetPracticePart(7, ${t}, 2)" class="py-1 px-1.5 bg-white hover:bg-purple-100 border border-purple-200 rounded text-center truncate">P2 (6-10)</button>
+            <button onclick="openKetPracticePart(7, ${t}, 3)" class="py-1 px-1.5 bg-white hover:bg-purple-100 border border-purple-200 rounded text-center truncate">P3 (11-15)</button>
           </div>
         </div>
       `;
