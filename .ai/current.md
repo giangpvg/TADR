@@ -29,7 +29,7 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
   - **Footer tổng thể 15 câu:**
     - Hiển thị tổng số câu đã làm và tổng số câu đúng của toàn bộ Test (`Tiến độ Test: X/15 câu · Y câu đúng`).
     - Thanh progress bar trực quan 15 câu.
-    - Nút `Làm lại toàn bộ Test` với hộp thoại xác nhận an toàn.
+    - Nút `Làm lại toàn bộ Test` và nút `↺` ở từng Part: bấm là xóa sạch dữ liệu và làm lại ngay lập tức (không hiển thị confirm popup).
 
 ## Todo
 - [x] Extract and verify cross-reference matrix for all 36 parts.

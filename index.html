@@ -6475,22 +6475,18 @@ function submitKetPart() {
 function resetKetPart(partNum) {
   const pNum = partNum || state.currentKetPart || 1;
   const partKey = getKetPartKey(state.currentKet, state.currentKetTest, pNum);
-  if (confirm(`Bạn có chắc muốn xóa kết quả và làm lại Part ${pNum}?`)) {
-    delete state.listeningPractice[partKey];
-    localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
-    renderKetPractice();
-  }
+  delete state.listeningPractice[partKey];
+  localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
+  renderKetPractice();
 }
 
 function resetKetCurrentTest() {
-  if (confirm(`Bạn có chắc muốn xóa kết quả và làm lại toàn bộ 3 Part của KET ${state.currentKet} — Test ${state.currentKetTest}?`)) {
-    [1, 2, 3].forEach(pNum => {
-      const pKey = getKetPartKey(state.currentKet, state.currentKetTest, pNum);
-      delete state.listeningPractice[pKey];
-    });
-    localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
-    renderKetPractice();
-  }
+  [1, 2, 3].forEach(pNum => {
+    const pKey = getKetPartKey(state.currentKet, state.currentKetTest, pNum);
+    delete state.listeningPractice[pKey];
+  });
+  localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
+  renderKetPractice();
 }
 
 function openImageLightbox(src, title) {
