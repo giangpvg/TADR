@@ -5,28 +5,31 @@ _Last updated: 2026-11-11 | Agent: Antigravity_
 
 ## Goal
 Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, total 36 parts and 180 questions) directly into the "Luyện nghe" section of the B1 Thủy Lợi web app.
-**User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Chọn Part (1, 2, 3) → Nghe và trả lời → Nộp bài → Xem điểm & giải thích chi tiết → Làm lại.
+**User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại.
 
 ## Approach
 - **Document Matrix & Asset Preparation:**
   - Audited all 36 audio tracks (`./02_Luyen_Nghe_Audio_KET/KET_{5,6,7}/`) and three original Cambridge PDFs (`./B1_Listening Practice Exercises_Gửi SV/`).
   - Cropped all Part 1 question pictures into high-resolution strips (`assets/listening-practice/{ket5_test1...ket7_test4}/q{1..5}.png` and `example.png`).
   - Audited and verified all answer keys against original Cambridge transcripts and audio recordings, correcting errors present in raw answer sheets (e.g. KET 5 T3 P2, KET 6 T1 P2/P3, KET 6 T2 P2/P3, KET 7 T3 P2/P3).
-- **Interactive Practice Runner & Question Interactions (Pure Practice Mode - Giống 100% Trắc Nghiệm 120 Câu):**
-  - Injected `#ketPracticeContainer` with interactive KET selector (5/6/7), Test selector (1/2/3/4), Part selector tabs (Part 1 Chọn Tranh, Part 2 Nối Thông Tin, Part 3 Trắc Nghiệm), real-time progress bar, audio banner, direct `#page=` PDF link, and image lightbox modal.
-  - Tổ chức toàn bộ 3 dạng bài theo cơ chế Tự Luyện Tập (Practice Mode), làm câu nào biết đáp án và xem giải thích ngay câu đó, không có nút "Nộp bài", không kiểm tra hình thức:
-    1. **Part 1 (Picture Choice) & Part 3 (Multiple Choice):**
-       - Chọn đáp án A/B/C -> Hiển thị ngay kết quả đúng (xanh `✓ Chính xác (+1)`) / sai (đỏ `✗ Sai (Đáp án đúng: ...)`).
-       - Hộp giải thích chi tiết `💡 Giải thích: ...` hiển thị ngay bên dưới câu hỏi.
-    2. **Part 2 (Matching Nối Thông Tin — Bố cục 2 Cột Chuẩn Cambridge):**
-       - Cột trái: Tiêu đề danh mục, Example 0 mẫu chuẩn `[ B ]`, 5 câu hỏi 6–10 với ô vuông chọn chữ cái `[ A–H ]` dạng overlay select.
-       - Cột phải: Bảng đối chiếu 8 lựa chọn A–H gọn gàng, hiển thị trạng thái `[✓ Câu X]` hoặc `[✗ Câu X]`.
-       - Ngay khi chọn chữ cái cho từng câu: Ô lập tức đổi màu xanh/đỏ, hiện badge đúng/sai và hộp giải thích chi tiết `💡 Giải thích: ...` ngay dưới câu hỏi.
-    3. **Tiến độ & Làm lại:**
-       - Tabs hiển thị tiến độ tức thời: `✓ Đã làm: X/5` (không còn chữ `Đã nộp`).
-       - Footer hiển thị tiến độ `Tiến độ: X/5 câu · Y đúng` hoặc tổng điểm `Điểm số: X/5 (Y%)` và nút `🔄 Làm lại phần này`.
-  - State persistence in `localStorage` (`tadr_listening_practice`) with real-time scoring, detailed Vietnamese explanations, and confirmed reset.
-  - Integrated with bottom sticky audio player via `openKetPracticePart(ket, test, part)`.
+- **Continuous 3-Part Layout & Dedicated Controls:**
+  - Thay vì bắt người dùng phải click từng tab Part 1, Part 2, Part 3 để làm riêng rẽ, mỗi Test (1–4) của KET 5, 6, 7 giờ đây hiển thị **cả 3 Part nối tiếp nhau** liên tục trên cùng 1 trang (tổng cộng 15 câu: Câu 1–5 Part 1, Câu 6–10 Part 2, Câu 11–15 Part 3).
+  - **Header độc lập cho từng Part:**
+    - Nút phát/tạm dừng Audio riêng cho từng Part (`[ ▶ Nghe Audio Part X ]` / `[ ⏸ Tạm dừng audio ]`) đồng bộ 2 chiều với sticky player chân trang.
+    - Link trực tiếp tới trang PDF đề gốc tương ứng của từng Part (`[ 📄 PDF Part X ]`).
+    - Nút làm lại nhanh riêng từng Part (`↺`).
+    - Badge tiến độ tức thời của từng Part (`✓ Đã làm: X/5` / `Đang làm: X/5`).
+  - **Quick Jump Navigation Tabs (`#ketPartTabs`):**
+    - 3 nút phía trên đóng vai trò thanh điều hướng cuộn nhanh (Anchor Jump) tới `#ketPartSection-1`, `#ketPartSection-2`, `#ketPartSection-3`.
+  - **Tương tác làm bài Practice Mode tức thì:**
+    - `answerKetQuestion(qId, choice)` trích xuất `partKey` chính xác từ tiền tố của `qId` (`qId.replace(/_q\d+$/, '')`), lưu vào `localStorage`.
+    - Part 1 (Picture Choice): Tranh nét căng không bị badge che, bấm A/B/C hiện đúng/sai và giải thích ngay.
+    - Part 2 (Matching 2 cột chuẩn Cambridge): Cột trái 6–10 kèm Example 0, cột phải danh sách A–H; chọn là biết kết quả ngay.
+    - Part 3 (Multiple Choice): Câu hỏi 11–15 với 3 lựa chọn A/B/C; chọn là phản hồi ngay.
+  - **Footer tổng thể 15 câu:**
+    - Hiển thị tổng số câu đã làm và tổng số câu đúng của toàn bộ Test (`Tiến độ Test: X/15 câu · Y câu đúng`).
+    - Thanh progress bar trực quan 15 câu.
+    - Nút `Làm lại toàn bộ Test` với hộp thoại xác nhận an toàn.
 
 ## Todo
 - [x] Extract and verify cross-reference matrix for all 36 parts.
