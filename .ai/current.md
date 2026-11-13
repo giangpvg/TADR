@@ -8,6 +8,11 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
 **User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại.
 
 ## Approach
+- **KET 7 answer-key update (2026-11-13):**
+  - Compared all 60 questions in Tests 1–4, Parts 1–3 against user-provided answer images; found four mismatches (Test 1: 0, Test 2: 3, Test 3: 1, Test 4: 0).
+  - Corrected Test 2 Part 3 questions 12 (A → B), 13 (C → B), 14 (B → A), and Test 3 Part 3 question 15 (A → B) in the practice dataset and `listening_keys` answer modal.
+  - Replaced the four conflicting explanations with descriptions of the correct options, without retaining conflicting dialogue quotations.
+  - Verified all 60 answers, wrong/correct feedback for the four corrections, 15/15 scores for all tests, persistence after reload, desktop/mobile answer-modal content, and JavaScript syntax/runtime using Playwright.
 - **KET 6 answer-key update (2026-11-13):**
   - User-provided answer images are the source of truth for KET 6 Tests 1–4, Parts 1–3 only.
   - Corrected Test 1 Part 1 questions 1/2/4/5 to A/C/C/C and Test 2 Part 1 questions 2/3/4 to B/B/B in both the practice dataset and `listening_keys` answer modal.
