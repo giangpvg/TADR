@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-11-13 | Codex | Added a next-test button after Listening Part 3 with destination labels, KET-boundary navigation, audio pause, preserved answers, Part 1 focus/scroll, and final-test notice; verified all 11 transitions and responsive footer states in Playwright | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Audited KET 5 Tests 1–4 Parts 1–3 against user-provided keys: 0/60 mismatches, no application-data edits needed; verified all 180 KET 5–7 practice/modal answers and KET 5 scoring/persistence in Playwright | `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Aligned KET 7 Tests 1–4 Parts 1–3 with user-supplied keys: four mismatches (T2 Q12/13/14, T3 Q15); synchronized practice answers, explanations, and answer-modal keys; verified all 60 answers, scoring, feedback, persistence, and modal content in Playwright | `./index.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Aligned KET 6 Tests 1–4 Parts 1–3 with user-supplied answer images: corrected seven Part 1 answers, picture explanations, and answer-modal keys; verified all 60 answers, four 15/15 scores, wrong-answer feedback, persistence, and modal content in Playwright | `./index.html`, `./.ai/current.md`, `./.ai/changelog.md` |

@@ -5,9 +5,14 @@ _Last updated: 2026-11-13 | Agent: Codex_
 
 ## Goal
 Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, total 36 parts and 180 questions) directly into the "Luyện nghe" section of the B1 Thủy Lợi web app.
-**User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại.
+**User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại hoặc chuyển sang Test tiếp theo.
 
 ## Approach
+- **Next-test navigation (2026-11-13):**
+  - Added a “Test tiếp theo” button in the footer after Part 3, available without requiring all questions to be answered; its label identifies the destination KET and Test.
+  - `getNextKetTest()` resolves the next test (1–4 within KET 5–7); `goToNextKetTest()` pauses current audio, updates the selection, renders, and scrolls/focuses Part 1 while preserving all saved answers.
+  - Test 4 advances to Test 1 of the next KET; KET 7 Test 4 shows a final-test notice instead of a next button.
+  - Footer actions stack on mobile and wrap on narrower screens. Verified all 11 transitions, audio pause, saved-answer preservation/reload, final-test behavior, unchanged question data, JavaScript syntax/runtime, and incomplete/complete footer layouts at 390/768/1024/1366 px in Playwright.
 - **KET 5 answer-key audit (2026-11-13):**
   - Compared Tests 1–4, Parts 1–3 with user-provided answer images: all 60 answers already matched, with zero mismatches in every test; no application-data changes were needed.
   - Verified all 180 practice answers and answer-modal entries across KET 5–7 against the supplied keys.

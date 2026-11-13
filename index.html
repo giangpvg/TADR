@@ -945,7 +945,7 @@
           <div id="ketPracticeContent" class="space-y-4"></div>
 
           <!-- Footer Actions & Results -->
-          <div id="ketPracticeFooter" class="p-4 bg-white rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm"></div>
+          <div id="ketPracticeFooter" class="p-4 bg-white rounded-xl border border-slate-200 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 shadow-sm"></div>
         </div>
 
         <!-- Sample Test Audio Highlight Card -->
@@ -6353,6 +6353,25 @@ function selectKetTest(testNum) {
   renderKetPractice();
 }
 
+function getNextKetTest() {
+  const ket = state.currentKetTest < 4 ? state.currentKet : state.currentKet + 1;
+  const test = state.currentKetTest < 4 ? state.currentKetTest + 1 : 1;
+  return ket <= 7 ? { ket, test } : null;
+}
+
+function goToNextKetTest() {
+  const nextTest = getNextKetTest();
+  if (!nextTest) return;
+
+  stopAudioIfPlaying();
+  state.currentKet = nextTest.ket;
+  state.currentKetTest = nextTest.test;
+  state.currentKetPart = 1;
+  renderKetPractice();
+  scrollToKetPart(1);
+  document.getElementById('ketPartSection-1')?.focus({ preventScroll: true });
+}
+
 function scrollToKetPart(partNum) {
   state.currentKetPart = partNum;
   const target = document.getElementById(`ketPartSection-${partNum}`);
@@ -6958,7 +6977,7 @@ function renderKetSinglePart(partNum) {
   }
 
   return `
-    <section id="ketPartSection-${partNum}" class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-5 transition-all">
+    <section id="ketPartSection-${partNum}" tabindex="-1" class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-5 transition-all">
       <!-- Part Section Header -->
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 border-b border-slate-200">
         <div class="space-y-1">
@@ -7073,6 +7092,7 @@ function renderKetPracticeFooter() {
     return;
   }
 
+  const nextTest = getNextKetTest();
   const isAllComplete = (totalAnswered === totalQuestions);
   const pct = Math.round((totalScore / totalQuestions) * 100);
 
@@ -7103,10 +7123,21 @@ function renderKetPracticeFooter() {
         <div class="h-full ${isAllComplete ? (totalScore >= 10 ? 'bg-emerald-500' : 'bg-blue-600') : 'bg-blue-600'} rounded-full transition-all duration-300" style="width: ${(totalAnswered / totalQuestions) * 100}%"></div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
-      <button type="button" onclick="resetKetCurrentTest()" class="px-3.5 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
+      <button type="button" onclick="resetKetCurrentTest()" class="px-3.5 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
         <span>Làm lại toàn bộ Test</span>
       </button>
+      ${nextTest ? `
+        <button type="button" id="btnNextKetTest" onclick="goToNextKetTest()" aria-label="Test tiếp theo: KET ${nextTest.ket} Test ${nextTest.test}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center justify-between gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+          <span class="text-left">
+            <span class="block">Test tiếp theo</span>
+            <span class="block text-[10px] font-medium text-blue-100">KET ${nextTest.ket} · Test ${nextTest.test}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </button>
+      ` : `
+        <span id="ketLastTestNotice" class="text-xs font-medium text-slate-500 text-center px-3 py-2">Đây là Test cuối cùng (KET 7 · Test 4)</span>
+      `}
     </div>
   `;
 }
