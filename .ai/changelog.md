@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-11-13 | Codex | Aligned KET 6 Tests 1–4 Parts 1–3 with user-supplied answer images: corrected seven Part 1 answers, picture explanations, and answer-modal keys; verified all 60 answers, four 15/15 scores, wrong-answer feedback, persistence, and modal content in Playwright | `./index.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Exported all 69 sentence transformation exercises with original sentences and complete rewritten answers, grouped by source category; verified against APP_DATA.transform | `./viet_lai_cau.md`, `./.ai/changelog.md` |
 | 2026-11-11 | Antigravity | Removed confirmation dialogs from KET practice reset functions (`resetKetPart` and `resetKetCurrentTest`) so clicking reset immediately clears results without prompting; verified with Playwright | `./index.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-11 | Antigravity | Updated KET practice runner to render all 3 parts continuously per test (15 questions: 1–5 Part 1, 6–10 Part 2, 11–15 Part 3) with dedicated per-part audio buttons, PDF links, quick-jump tabs, and 15-question summary footer; verified 100% pass via Playwright | `./index.html`, `./.ai/current.md`, `./.ai/changelog.md` |

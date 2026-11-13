@@ -1,5 +1,5 @@
 # Current Feature: KET 5–7 Listening Practice Engine (12 Tests, 36 Parts, 180 Questions)
-_Last updated: 2026-11-11 | Agent: Antigravity_
+_Last updated: 2026-11-13 | Agent: Codex_
 
 **Status:** Done
 
@@ -8,6 +8,11 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
 **User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại.
 
 ## Approach
+- **KET 6 answer-key update (2026-11-13):**
+  - User-provided answer images are the source of truth for KET 6 Tests 1–4, Parts 1–3 only.
+  - Corrected Test 1 Part 1 questions 1/2/4/5 to A/C/C/C and Test 2 Part 1 questions 2/3/4 to B/B/B in both the practice dataset and `listening_keys` answer modal.
+  - Replaced the seven conflicting explanations with descriptions of the correct pictures; Parts 2–3 and Tests 3–4 already matched.
+  - Verified all 60 answers, wrong/correct feedback for changed questions, 15/15 scores for all four tests, persistence after reload, and answer-modal content on desktop/mobile using Playwright; no JavaScript runtime errors.
 - **Document Matrix & Asset Preparation:**
   - Audited all 36 audio tracks (`./02_Luyen_Nghe_Audio_KET/KET_{5,6,7}/`) and three original Cambridge PDFs (`./B1_Listening Practice Exercises_Gửi SV/`).
   - Cropped all Part 1 question pictures into high-resolution strips (`assets/listening-practice/{ket5_test1...ket7_test4}/q{1..5}.png` and `example.png`).
