@@ -13,8 +13,8 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
   - `resetListeningPractice()` clears all 36 KET parts across 12 tests, pauses audio, and returns to KET 5 Test 1 Part 1.
   - `resetWritingPractice()` clears all 69 transformation answers and numbered letter-draft storage keys, resets the category filter, and refreshes the first letter topic/editor/word count.
   - `resetReadingPractice()` clears all 25 sign answers across all five tests and resets the reading filter. Writing/Reading resets refresh global progress and dashboard statistics.
-  - Each section-wide action has a confirmation naming the affected data and a success toast. Existing per-Part/per-Test Listening resets retain their immediate behavior. Other sections, vocabulary, schedule, flashcards, and exam history remain intact.
-  - Verified confirmation cancellation/acceptance, filtered/full datasets, both Writing entry points, all 10 letter drafts, cross-section isolation, persisted reset state after reload, desktop/mobile controls, unchanged question data, and JavaScript syntax/runtime in Playwright.
+  - Each section-wide action resets immediately without confirmation and shows a success toast (updated per user request on 2026-11-14). Existing per-Part/per-Test Listening resets retain their immediate behavior. Other sections, vocabulary, schedule, flashcards, and exam history remain intact.
+  - Verified immediate resets with zero dialogs from Listening, Reading, and both Writing entry points, persistence after reload, cross-section isolation, and JavaScript syntax/runtime in Playwright. Earlier full-data checks also covered filters, all 10 letter drafts, and desktop/mobile controls.
 - **Next-test navigation (2026-11-13):**
   - Added a “Test tiếp theo” button in the footer after Part 3, available without requiring all questions to be answered; its label identifies the destination KET and Test.
   - `getNextKetTest()` resolves the next test (1–4 within KET 5–7); `goToNextKetTest()` pauses current audio, updates the selection, renders, and scrolls/focuses Part 1 while preserving all saved answers.

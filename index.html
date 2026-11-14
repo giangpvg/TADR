@@ -2914,8 +2914,6 @@ function renderVocabList() {
 }
 
 function resetWritingPractice() {
-  if (!confirm('Reset toàn bộ phần Viết? Đáp án của 69 câu viết lại câu và toàn bộ bản nháp viết thư sẽ được xóa.')) return;
-
   state.transformAnswers = {};
   localStorage.removeItem('b1_transform_answers');
   Object.keys(localStorage).filter(key => /^b1_writing_draft_\d+$/.test(key)).forEach(key => localStorage.removeItem(key));
@@ -2928,8 +2926,6 @@ function resetWritingPractice() {
 }
 
 function resetReadingPractice() {
-  if (!confirm('Reset toàn bộ phần Đọc? Đáp án đã lưu của cả 25 câu trong 5 bộ đề sẽ được xóa.')) return;
-
   state.signsAnswers = {};
   localStorage.removeItem('b1_signs_answers');
   document.getElementById('signsTestFilter').value = 'ALL';
@@ -6524,8 +6520,6 @@ function submitKetPart() {
 }
 
 function resetListeningPractice() {
-  if (!confirm('Reset toàn bộ phần Nghe? Đáp án và điểm của cả 12 Test KET 5–7 sẽ được xóa.')) return;
-
   stopAudioIfPlaying();
   state.listeningPractice = {};
   localStorage.removeItem('tadr_listening_practice');

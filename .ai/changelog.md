@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-11-14 | Codex | Removed confirmation dialogs from section-wide Listening, Writing, and Reading resets per user request; verified immediate button actions from all four screens, zero dialogs, persistence after reload, and preservation of other sections | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-14 | Codex | Added confirmed section-wide reset controls for Listening (12 KET tests), Writing (69 transformations and all letter drafts), and Reading (25 signs); refreshes relevant UI/progress while preserving unrelated data; verified cancellation, acceptance, filters, persistence, isolation, and desktop/mobile layouts in Playwright | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Added a next-test button after Listening Part 3 with destination labels, KET-boundary navigation, audio pause, preserved answers, Part 1 focus/scroll, and final-test notice; verified all 11 transitions and responsive footer states in Playwright | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Audited KET 5 Tests 1–4 Parts 1–3 against user-provided keys: 0/60 mismatches, no application-data edits needed; verified all 180 KET 5–7 practice/modal answers and KET 5 scoring/persistence in Playwright | `./.ai/current.md`, `./.ai/changelog.md` |
