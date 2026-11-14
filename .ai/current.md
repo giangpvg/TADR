@@ -10,12 +10,13 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
 ## Approach
 - **Listening mock exam (2026-11-14):**
   - Added `listening_mock` navigation under Kiểm tra and a shortcut from Luyện nghe. Each exam has three Parts of five questions; no audio was added, as requested.
-  - Latest user requirement: only Part 1 samples individual questions across the 60-question pool. Parts 2 and 3 retain the original five-question order and share one randomly selected KET Test.
-  - A new exam excludes the immediately previous Part 1 questions and Part 2–3 source Test. Source questions, pictures, answers, and matching options remain unchanged.
+  - Latest user requirement: only Part 1 samples individual questions across the 60-question pool. Parts 2 and 3 independently select a KET Test and retain the original five-question order within each Part.
+  - A new exam excludes the immediately previous Part 1 questions and the previous source Test of each corresponding Part 2/3. Source questions, pictures, answers, and matching options remain unchanged.
   - `state.listeningMock` stores source `questionIds`, editable `answers`, and `submitted`, persisted independently under `tadr_listening_mock`. Switching views or reloading preserves the current exam.
   - Correctness/score/explanations appear only after submission. Submission locks answers and shows total score out of 15, per-Part scores, wrong answers, and blanks; new exams and submission do not prompt for confirmation.
   - Reset toàn bộ phần Nghe also clears the mock session; practice Part/Test resets remain scoped to practice. The existing 75-minute exam and its history remain separate.
   - Four browser regression checks in `tests/test_listening_mock.py` pass, covering 20 generations, source consistency, editing/persistence, mixed/all-correct/blank scores, submission locking, reset isolation, and mobile layout. Desktop/mobile screenshots reviewed; JavaScript syntax and source-data preservation verified.
+  - Part 2/3 source draws are independent and may coincide by chance. Saved exams remain unchanged; creating a new exam uses the revised sampling. Seeded regression sampling verifies separate sources and no per-Part repetition from the previous exam.
   - Feature specification and test command: `docs/features/listening-mock.md`.
 - **Section-wide resets (2026-11-14):**
   - The per-Test “Làm lại toàn bộ Test” button now smoothly scrolls to the page top after clearing the selected test, without confirmation; verified on KET 5/6 desktop and KET 7 mobile while retaining other tests.

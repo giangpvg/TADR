@@ -1187,7 +1187,7 @@ Thanks for your letter..." class="w-full p-4 border border-slate-300 rounded-xl 
           <div class="space-y-1">
             <p class="text-[10px] font-black uppercase tracking-wider text-blue-700">Kiểm tra · KET 5–7</p>
             <h2 class="text-xl sm:text-2xl font-black text-slate-800">Thi thử Nghe</h2>
-            <p class="text-xs sm:text-sm text-slate-500">3 Part × 5 câu · Part 1 random, Part 2–3 theo Test</p>
+            <p class="text-xs sm:text-sm text-slate-500">3 Part × 5 câu · Part 1 random, Part 2–3 chọn Test độc lập</p>
           </div>
           <button type="button" id="listeningMockNewBtn" onclick="startListeningMock()" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shrink-0">Tạo đề ngẫu nhiên</button>
         </div>
@@ -7222,19 +7222,19 @@ function saveListeningMock() {
 function startListeningMock() {
   stopAudioIfPlaying();
   const previousIds = new Set(state.listeningMock?.questionIds || []);
-  const previousTest = getListeningMockItems().find(item => item.partData.part === 2)?.partData;
+  const previousParts = getListeningMockItems();
   const parts = Object.values(APP_DATA.listening_practice);
   const pool = parts.filter(p => p.part === 1).flatMap(p => p.questions.map(q => q.id)).filter(id => !previousIds.has(id));
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  const tests = parts.filter(p => p.part === 2 && p.id !== previousTest?.id);
-  const source = tests[Math.floor(Math.random() * tests.length)];
   const questionIds = pool.slice(0, 5);
   [2, 3].forEach(part => {
-    const data = APP_DATA.listening_practice[getKetPartKey(source.ket, source.test, part)];
-    questionIds.push(...data.questions.map(q => q.id));
+    const previousPart = previousParts.find(item => item.partData.part === part)?.partData;
+    const candidates = parts.filter(p => p.part === part && p.id !== previousPart?.id);
+    const source = candidates[Math.floor(Math.random() * candidates.length)];
+    questionIds.push(...source.questions.map(q => q.id));
   });
   state.listeningMock = { questionIds, answers: {}, submitted: false };
   saveListeningMock();
@@ -7355,7 +7355,7 @@ function renderListeningMock() {
   const exam = state.listeningMock;
   document.getElementById('listeningMockNewBtn').textContent = exam ? 'Đề ngẫu nhiên mới' : 'Tạo đề ngẫu nhiên';
   if (!exam) {
-    content.innerHTML = `<div class="p-6 sm:p-10 text-center rounded-2xl border border-dashed border-blue-200 bg-blue-50/40 space-y-3"><h3 class="text-lg font-black text-slate-800">Sẵn sàng cho bài thi 15 câu?</h3><p class="text-sm text-slate-600 max-w-xl mx-auto">Part 1 chọn ngẫu nhiên 5 câu. Part 2 và Part 3 giữ nguyên theo cùng một Test từ KET 5–7.</p><p class="text-xs text-slate-500">Chỉ hiển thị điểm, đáp án và giải thích sau khi nộp bài.</p></div>`;
+    content.innerHTML = `<div class="p-6 sm:p-10 text-center rounded-2xl border border-dashed border-blue-200 bg-blue-50/40 space-y-3"><h3 class="text-lg font-black text-slate-800">Sẵn sàng cho bài thi 15 câu?</h3><p class="text-sm text-slate-600 max-w-xl mx-auto">Part 1 chọn ngẫu nhiên 5 câu. Part 2 và Part 3 chọn Test độc lập từ KET 5–7, mỗi Part giữ nguyên cụm 5 câu.</p><p class="text-xs text-slate-500">Chỉ hiển thị điểm, đáp án và giải thích sau khi nộp bài.</p></div>`;
   } else {
     const items = getListeningMockItems();
     content.innerHTML = `<div class="flex flex-wrap gap-2">${[1, 2, 3].map(part => `<button type="button" onclick="document.getElementById('listeningMockPart${part}').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded-xl border border-blue-200 bg-white text-blue-700 text-xs font-bold">Part ${part} · Câu ${(part - 1) * 5 + 1}–${part * 5}</button>`).join('')}</div>`

@@ -69,6 +69,14 @@ class ListeningMockTests(unittest.TestCase):
         self.assertEqual(self.page.locator('#view-listening_mock audio').count(), 0)
         original_data = self.page.evaluate('JSON.stringify(APP_DATA.listening_practice)')
         seen = set()
+        source_pairs = set()
+        self.page.evaluate("""() => {
+            let seed = 134;
+            Math.random = () => {
+                seed = (1664525 * seed + 1013904223) >>> 0;
+                return seed / 4294967296;
+            };
+        }""")
         for _ in range(20):
             previous = self.exam()['questionIds']
             self.page.evaluate('startListeningMock()')
@@ -76,16 +84,21 @@ class ListeningMockTests(unittest.TestCase):
             self.assertEqual(len(set(current)), 15)
             self.assertFalse(set(previous[:5]) & set(current[:5]))
             self.assertNotEqual(previous[5], current[5])
+            self.assertNotEqual(previous[10], current[10])
             items = self.items()
             self.assertEqual([item['partData']['part'] for item in items], [1] * 5 + [2] * 5 + [3] * 5)
-            source = items[5]['partData']
+            source_pairs.add(tuple((items[index]['partData']['ket'], items[index]['partData']['test']) for index in (5, 10)))
             for part in (2, 3):
                 block = items[(part - 1) * 5:part * 5]
+                source = block[0]['partData']
                 self.assertTrue(all((item['partData']['ket'], item['partData']['test']) == (source['ket'], source['test']) for item in block))
                 self.assertEqual([item['question']['id'] for item in block], [q['id'] for q in block[0]['partData']['questions']])
             seen.update(item['partData']['id'] for item in items[:5])
             self.assertEqual(self.page.locator('#listeningMockPart2 select option').count(), 45)
         self.assertGreater(len(seen), 1)
+        self.assertTrue(any(part2 != part3 for part2, part3 in source_pairs))
+        self.assertGreater(len({pair[0] for pair in source_pairs}), 1)
+        self.assertGreater(len({pair[1] for pair in source_pairs}), 1)
         self.assertEqual(original_data, self.page.evaluate('JSON.stringify(APP_DATA.listening_practice)'))
 
     def test_edit_resume_submit_and_lock(self):

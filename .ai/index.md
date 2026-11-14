@@ -21,4 +21,4 @@ _Last updated: 2026-11-14 | Agent: Codex_
 - Theme uses white navigation and audio controls, a pale gray canvas, and a restrained blue accent.
 - A “Test tiếp theo” button below Part 3 advances through all 12 KET tests, preserves answers, pauses audio, and returns to Part 1; KET 7 Test 4 is the final test.
 - Section-wide reset controls clear Listening (12 KET tests and the current mock exam), Writing (69 transformations plus all letter drafts), or Reading (25 signs), immediately without confirmation, with isolated storage updates.
-- “Thi thử Nghe (15 câu)” randomizes five Part 1 questions; Parts 2–3 retain one randomly selected Test. The current exam is saved separately in `tadr_listening_mock`; answers appear only after submission.
+- “Thi thử Nghe (15 câu)” randomizes five Part 1 questions; Parts 2–3 independently select a source Test and retain each original five-question block. The current exam is saved separately in `tadr_listening_mock`; answers appear only after submission.
