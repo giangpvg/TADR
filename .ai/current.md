@@ -1,5 +1,5 @@
 # Current Feature: KET 5–7 Listening Practice Engine (12 Tests, 36 Parts, 180 Questions)
-_Last updated: 2026-11-13 | Agent: Codex_
+_Last updated: 2026-11-14 | Agent: Codex_
 
 **Status:** Done
 
@@ -8,6 +8,13 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
 **User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại hoặc chuyển sang Test tiếp theo.
 
 ## Approach
+- **Section-wide resets (2026-11-14):**
+  - Added reset controls to the Listening, Reading, sentence-transformation, and letter-writing headers; both Writing screens use the same reset action.
+  - `resetListeningPractice()` clears all 36 KET parts across 12 tests, pauses audio, and returns to KET 5 Test 1 Part 1.
+  - `resetWritingPractice()` clears all 69 transformation answers and numbered letter-draft storage keys, resets the category filter, and refreshes the first letter topic/editor/word count.
+  - `resetReadingPractice()` clears all 25 sign answers across all five tests and resets the reading filter. Writing/Reading resets refresh global progress and dashboard statistics.
+  - Each section-wide action has a confirmation naming the affected data and a success toast. Existing per-Part/per-Test Listening resets retain their immediate behavior. Other sections, vocabulary, schedule, flashcards, and exam history remain intact.
+  - Verified confirmation cancellation/acceptance, filtered/full datasets, both Writing entry points, all 10 letter drafts, cross-section isolation, persisted reset state after reload, desktop/mobile controls, unchanged question data, and JavaScript syntax/runtime in Playwright.
 - **Next-test navigation (2026-11-13):**
   - Added a “Test tiếp theo” button in the footer after Part 3, available without requiring all questions to be answered; its label identifies the destination KET and Test.
   - `getNextKetTest()` resolves the next test (1–4 within KET 5–7); `goToNextKetTest()` pauses current audio, updates the selection, renders, and scrolls/focuses Part 1 while preserving all saved answers.

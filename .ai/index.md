@@ -1,5 +1,5 @@
 # Project Index
-_Last updated: 2026-11-13 | Agent: Codex_
+_Last updated: 2026-11-14 | Agent: Codex_
 
 **Project:** B1 Thuy Loi Exam Prep Local Clone — Local static web application cloned from `b1-thuyloi-new.dingschoolz.workers.dev`.
 **Stack:** HTML5, Vanilla JS, Tailwind CSS (CDN), Local MP3 Audio Assets
@@ -20,3 +20,4 @@ _Last updated: 2026-11-13 | Agent: Codex_
 - Full Cambridge KET 5–7 listening runner supports Picture Choice (P1), Matching (P2), and Multiple Choice (P3) with immediate feedback, detailed Vietnamese explanations, `localStorage` persistence, and synchronized audio playback.
 - Theme uses white navigation and audio controls, a pale gray canvas, and a restrained blue accent.
 - A “Test tiếp theo” button below Part 3 advances through all 12 KET tests, preserves answers, pauses audio, and returns to Part 1; KET 7 Test 4 is the final test.
+- Section-wide reset controls clear Listening (12 KET tests), Writing (69 transformations plus all letter drafts), or Reading (25 signs), with confirmation and isolated storage updates.

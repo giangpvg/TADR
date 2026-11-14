@@ -835,9 +835,10 @@
             <h2 class="text-xl sm:text-2xl font-black text-slate-800">Luyện Viết Lại Câu Không Đổi Nghĩa (Writing Part 1)</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Đầy đủ 10 dạng câu theo đề cương Thủy Lợi · Tự động chấp nhận viết tắt & các phương án tương đương</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 max-w-full">
+            <button type="button" onclick="resetWritingPractice()" title="Xóa đáp án 69 câu viết lại câu và toàn bộ bản nháp viết thư" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Reset toàn bộ phần Viết</button>
             <span class="text-xs font-bold text-slate-500">Dạng:</span>
-            <select id="transformCategorySelect" onchange="renderTransformList()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+            <select id="transformCategorySelect" onchange="renderTransformList()" class="max-w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
               <option value="ALL">Tất cả 10 dạng (69 câu)</option>
               <option value="1. Past Simple ➔ Present Perfect">1. QK đơn ➔ HT hoàn thành</option>
               <option value="2. Comparison (So sánh)">2. So sánh</option>
@@ -867,14 +868,17 @@
             <h2 class="text-xl sm:text-2xl font-black text-slate-800">Đọc Hiểu Biển Báo & Thông Báo Ngắn (Reading Part 2)</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">25 câu biển báo chia theo 5 bộ đề thực tế mô phỏng đề thi KET & Thủy Lợi</p>
           </div>
-          <select id="signsTestFilter" onchange="filterSignsTest(this.value)" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-800">
-            <option value="ALL">Toàn bộ 5 bộ đề (25 câu)</option>
-            <option value="0">Bộ Đề 1 (Câu 1 - 5)</option>
-            <option value="1">Bộ Đề 2 (Câu 6 - 10)</option>
-            <option value="2">Bộ Đề 3 (Câu 11 - 15)</option>
-            <option value="3">Bộ Đề 4 (Câu 16 - 20)</option>
-            <option value="4">Bộ Đề 5 (Câu 21 - 25)</option>
-          </select>
+          <div class="flex flex-wrap items-center gap-2 max-w-full">
+            <button type="button" onclick="resetReadingPractice()" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Reset toàn bộ phần Đọc</button>
+            <select id="signsTestFilter" onchange="filterSignsTest(this.value)" class="max-w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-800">
+              <option value="ALL">Toàn bộ 5 bộ đề (25 câu)</option>
+              <option value="0">Bộ Đề 1 (Câu 1 - 5)</option>
+              <option value="1">Bộ Đề 2 (Câu 6 - 10)</option>
+              <option value="2">Bộ Đề 3 (Câu 11 - 15)</option>
+              <option value="3">Bộ Đề 4 (Câu 16 - 20)</option>
+              <option value="4">Bộ Đề 5 (Câu 21 - 25)</option>
+            </select>
+          </div>
         </div>
 
         <div id="signsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -891,7 +895,8 @@
             <h2 class="text-xl sm:text-2xl font-black text-slate-800">Trung Tâm Luyện Nghe KET & Đề Mẫu (Listening Hub)</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Trọn bộ 39 bài nghe MP3 chuẩn Cambridge KET 5, 6, 7 và Đề thi mẫu B1 Thủy Lợi</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="resetListeningPractice()" title="Xóa kết quả cả 12 Test KET 5–7" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Reset toàn bộ phần Nghe</button>
             <button onclick="toggleAnswerModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition flex items-center gap-1.5">
               <span>📋</span> <span>Xem Đáp Án Nghe</span>
             </button>
@@ -1038,7 +1043,8 @@
             <h2 class="text-xl sm:text-2xl font-black text-slate-800">Phòng Soạn Thảo Viết Thư (Writing Part 2 — 20 Điểm)</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Tiêu chuẩn: 80 – 100 từ · Đầy đủ 3 phần Mở bài - Thân bài - Kết bài · 10 Đề bám sát đề cương</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="resetWritingPractice()" title="Xóa đáp án 69 câu viết lại câu và toàn bộ bản nháp viết thư" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Reset toàn bộ phần Viết</button>
             <span id="letterStatusBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
               Chưa đủ độ dài (Cần 80 - 100 từ)
             </span>
@@ -2905,6 +2911,32 @@ function renderVocabList() {
       </div>
     `;
   }).join('');
+}
+
+function resetWritingPractice() {
+  if (!confirm('Reset toàn bộ phần Viết? Đáp án của 69 câu viết lại câu và toàn bộ bản nháp viết thư sẽ được xóa.')) return;
+
+  state.transformAnswers = {};
+  localStorage.removeItem('b1_transform_answers');
+  Object.keys(localStorage).filter(key => /^b1_writing_draft_\d+$/.test(key)).forEach(key => localStorage.removeItem(key));
+  document.getElementById('transformCategorySelect').value = 'ALL';
+  renderTransformList();
+  selectLetterTopic(0);
+  updateGlobalProgress();
+  updateDashboard();
+  showToast('Đã reset toàn bộ phần Viết: 69 câu và các bản nháp thư.');
+}
+
+function resetReadingPractice() {
+  if (!confirm('Reset toàn bộ phần Đọc? Đáp án đã lưu của cả 25 câu trong 5 bộ đề sẽ được xóa.')) return;
+
+  state.signsAnswers = {};
+  localStorage.removeItem('b1_signs_answers');
+  document.getElementById('signsTestFilter').value = 'ALL';
+  renderSigns();
+  updateGlobalProgress();
+  updateDashboard();
+  showToast('Đã reset toàn bộ 25 câu phần Đọc.');
 }
 
 function resetVocabQuiz() {
@@ -6489,6 +6521,19 @@ function answerKetQuestion(qId, choice) {
 
 function submitKetPart() {
   renderKetPractice();
+}
+
+function resetListeningPractice() {
+  if (!confirm('Reset toàn bộ phần Nghe? Đáp án và điểm của cả 12 Test KET 5–7 sẽ được xóa.')) return;
+
+  stopAudioIfPlaying();
+  state.listeningPractice = {};
+  localStorage.removeItem('tadr_listening_practice');
+  state.currentKet = 5;
+  state.currentKetTest = 1;
+  state.currentKetPart = 1;
+  renderKetPractice();
+  showToast('Đã reset toàn bộ 12 Test phần Nghe.');
 }
 
 function resetKetPart(partNum) {
