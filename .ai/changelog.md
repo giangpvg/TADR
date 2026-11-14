@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-11-14 | Codex | Made the per-Test KET reset button smoothly scroll to the page top after reset; verified desktop/mobile scrolling, zeroed selected-test progress, preservation of other tests, and no confirmation dialogs in Playwright | `./index.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-14 | Codex | Removed confirmation dialogs from section-wide Listening, Writing, and Reading resets per user request; verified immediate button actions from all four screens, zero dialogs, persistence after reload, and preservation of other sections | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-14 | Codex | Added confirmed section-wide reset controls for Listening (12 KET tests), Writing (69 transformations and all letter drafts), and Reading (25 signs); refreshes relevant UI/progress while preserving unrelated data; verified cancellation, acceptance, filters, persistence, isolation, and desktop/mobile layouts in Playwright | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-11-13 | Codex | Added a next-test button after Listening Part 3 with destination labels, KET-boundary navigation, audio pause, preserved answers, Part 1 focus/scroll, and final-test notice; verified all 11 transitions and responsive footer states in Playwright | `./index.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |

@@ -9,6 +9,7 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
 
 ## Approach
 - **Section-wide resets (2026-11-14):**
+  - The per-Test “Làm lại toàn bộ Test” button now smoothly scrolls to the page top after clearing the selected test, without confirmation; verified on KET 5/6 desktop and KET 7 mobile while retaining other tests.
   - Added reset controls to the Listening, Reading, sentence-transformation, and letter-writing headers; both Writing screens use the same reset action.
   - `resetListeningPractice()` clears all 36 KET parts across 12 tests, pauses audio, and returns to KET 5 Test 1 Part 1.
   - `resetWritingPractice()` clears all 69 transformation answers and numbered letter-draft storage keys, resets the category filter, and refreshes the first letter topic/editor/word count.

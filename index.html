@@ -6545,6 +6545,7 @@ function resetKetCurrentTest() {
   });
   localStorage.setItem('tadr_listening_practice', JSON.stringify(state.listeningPractice));
   renderKetPractice();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function openImageLightbox(src, title) {
