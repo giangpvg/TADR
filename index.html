@@ -227,6 +227,9 @@
           <button onclick="switchView('sample_test')" id="nav-sample_test" class="nav-item w-full flex items-center px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="nav-label truncate">Đề Thi Mẫu B1 ĐHCQ</span>
           </button>
+          <button onclick="switchView('listening_mock')" id="nav-listening_mock" class="nav-item w-full flex items-center px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+            <span class="nav-label truncate">Thi thử Nghe (15 câu)</span>
+          </button>
           <button onclick="switchView('mock_exam')" id="nav-mock_exam" class="nav-item w-full flex items-center px-3 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
             <span class="nav-label truncate">Thi Thử 75 Phút (80đ)</span>
           </button>
@@ -896,6 +899,7 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Trọn bộ 39 bài nghe MP3 chuẩn Cambridge KET 5, 6, 7 và Đề thi mẫu B1 Thủy Lợi</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchView('listening_mock')" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Thi thử Nghe · 15 câu</button>
             <button type="button" onclick="resetListeningPractice()" title="Xóa kết quả cả 12 Test KET 5–7" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Reset toàn bộ phần Nghe</button>
             <button onclick="toggleAnswerModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition flex items-center gap-1.5">
               <span>📋</span> <span>Xem Đáp Án Nghe</span>
@@ -1177,6 +1181,23 @@ Thanks for your letter..." class="w-full p-4 border border-slate-300 rounded-xl 
     <!-- ==================================================== -->
     <!-- VIEW 15: MOCK EXAM 75 MINUTES                        -->
     <!-- ==================================================== -->
+    <div id="view-listening_mock" class="platform-view hidden space-y-5">
+      <div class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-[10px] font-black uppercase tracking-wider text-blue-700">Kiểm tra · KET 5–7</p>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">Thi thử Nghe</h2>
+            <p class="text-xs sm:text-sm text-slate-500">3 Part × 5 câu · Part 1 random, Part 2–3 theo Test</p>
+          </div>
+          <button type="button" id="listeningMockNewBtn" onclick="startListeningMock()" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shrink-0">Tạo đề ngẫu nhiên</button>
+        </div>
+        <p class="text-xs text-slate-500 border-t border-slate-100 pt-3">Tự động lưu đề và lựa chọn trên máy. Nộp bài để xem điểm và giải thích.</p>
+      </div>
+      <div id="listeningMockStatus"></div>
+      <div id="listeningMockContent" class="space-y-5"></div>
+      <div id="listeningMockFooter"></div>
+    </div>
+
     <div id="view-mock_exam" class="platform-view hidden space-y-6">
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-100">
@@ -1408,6 +1429,7 @@ let state = {
   transformAnswers: JSON.parse(localStorage.getItem('b1_transform_answers') || '{}'),
   signsAnswers: JSON.parse(localStorage.getItem('b1_signs_answers') || '{}'),
   listeningPractice: JSON.parse(localStorage.getItem('tadr_listening_practice') || '{}'),
+  listeningMock: JSON.parse(localStorage.getItem('tadr_listening_mock') || 'null'),
   currentKet: 5,
   currentKetTest: 1,
   currentKetPart: 1,
@@ -1947,6 +1969,7 @@ function switchView(viewId) {
   if (viewId === 'collocations') renderCollocations();
   if (viewId === 'history') renderHistoryView();
   if (viewId === 'listening') renderKetPractice();
+  if (viewId === 'listening_mock') { stopAudioIfPlaying(); renderListeningMock(); }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -6523,11 +6546,14 @@ function resetListeningPractice() {
   stopAudioIfPlaying();
   state.listeningPractice = {};
   localStorage.removeItem('tadr_listening_practice');
+  state.listeningMock = null;
+  localStorage.removeItem('tadr_listening_mock');
+  renderListeningMock();
   state.currentKet = 5;
   state.currentKetTest = 1;
   state.currentKetPart = 1;
   renderKetPractice();
-  showToast('Đã reset toàn bộ 12 Test phần Nghe.');
+  showToast('Đã reset toàn bộ phần Nghe và đề thi thử.');
 }
 
 function resetKetPart(partNum) {
@@ -7180,6 +7206,162 @@ function renderKetPracticeFooter() {
       `}
     </div>
   `;
+}
+
+function getListeningMockItems() {
+  return (state.listeningMock?.questionIds || []).map(id => {
+    const partData = APP_DATA.listening_practice[id.replace(/_q\d+$/, '')];
+    return { partData, question: partData.questions.find(q => q.id === id) };
+  });
+}
+
+function saveListeningMock() {
+  localStorage.setItem('tadr_listening_mock', JSON.stringify(state.listeningMock));
+}
+
+function startListeningMock() {
+  stopAudioIfPlaying();
+  const previousIds = new Set(state.listeningMock?.questionIds || []);
+  const previousTest = getListeningMockItems().find(item => item.partData.part === 2)?.partData;
+  const parts = Object.values(APP_DATA.listening_practice);
+  const pool = parts.filter(p => p.part === 1).flatMap(p => p.questions.map(q => q.id)).filter(id => !previousIds.has(id));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const tests = parts.filter(p => p.part === 2 && p.id !== previousTest?.id);
+  const source = tests[Math.floor(Math.random() * tests.length)];
+  const questionIds = pool.slice(0, 5);
+  [2, 3].forEach(part => {
+    const data = APP_DATA.listening_practice[getKetPartKey(source.ket, source.test, part)];
+    questionIds.push(...data.questions.map(q => q.id));
+  });
+  state.listeningMock = { questionIds, answers: {}, submitted: false };
+  saveListeningMock();
+  renderListeningMock();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function answerListeningMockQuestion(id, choice) {
+  if (!state.listeningMock || state.listeningMock.submitted) return;
+  const item = getListeningMockItems().find(item => item.question.id === id);
+  if (!item) return;
+  const choices = item.partData.type === 'matching'
+    ? item.partData.options.map(option => option.code)
+    : item.question.options.map(option => option.charAt(0));
+  if (choice === '') delete state.listeningMock.answers[id];
+  else if (choices.includes(choice)) state.listeningMock.answers[id] = choice;
+  else return;
+  saveListeningMock();
+  renderListeningMockStatus();
+}
+
+function submitListeningMock() {
+  if (!state.listeningMock || state.listeningMock.submitted) return;
+  state.listeningMock.submitted = true;
+  saveListeningMock();
+  renderListeningMock();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderListeningMockQuestion(item, number) {
+  const { partData, question } = item;
+  const exam = state.listeningMock;
+  const choice = exam.answers[question.id];
+  const isCorrect = choice === question.ans;
+  const resultColor = !exam.submitted ? 'border-slate-200' : isCorrect ? 'border-emerald-300' : 'border-rose-300';
+  const options = partData.type === 'matching' ? `
+    <label class="block text-xs font-bold text-slate-600">Chọn đáp án A–H
+      <select aria-label="Câu ${number}, chọn đáp án" onchange="answerListeningMockQuestion('${question.id}', this.value)" class="mt-2 w-full p-3 rounded-xl border border-slate-300 bg-white text-sm">
+        <option value="">— Chọn đáp án —</option>
+        ${partData.options.map(option => `<option value="${option.code}" ${choice === option.code ? 'selected' : ''}>${option.code}. ${option.text}</option>`).join('')}
+      </select>
+    </label>` : `
+    <div class="grid ${partData.type === 'picture_choice' ? 'grid-cols-3' : 'grid-cols-1'} gap-2">
+      ${question.options.map(option => {
+        const letter = option.charAt(0);
+        const correctStyle = exam.submitted && letter === question.ans ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200 bg-white';
+        return `<label class="flex items-center gap-3 p-3 rounded-xl border ${correctStyle} text-sm cursor-pointer">
+          <input type="radio" name="listening_mock_${question.id}" aria-label="Câu ${number}, đáp án ${letter}" value="${letter}" ${choice === letter ? 'checked' : ''} onchange="answerListeningMockQuestion('${question.id}', this.value)" class="shrink-0">
+          <span>${option}</span>
+        </label>`;
+      }).join('')}
+    </div>`;
+
+  return `<fieldset data-listening-mock-question="${question.id}" ${exam.submitted ? 'disabled' : ''} class="min-w-0 p-4 sm:p-5 rounded-2xl border ${resultColor} bg-white space-y-3">
+    <legend class="px-2 text-sm font-black text-blue-800">Câu ${number}</legend>
+    <p class="text-[11px] text-slate-500">KET ${partData.ket} · Test ${partData.test} · Câu gốc ${question.num}</p>
+    <p class="font-bold text-sm text-slate-800">${question.q || question.item}</p>
+    ${question.img ? `<img src="${question.img}" alt="Các lựa chọn cho câu ${number}" class="w-full max-h-64 object-contain rounded-lg border border-slate-100 cursor-zoom-in" onclick="openImageLightbox('${question.img}', 'Câu ${number}')">` : ''}
+    ${options}
+    ${exam.submitted ? `<div class="listening-mock-feedback p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">
+      <p class="font-bold">${isCorrect ? 'Chính xác (+1)' : choice ? `Bạn chọn ${choice} · Chưa chính xác` : 'Bỏ trống'} · Đáp án đúng: ${question.ans}</p>
+      <p class="mt-1">${question.exp}</p>
+    </div>` : ''}
+  </fieldset>`;
+}
+
+function renderListeningMockPart(part, items) {
+  const source = items[0].partData;
+  const titles = { 1: 'Chọn tranh', 2: 'Nối thông tin', 3: 'Trắc nghiệm' };
+  const matchingOptions = part === 2 ? `
+    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+      <p class="text-xs font-black text-slate-700">${source.optionsHeader || 'Các lựa chọn A–H'}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+        ${source.options.map(option => `<p><strong class="text-blue-700">${option.code}.</strong> ${option.text}</p>`).join('')}
+      </div>
+      ${source.example ? `<p class="text-xs text-slate-600 border-t border-slate-200 pt-3">Ví dụ: <strong>${source.example.item}</strong> → ${source.example.ansLabel || source.example.ans}</p>` : ''}
+    </div>` : '';
+  return `<section id="listeningMockPart${part}" data-listening-mock-part="${part}" class="p-4 sm:p-6 bg-white border border-slate-200 rounded-2xl space-y-4 scroll-mt-20">
+    <div class="border-b border-slate-100 pb-4 space-y-1">
+      <h3 class="font-black text-lg text-slate-800">Part ${part} · ${titles[part]}</h3>
+      <p class="text-xs font-semibold text-blue-700">5 câu · ${part === 1 ? 'Chọn ngẫu nhiên từ KET 5–7' : `KET ${source.ket} · Test ${source.test}`}</p>
+      ${part > 1 ? `<p class="text-xs text-slate-600 leading-relaxed pt-2">${source.instruction}</p>` : ''}
+    </div>
+    ${matchingOptions}
+    <div class="space-y-4">${items.map((item, index) => renderListeningMockQuestion(item, (part - 1) * 5 + index + 1)).join('')}</div>
+  </section>`;
+}
+
+function renderListeningMockStatus() {
+  const status = document.getElementById('listeningMockStatus');
+  const footer = document.getElementById('listeningMockFooter');
+  if (!status || !footer) return;
+  const exam = state.listeningMock;
+  if (!exam) { status.innerHTML = ''; footer.innerHTML = ''; return; }
+  const items = getListeningMockItems();
+  const answered = items.filter(item => exam.answers[item.question.id]).length;
+  if (exam.submitted) {
+    const partScores = [1, 2, 3].map(part => items.filter(item => item.partData.part === part && exam.answers[item.question.id] === item.question.ans).length);
+    const score = partScores.reduce((total, value) => total + value, 0);
+    status.innerHTML = `<div id="listeningMockResult" role="status" class="p-5 sm:p-6 bg-blue-50 border border-blue-200 rounded-2xl space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div><p class="text-xs font-black uppercase tracking-wider text-blue-700">Kết quả thi thử Nghe</p><p class="text-3xl font-black text-slate-800 mt-1">${score}<span class="text-lg text-slate-500"> / 15</span></p></div>
+        <p class="text-xs text-slate-600">Đúng ${score} · Sai ${answered - score} · Bỏ trống ${15 - answered}</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2">${partScores.map((value, index) => `<div class="p-3 rounded-xl border border-blue-100 bg-white text-center"><p class="text-xs text-slate-500">Part ${index + 1}</p><p class="font-black text-blue-800">${value}/5</p></div>`).join('')}</div>
+      <p class="text-xs text-slate-600">Đáp án và giải thích đã được mở bên dưới từng câu.</p>
+    </div>`;
+    footer.innerHTML = `<div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3"><p class="text-sm font-bold text-slate-700">Đã nộp bài · ${score}/15 câu đúng</p><button type="button" onclick="startListeningMock()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Tạo đề mới</button></div>`;
+  } else {
+    status.innerHTML = `<div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3" role="status"><p class="text-sm font-bold text-slate-700">Đã trả lời ${answered}/15 câu</p><p class="text-xs text-slate-500">Có thể sửa lựa chọn trước khi nộp bài.</p></div>`;
+    footer.innerHTML = `<div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3"><div><p class="text-sm font-bold text-slate-700">Đã trả lời ${answered}/15 câu</p><p class="text-xs text-slate-500 mt-1">Câu bỏ trống được tính 0 điểm.</p></div><button type="button" id="submitListeningMockBtn" onclick="submitListeningMock()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Nộp bài</button></div>`;
+  }
+}
+
+function renderListeningMock() {
+  const content = document.getElementById('listeningMockContent');
+  if (!content) return;
+  const exam = state.listeningMock;
+  document.getElementById('listeningMockNewBtn').textContent = exam ? 'Đề ngẫu nhiên mới' : 'Tạo đề ngẫu nhiên';
+  if (!exam) {
+    content.innerHTML = `<div class="p-6 sm:p-10 text-center rounded-2xl border border-dashed border-blue-200 bg-blue-50/40 space-y-3"><h3 class="text-lg font-black text-slate-800">Sẵn sàng cho bài thi 15 câu?</h3><p class="text-sm text-slate-600 max-w-xl mx-auto">Part 1 chọn ngẫu nhiên 5 câu. Part 2 và Part 3 giữ nguyên theo cùng một Test từ KET 5–7.</p><p class="text-xs text-slate-500">Chỉ hiển thị điểm, đáp án và giải thích sau khi nộp bài.</p></div>`;
+  } else {
+    const items = getListeningMockItems();
+    content.innerHTML = `<div class="flex flex-wrap gap-2">${[1, 2, 3].map(part => `<button type="button" onclick="document.getElementById('listeningMockPart${part}').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded-xl border border-blue-200 bg-white text-blue-700 text-xs font-bold">Part ${part} · Câu ${(part - 1) * 5 + 1}–${part * 5}</button>`).join('')}</div>`
+      + [1, 2, 3].map(part => renderListeningMockPart(part, items.filter(item => item.partData.part === part))).join('');
+  }
+  renderListeningMockStatus();
 }
 
 function initListeningHub() {

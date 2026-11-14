@@ -5,7 +5,7 @@ _Last updated: 2026-11-14 | Agent: Codex_
 **Stack:** HTML5, Vanilla JS, Tailwind CSS (CDN), Local MP3 Audio Assets
 
 ## Now
-→ Feature: Full KET 5–7 Listening Practice Engine (12 Tests, 36 Parts, 180 Questions) | Status: Done
+→ Feature: KET 5–7 Listening Practice & Randomized Mock Exam | Status: Done
 → Details: current.md
 
 ## Links
@@ -20,4 +20,5 @@ _Last updated: 2026-11-14 | Agent: Codex_
 - Full Cambridge KET 5–7 listening runner supports Picture Choice (P1), Matching (P2), and Multiple Choice (P3) with immediate feedback, detailed Vietnamese explanations, `localStorage` persistence, and synchronized audio playback.
 - Theme uses white navigation and audio controls, a pale gray canvas, and a restrained blue accent.
 - A “Test tiếp theo” button below Part 3 advances through all 12 KET tests, preserves answers, pauses audio, and returns to Part 1; KET 7 Test 4 is the final test.
-- Section-wide reset controls clear Listening (12 KET tests), Writing (69 transformations plus all letter drafts), or Reading (25 signs), immediately without confirmation, with isolated storage updates.
+- Section-wide reset controls clear Listening (12 KET tests and the current mock exam), Writing (69 transformations plus all letter drafts), or Reading (25 signs), immediately without confirmation, with isolated storage updates.
+- “Thi thử Nghe (15 câu)” randomizes five Part 1 questions; Parts 2–3 retain one randomly selected Test. The current exam is saved separately in `tadr_listening_mock`; answers appear only after submission.

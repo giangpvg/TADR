@@ -1,4 +1,4 @@
-# Current Feature: KET 5–7 Listening Practice Engine (12 Tests, 36 Parts, 180 Questions)
+# Current Feature: KET 5–7 Listening Practice & Randomized Mock Exam
 _Last updated: 2026-11-14 | Agent: Codex_
 
 **Status:** Done
@@ -8,10 +8,19 @@ Integrate full Cambridge KET 5–7 listening practice (12 tests, 3 parts each, t
 **User Flow:** Chọn bộ KET (5, 6, 7) → Chọn Test (1, 2, 3, 4) → Hiển thị cả 3 Part (Part 1, 2, 3) nối tiếp nhau liên tục trên cùng trang → Nghe audio độc lập theo Part, trả lời câu hỏi và nhận kết quả/giải thích ngay lập tức → Xem tổng điểm 15 câu ở footer → Làm lại hoặc chuyển sang Test tiếp theo.
 
 ## Approach
+- **Listening mock exam (2026-11-14):**
+  - Added `listening_mock` navigation under Kiểm tra and a shortcut from Luyện nghe. Each exam has three Parts of five questions; no audio was added, as requested.
+  - Latest user requirement: only Part 1 samples individual questions across the 60-question pool. Parts 2 and 3 retain the original five-question order and share one randomly selected KET Test.
+  - A new exam excludes the immediately previous Part 1 questions and Part 2–3 source Test. Source questions, pictures, answers, and matching options remain unchanged.
+  - `state.listeningMock` stores source `questionIds`, editable `answers`, and `submitted`, persisted independently under `tadr_listening_mock`. Switching views or reloading preserves the current exam.
+  - Correctness/score/explanations appear only after submission. Submission locks answers and shows total score out of 15, per-Part scores, wrong answers, and blanks; new exams and submission do not prompt for confirmation.
+  - Reset toàn bộ phần Nghe also clears the mock session; practice Part/Test resets remain scoped to practice. The existing 75-minute exam and its history remain separate.
+  - Four browser regression checks in `tests/test_listening_mock.py` pass, covering 20 generations, source consistency, editing/persistence, mixed/all-correct/blank scores, submission locking, reset isolation, and mobile layout. Desktop/mobile screenshots reviewed; JavaScript syntax and source-data preservation verified.
+  - Feature specification and test command: `docs/features/listening-mock.md`.
 - **Section-wide resets (2026-11-14):**
   - The per-Test “Làm lại toàn bộ Test” button now smoothly scrolls to the page top after clearing the selected test, without confirmation; verified on KET 5/6 desktop and KET 7 mobile while retaining other tests.
   - Added reset controls to the Listening, Reading, sentence-transformation, and letter-writing headers; both Writing screens use the same reset action.
-  - `resetListeningPractice()` clears all 36 KET parts across 12 tests, pauses audio, and returns to KET 5 Test 1 Part 1.
+  - `resetListeningPractice()` clears all 36 KET parts across 12 tests and the current mock session, pauses audio, and returns to KET 5 Test 1 Part 1.
   - `resetWritingPractice()` clears all 69 transformation answers and numbered letter-draft storage keys, resets the category filter, and refreshes the first letter topic/editor/word count.
   - `resetReadingPractice()` clears all 25 sign answers across all five tests and resets the reading filter. Writing/Reading resets refresh global progress and dashboard statistics.
   - Each section-wide action resets immediately without confirmation and shows a success toast (updated per user request on 2026-11-14). Existing per-Part/per-Test Listening resets retain their immediate behavior. Other sections, vocabulary, schedule, flashcards, and exam history remain intact.
