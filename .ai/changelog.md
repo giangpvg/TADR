@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-12-08 | Codex | Shifted the desktop left intro group up 24px with a single scoped CSS rule, preserving typography, internal spacing, and mobile layout; verified no other HTML changes | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Hid the two avatar name captions with visibility hidden, preserving illustration geometry and layout; verified the HTML change is exactly one CSS declaration | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Removed forced line breaks in the intro question so text uses available card width and wraps naturally; verified two desktop lines, five widths without question overflow, and correct/wrong actions | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Restored original intro demo from `cd98af2` at user request after the compact layout was rejected; verified exact file equality and retained prior versions in Git history | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
