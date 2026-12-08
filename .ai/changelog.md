@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-12-08 | Codex | Increased progress and gate instruction text by 2px and the below-card note by 2px, including corresponding mobile font sizes; checked targeted CSS replacements and whitespace | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Removed the top-right BẢN DEMO badge and unused badge CSS; verified both text and selector are absent | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Shifted the desktop left intro group up 24px with a single scoped CSS rule, preserving typography, internal spacing, and mobile layout; verified no other HTML changes | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Hid the two avatar name captions with visibility hidden, preserving illustration geometry and layout; verified the HTML change is exactly one CSS declaration | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |

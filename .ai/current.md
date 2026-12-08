@@ -10,6 +10,7 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - User rejected the compact revision and requested the original design back. Original layout and spacing from `cd98af2` remain active. The question wraps naturally into two desktop lines. Latest request hides only the avatar name captions with `visibility:hidden`, preserving their layout space and all illustration positions and dimensions.
 - Desktop left intro group is shifted upward by 24px with a scoped transform; its typography and internal spacing remain unchanged. Mobile layout keeps its existing position.
 - Removed the top-right “BẢN DEMO” badge and its unused CSS at user request.
+- Increased the card footer progress/instruction text from 10px to 12px and the below-card note from 11px to 13px; mobile uses 11px and 12px respectively.
 - Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, a link to `./index.html`, and replay.
 - Reload resets the demo. No app storage is read or changed. This is a playful client-side gate, not authentication.
 
