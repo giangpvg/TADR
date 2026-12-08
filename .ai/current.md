@@ -7,7 +7,7 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - A playful opening question: “Linh và Hương có nói xấu nhau không?” User confirmed “Có chứ!” as the correct answer.
 - `intro-demo.html` contains all markup, styles, CSS illustrations, and JavaScript with no external dependencies.
 - Cream dotted-paper background, pink accents, friendship illustrations, and a ticket-style question card; desktop split layout and stacked mobile layout.
-- User rejected the compact revision and requested the original design back. Original layout, avatar name captions, and spacing from `cd98af2` remain active. Latest requested adjustment only removes forced line breaks in the question, allowing natural wrapping into two desktop lines to use the available card width.
+- User rejected the compact revision and requested the original design back. Original layout and spacing from `cd98af2` remain active. The question wraps naturally into two desktop lines. Latest request hides only the avatar name captions with `visibility:hidden`, preserving their layout space and all illustration positions and dimensions.
 - Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, a link to `./index.html`, and replay.
 - Reload resets the demo. No app storage is read or changed. This is a playful client-side gate, not authentication.
 

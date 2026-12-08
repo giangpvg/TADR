@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-12-08 | Codex | Hid the two avatar name captions with visibility hidden, preserving illustration geometry and layout; verified the HTML change is exactly one CSS declaration | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Removed forced line breaks in the intro question so text uses available card width and wraps naturally; verified two desktop lines, five widths without question overflow, and correct/wrong actions | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Restored original intro demo from `cd98af2` at user request after the compact layout was rejected; verified exact file equality and retained prior versions in Git history | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Removed avatar name captions and adapted intro demo to viewport height with compact phone/landscape layouts; confirmed no scrolling in initial, wrong-answer, and success states across 21 viewport sizes, retained answer/replay behavior, and reviewed screenshots | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
