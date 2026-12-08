@@ -9,6 +9,7 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - Cream dotted-paper background, pink accents, friendship illustrations, and a ticket-style question card; desktop split layout and stacked mobile layout.
 - User rejected the compact revision and requested the original design back. Original layout and spacing from `cd98af2` remain active. The question wraps naturally into two desktop lines. Latest request hides only the avatar name captions with `visibility:hidden`, preserving their layout space and all illustration positions and dimensions.
 - Desktop left intro group is shifted upward by 24px with a scoped transform; its typography and internal spacing remain unchanged. Mobile layout keeps its existing position.
+- Removed the top-right “BẢN DEMO” badge and its unused CSS at user request.
 - Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, a link to `./index.html`, and replay.
 - Reload resets the demo. No app storage is read or changed. This is a playful client-side gate, not authentication.
 
