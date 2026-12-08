@@ -42,8 +42,15 @@ class ListeningMockTests(unittest.TestCase):
         self.page.on('pageerror', lambda error: self.errors.append(str(error)))
         self.page.on('dialog', self.dismiss_dialog)
         self.page.goto(f'http://127.0.0.1:{self.server.server_port}', wait_until='networkidle')
+        self.unlock_intro()
         self.page.locator('#nav-listening_mock').click()
         self.page.locator('#listeningMockNewBtn').click()
+
+    def unlock_intro(self):
+        intro = self.page.frame_locator('#friendshipIntro')
+        intro.locator('[data-answer="yes"]').click()
+        intro.locator('.enter').click()
+        self.page.locator('#friendshipIntro').wait_for(state='detached')
 
     def dismiss_dialog(self, dialog):
         self.dialogs.append(dialog.message)
@@ -113,6 +120,7 @@ class ListeningMockTests(unittest.TestCase):
         self.page.evaluate("switchView('listening');switchView('listening_mock')")
         self.assertEqual(before, self.exam())
         self.page.reload(wait_until='networkidle')
+        self.unlock_intro()
         self.page.evaluate("switchView('listening_mock')")
         self.assertEqual(before, self.exam())
         for index in (0, 5, 10):
@@ -136,6 +144,7 @@ class ListeningMockTests(unittest.TestCase):
         self.page.evaluate('submitListeningMock()')
         self.assertEqual(submitted, self.exam())
         self.page.reload(wait_until='networkidle')
+        self.unlock_intro()
         self.page.evaluate("switchView('listening_mock')")
         self.assertEqual(submitted, self.exam())
         self.assertIn('Đúng 3 · Sai 3 · Bỏ trống 9', self.page.locator('#listeningMockResult').inner_text())
@@ -174,6 +183,7 @@ class ListeningMockTests(unittest.TestCase):
         self.assertEqual(self.page.locator('[data-listening-mock-question]').count(), 0)
         self.assertIn('Sẵn sàng', self.page.locator('#listeningMockContent').inner_text())
         self.page.reload(wait_until='networkidle')
+        self.unlock_intro()
         self.assertIsNone(self.exam())
 
 

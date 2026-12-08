@@ -200,6 +200,14 @@
       });
     });
 
+    document.querySelector('.enter').addEventListener('click', event => {
+      if (window.parent === window) return;
+      event.preventDefault();
+      if (!questionPanel.hidden) return;
+      const parentOrigin = window.location.origin === 'null' ? '*' : window.location.origin;
+      window.parent.postMessage({ type: 'tadr:intro-complete' }, parentOrigin);
+    });
+
     document.getElementById('replay').addEventListener('click', () => {
       window.clearTimeout(confettiTimer);
       confetti.replaceChildren();

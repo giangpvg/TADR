@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-12-08 | Codex | Integrated approved friendship intro into the main app using an isolated full-screen iframe and hidden/inert study wrapper; validated source/origin on entry, restored focus/scroll, guarded study keyboard shortcuts, preserved all question data, passed 3 intro integration and 4 Listening mock regression checks, and reviewed desktop/mobile screenshots | `./index.html`, `./intro-demo.html`, `./tests/test_intro_gate.py`, `./tests/test_listening_mock.py`, `./docs/features/friendship-intro.md`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/overview.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Increased progress and gate instruction text by 2px and the below-card note by 2px, including corresponding mobile font sizes; checked targeted CSS replacements and whitespace | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Removed the top-right BẢN DEMO badge and unused badge CSS; verified both text and selector are absent | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Shifted the desktop left intro group up 24px with a single scoped CSS rule, preserving typography, internal spacing, and mobile layout; verified no other HTML changes | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |

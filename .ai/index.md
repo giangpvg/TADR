@@ -5,7 +5,7 @@ _Last updated: 2026-12-08 | Agent: Codex_
 **Stack:** HTML5, Vanilla JS, Tailwind CSS (CDN), Local MP3 Audio Assets
 
 ## Now
-→ Feature: Friendship Intro Gate Demo | Status: In Review
+→ Feature: Friendship Intro Gate | Status: Done
 → Details: current.md
 
 ## Links
@@ -23,4 +23,4 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - Section-wide reset controls clear Listening (12 KET tests and the current mock exam), Writing (69 transformations plus all letter drafts), or Reading (25 signs), immediately without confirmation, with isolated storage updates.
 - “Thi thử Nghe (15 câu)” randomizes five Part 1 questions; Parts 2–3 independently select a source Test and retain each original five-question block. The current exam is saved separately in `tadr_listening_mock`; answers appear only after submission.
 
-- `intro-demo.html` is a standalone playful intro demo; “Có chứ!” unlocks a link to `index.html`. Main-app integration awaits user review.
+- `index.html` opens the approved `intro-demo.html` gate first. “Có chứ!” then “Vào web ôn B1” reveals the study app; reload asks again. See `docs/features/friendship-intro.md`.

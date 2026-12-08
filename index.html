@@ -155,6 +155,11 @@
       box-shadow: 0 0 4px rgba(0,0,0,0.3);
     }
 
+    body.intro-pending { overflow:hidden; }
+    #friendshipIntro { position:fixed; inset:0; z-index:1000; width:100%; height:100dvh; border:0; background:#f6f3eb; }
+    #studyApp { display:contents; }
+    #studyApp[hidden] { display:none; }
+
     /* Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--color-canvas); }
@@ -162,7 +167,10 @@
     ::-webkit-scrollbar-thumb:hover { background: #8b9eac; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex antialiased selection:bg-blue-600 selection:text-white">
+<body class="intro-pending bg-slate-50 text-slate-800 font-sans min-h-screen flex antialiased selection:bg-blue-600 selection:text-white">
+  <iframe id="friendshipIntro" src="./intro-demo.html" title="Trạm kiểm tra tình bạn — trả lời đúng để vào web"></iframe>
+  <div id="studyApp" hidden inert>
+
 
   <!-- ======================================================== -->
   <!-- 1. FIXED DESKTOP SIDEBAR                                 -->
@@ -300,7 +308,7 @@
   <!-- ======================================================== -->
   <!-- 3. MAIN CONTENT CONTAINER                                -->
   <!-- ======================================================== -->
-  <main id="mainContentArea" class="w-full ml-0 lg:ml-64 transition-all duration-300 min-h-screen flex flex-col pt-16 lg:pt-5 px-4 sm:px-6 lg:px-8 pb-36 max-w-7xl">
+  <main id="mainContentArea" tabindex="-1" class="w-full ml-0 lg:ml-64 transition-all duration-300 min-h-screen flex flex-col pt-16 lg:pt-5 px-4 sm:px-6 lg:px-8 pb-36 max-w-7xl">
     
     <!-- Top Corner Utility Bar -->
     <div class="hidden lg:flex items-center justify-between pb-3 mb-2 border-b border-slate-200/70 text-xs">
@@ -1409,6 +1417,8 @@ Thanks for your letter..." class="w-full p-4 border border-slate-300 rounded-xl 
     </div>
   </div>
 
+
+  </div>
 
   <!-- ======================================================== -->
   <!-- 6. ALL DATA & APPLICATION LOGIC                          -->
@@ -8256,6 +8266,22 @@ function renderPronunciation() {
   `).join('');
 }
 
+// The approved intro stays isolated from the study app's styles and controls.
+const friendshipIntro = document.getElementById('friendshipIntro');
+function enterStudyApp(event) {
+  if (event.source !== friendshipIntro.contentWindow || event.origin !== window.location.origin) return;
+  if (event.data?.type !== 'tadr:intro-complete') return;
+  const studyApp = document.getElementById('studyApp');
+  studyApp.hidden = false;
+  studyApp.inert = false;
+  document.body.classList.remove('intro-pending');
+  window.removeEventListener('message', enterStudyApp);
+  friendshipIntro.remove();
+  window.scrollTo(0, 0);
+  document.getElementById('mainContentArea').focus({ preventScroll: true });
+}
+window.addEventListener('message', enterStudyApp);
+
 // ==========================================
 // 16. GLOBAL STARTUP HOOK
 // ==========================================
@@ -8281,6 +8307,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation for Flashcards
   window.addEventListener('keydown', (e) => {
+    if (document.getElementById('studyApp').hidden) return;
     if (state.currentTab === 'vocab_bank' && state.fcMode === 'deck') {
       if (e.code === 'Space') {
         e.preventDefault();

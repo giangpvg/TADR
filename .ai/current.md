@@ -1,7 +1,7 @@
-# Current Work: Friendship Intro Gate Demo
+# Current Work: Friendship Intro Gate
 _Last updated: 2026-12-08 | Agent: Codex_
 
-**Status:** In Review — standalone demo complete; awaiting design review before integration.
+**Status:** Done — approved design integrated into the main web app.
 
 ## Goal and approach
 - A playful opening question: “Linh và Hương có nói xấu nhau không?” User confirmed “Có chứ!” as the correct answer.
@@ -11,15 +11,18 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - Desktop left intro group is shifted upward by 24px with a scoped transform; its typography and internal spacing remain unchanged. Mobile layout keeps its existing position.
 - Removed the top-right “BẢN DEMO” badge and its unused CSS at user request.
 - Increased the card footer progress/instruction text from 10px to 12px and the below-card note from 11px to 13px; mobile uses 11px and 12px respectively.
-- Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, a link to `./index.html`, and replay.
-- Reload resets the demo. No app storage is read or changed. This is a playful client-side gate, not authentication.
+- Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, entry, and replay. Embedded entry posts a completion message to the parent; standalone preview retains its `./index.html` link.
+- `index.html` displays the approved intro in a full-screen iframe. `#studyApp` is hidden and inert until the frame sends the completion message; the parent checks sender window and origin, reveals the app, removes the frame, restores scrolling, and focuses the main content. App keyboard shortcuts ignore input while gated.
+- Reload resets the gate. Intro completion is not persisted and does not alter study data. This is a playful client-side gate, not authentication.
 
 ## Validation and next steps
 - [x] Verified wrong/correct answers, repeated wrong feedback, keyboard activation/focus, replay/reload, destination link, reduced motion, and no JavaScript errors using Playwright with installed Chrome.
 - [x] Checked no horizontal overflow at 320/390/768/1024/1440 px and reviewed desktop/mobile screenshots under ignored `scratch/intro-demo-*.png`.
 - [x] Compact revision was tested across 21 viewport sizes, then reverted at user request. Confirmed restored HTML is byte-for-byte identical to the original tested demo in `cd98af2`.
 - [x] Latest question-only edit: verified two desktop lines, no question overflow at 320/390/768/1024/1440 px, and retained wrong/correct answer behavior.
-- [ ] User reviews the demo, then integrate the approved intro into `index.html`.
+- [x] User approved the design; integrated it into `index.html` and adapted all existing Listening mock browser checks to pass through the intro after loading/reloading.
+- [x] Three new integration checks and all four Listening mock regression checks pass; reviewed integrated desktop/mobile screenshots and verified the embedded APP_DATA is unchanged.
+- [x] Usage and test command documented in `docs/features/friendship-intro.md`.
 - Existing `viet_lai_cau.md` edits were present before this task and are unrelated.
 
 ---
