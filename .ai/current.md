@@ -7,13 +7,15 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - A playful opening question: “Linh và Hương có nói xấu nhau không?” User confirmed “Có chứ!” as the correct answer.
 - `intro-demo.html` contains all markup, styles, CSS illustrations, and JavaScript with no external dependencies.
 - Cream dotted-paper background, pink accents, friendship illustrations, and a ticket-style question card; desktop split layout and stacked mobile layout.
+- Avatar name captions were removed at user request. Viewport-aware spacing and compact layouts keep the initial, wrong-answer, and success screens visible without scrolling; smaller screens omit secondary decorative copy. Names remain in the question.
 - Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, a link to `./index.html`, and replay.
 - Reload resets the demo. No app storage is read or changed. This is a playful client-side gate, not authentication.
 
 ## Validation and next steps
 - [x] Verified wrong/correct answers, repeated wrong feedback, keyboard activation/focus, replay/reload, destination link, reduced motion, and no JavaScript errors using Playwright with installed Chrome.
 - [x] Checked no horizontal overflow at 320/390/768/1024/1440 px and reviewed desktop/mobile screenshots under ignored `scratch/intro-demo-*.png`.
-- [ ] User reviews the demo, then integrate the approved intro into `index.html`.
+- [x] 2026-12-08 revision: verified no horizontal or vertical scrolling across 21 viewport sizes (320×568 through 1920×1080, including short laptop windows and mobile landscape) in all three states; answer/replay and zero JS errors checked, desktop/mobile screenshots reviewed.
+- [ ] User reviews the revised demo, then integrate the approved intro into `index.html`.
 - Existing `viet_lai_cau.md` edits were present before this task and are unrelated.
 
 ---
