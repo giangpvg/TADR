@@ -7,7 +7,7 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - A playful opening question: “Linh và Hương có nói xấu nhau không?” User confirmed “Có chứ!” as the correct answer.
 - `intro-demo.html` contains all markup, styles, CSS illustrations, and JavaScript with no external dependencies.
 - Cream dotted-paper background, pink accents, friendship illustrations, and a ticket-style question card; desktop split layout and stacked mobile layout.
-- User rejected the compact revision and requested the original design back. Restored `intro-demo.html` exactly from commit `cd98af2`, including avatar name captions and original spacing; the compact no-scroll layout is no longer active.
+- User rejected the compact revision and requested the original design back. Original layout, avatar name captions, and spacing from `cd98af2` remain active. Latest requested adjustment only removes forced line breaks in the question, allowing natural wrapping into two desktop lines to use the available card width.
 - Wrong choices show rotating teasing feedback and allow retries. Correct choice reveals success, decorative confetti, a link to `./index.html`, and replay.
 - Reload resets the demo. No app storage is read or changed. This is a playful client-side gate, not authentication.
 
@@ -15,7 +15,8 @@ _Last updated: 2026-12-08 | Agent: Codex_
 - [x] Verified wrong/correct answers, repeated wrong feedback, keyboard activation/focus, replay/reload, destination link, reduced motion, and no JavaScript errors using Playwright with installed Chrome.
 - [x] Checked no horizontal overflow at 320/390/768/1024/1440 px and reviewed desktop/mobile screenshots under ignored `scratch/intro-demo-*.png`.
 - [x] Compact revision was tested across 21 viewport sizes, then reverted at user request. Confirmed restored HTML is byte-for-byte identical to the original tested demo in `cd98af2`.
-- [ ] User reviews the restored original demo, then integrate the approved intro into `index.html`.
+- [x] Latest question-only edit: verified two desktop lines, no question overflow at 320/390/768/1024/1440 px, and retained wrong/correct answer behavior.
+- [ ] User reviews the demo, then integrate the approved intro into `index.html`.
 - Existing `viet_lai_cau.md` edits were present before this task and are unrelated.
 
 ---

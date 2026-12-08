@@ -3,6 +3,7 @@ _Append only. Newest entries at the top._
 
 | Date | Agent | What changed | Files affected |
 |------|-------|-------------|----------------|
+| 2026-12-08 | Codex | Removed forced line breaks in the intro question so text uses available card width and wraps naturally; verified two desktop lines, five widths without question overflow, and correct/wrong actions | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Restored original intro demo from `cd98af2` at user request after the compact layout was rejected; verified exact file equality and retained prior versions in Git history | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Removed avatar name captions and adapted intro demo to viewport height with compact phone/landscape layouts; confirmed no scrolling in initial, wrong-answer, and success states across 21 viewport sizes, retained answer/replay behavior, and reviewed screenshots | `./intro-demo.html`, `./.ai/current.md`, `./.ai/changelog.md` |
 | 2026-12-08 | Codex | Created standalone friendship intro demo with user-confirmed “Có chứ!” answer, retry feedback, success/confetti, replay, and link to the B1 app; verified interaction, keyboard, reduced motion, five viewport widths, and screenshots. Main-app integration awaits user review | `./intro-demo.html`, `./.ai/index.md`, `./.ai/current.md`, `./.ai/changelog.md` |
