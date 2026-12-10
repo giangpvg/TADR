@@ -72,7 +72,6 @@
     .success p { font-size:13px; color:var(--muted); line-height:1.8; }
     .enter { display:flex; align-items:center; justify-content:space-between; text-decoration:none; margin-top:28px; padding:19px 22px; background:var(--red); color:white; border:1px solid var(--red); border-radius:4px; font-size:14px; font-weight:700; transition:background .2s,transform .2s; }
     .enter:hover { background:#862842; transform:translateY(-2px); }
-    .replay { margin-top:20px; border:0; padding:8px; background:none; color:var(--muted); text-decoration:underline; text-underline-offset:4px; font-size:11px; }
     .confetti { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
     .confetti i { position:absolute; width:8px; height:13px; top:-20px; left:var(--x); background:var(--c); animation:confetti 1.5s var(--delay) ease-in forwards; }
     footer { border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; gap:16px; color:var(--muted); font-size:10px; letter-spacing:.5px; }
@@ -135,9 +134,8 @@
             <div id="success-panel" class="success" hidden>
               <div class="success-seal" aria-hidden="true">✓</div>
               <h2 id="success-title" tabindex="-1">Đúng là người nhà!</h2>
-              <p>Hiểu đôi bạn này quá rồi đó.<br>Qua cửa rồi, giờ vào ôn B1 thôi nào.</p>
+              <p id="success-message">Hiểu đôi bạn này quá rồi đó.<br>Qua cửa rồi, giờ vào ôn B1 thôi nào.</p>
               <a class="enter" href="./index.html">Vào web ôn B1 <span aria-hidden="true">→</span></a>
-              <button class="replay" id="replay" type="button">Thử lại từ đầu</button>
             </div>
             <p class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
@@ -153,8 +151,14 @@
   <script>
     // Change to 'no' if “Không bao giờ!” should unlock the demo.
     const CORRECT_ANSWER = 'yes';
+    const MIN_NO_UNLOCK = 15;
+    const MAX_NO_UNLOCK = 20;
+    const DEFAULT_SUCCESS_TITLE = 'Đúng là người nhà!';
+    const DEFAULT_SUCCESS_MESSAGE = 'Hiểu đôi bạn này quá rồi đó.<br>Qua cửa rồi, giờ vào ôn B1 thôi nào.';
     const questionPanel = document.getElementById('question-panel');
     const successPanel = document.getElementById('success-panel');
+    const successTitle = document.getElementById('success-title');
+    const successMessage = document.getElementById('success-message');
     const feedback = document.getElementById('feedback');
     const gateStatus = document.getElementById('gate-status');
     const progress = document.getElementById('progress');
@@ -165,7 +169,24 @@
       'Cửa vẫn khóa nha. Một đáp án khác đang chờ bạn đó.'
     ];
     let wrongAttempts = 0;
+    let noUnlockThreshold = randomNoUnlockThreshold();
     let confettiTimer;
+
+    function randomNoUnlockThreshold() {
+      return MIN_NO_UNLOCK + Math.floor(Math.random() * (MAX_NO_UNLOCK - MIN_NO_UNLOCK + 1));
+    }
+
+    function unlockGate({ title = DEFAULT_SUCCESS_TITLE, message = DEFAULT_SUCCESS_MESSAGE, feedbackText = 'Chính xác! Cửa đã mở, mời bạn vào web.' } = {}) {
+      successTitle.textContent = title;
+      successMessage.innerHTML = message;
+      questionPanel.hidden = true;
+      successPanel.hidden = false;
+      feedback.textContent = feedbackText;
+      gateStatus.innerHTML = '<span class="dot"></span> Đã mở khóa';
+      progress.textContent = '1 / 1 câu đúng';
+      successTitle.focus();
+      celebrate();
+    }
 
     function celebrate() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -184,19 +205,22 @@
       button.addEventListener('click', () => {
         if (questionPanel.hidden) return;
         if (button.dataset.answer !== CORRECT_ANSWER) {
-          feedback.textContent = wrongReplies[wrongAttempts++ % wrongReplies.length];
+          wrongAttempts += 1;
+          if (wrongAttempts >= noUnlockThreshold) {
+            unlockGate({
+              title: 'Tình bạn này trong sáng như gương',
+              message: 'Thuyết phục quá rồi, cửa tự mở luôn.<br>Giờ vào ôn B1 thôi nào.',
+              feedbackText: 'Tình bạn này trong sáng như gương!'
+            });
+            return;
+          }
+          feedback.textContent = wrongReplies[(wrongAttempts - 1) % wrongReplies.length];
           button.classList.remove('is-wrong');
           void button.offsetWidth;
           button.classList.add('is-wrong');
           return;
         }
-        questionPanel.hidden = true;
-        successPanel.hidden = false;
-        feedback.textContent = 'Chính xác! Cửa đã mở, mời bạn vào web.';
-        gateStatus.innerHTML = '<span class="dot"></span> Đã mở khóa';
-        progress.textContent = '1 / 1 câu đúng';
-        document.getElementById('success-title').focus();
-        celebrate();
+        unlockGate();
       });
     });
 
@@ -206,19 +230,6 @@
       if (!questionPanel.hidden) return;
       const parentOrigin = window.location.origin === 'null' ? '*' : window.location.origin;
       window.parent.postMessage({ type: 'tadr:intro-complete' }, parentOrigin);
-    });
-
-    document.getElementById('replay').addEventListener('click', () => {
-      window.clearTimeout(confettiTimer);
-      confetti.replaceChildren();
-      successPanel.hidden = true;
-      questionPanel.hidden = false;
-      feedback.textContent = '';
-      gateStatus.innerHTML = '<span class="dot"></span> Đang khóa';
-      progress.textContent = '0 / 1 câu đúng';
-      wrongAttempts = 0;
-      document.querySelectorAll('.answer').forEach(button => button.classList.remove('is-wrong'));
-      document.querySelector('[data-answer]').focus();
     });
   </script>
 </body>

@@ -45,7 +45,7 @@ class IntroGateTests(unittest.TestCase):
         self.intro.locator('.enter').click()
         self.page.locator('#friendshipIntro').wait_for(state='detached')
 
-    def test_wrong_correct_replay_and_keyboard_handoff(self):
+    def test_wrong_correct_and_keyboard_handoff(self):
         self.assertTrue(self.page.locator('#studyApp').evaluate('(el) => el.hidden && el.inert'))
         self.assertFalse(self.page.locator('#mainContentArea').is_visible())
         self.page.evaluate("window.postMessage({type:'tadr:intro-complete'}, location.origin)")
@@ -58,10 +58,10 @@ class IntroGateTests(unittest.TestCase):
         self.intro.locator('[data-answer=yes]').focus()
         self.page.keyboard.press('Enter')
         self.assertTrue(self.intro.locator('#success-panel').is_visible())
+        self.assertEqual(self.intro.locator('#replay').count(), 0)
         self.assertTrue(self.page.locator('#studyApp').evaluate('(el) => el.hidden'))
-        self.intro.locator('#replay').click()
-        self.assertTrue(self.intro.locator('#question-panel').is_visible())
-        self.enter_app()
+        self.intro.locator('.enter').click()
+        self.page.locator('#friendshipIntro').wait_for(state='detached')
         self.assertTrue(self.page.locator('#studyApp').evaluate('(el) => !el.hidden && !el.inert'))
         self.assertTrue(self.page.locator('#mainContentArea').is_visible())
         self.assertTrue(self.page.locator('#mainContentArea').evaluate('(el) => el === document.activeElement'))
@@ -92,6 +92,25 @@ class IntroGateTests(unittest.TestCase):
         self.enter_app()
         self.assertLess(self.page.locator('#mainContentArea').bounding_box()['x'], 50)
         self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+
+    def test_persistent_no_unlocks_between_15_and_20_clicks(self):
+        no_btn = self.intro.locator('[data-answer=no]')
+        clicks = 0
+        for _ in range(14):
+            no_btn.click()
+            clicks += 1
+            self.assertTrue(self.intro.locator('#question-panel').is_visible())
+            self.assertFalse(self.intro.locator('#success-panel').is_visible())
+        while self.intro.locator('#question-panel').is_visible() and clicks < 20:
+            no_btn.click()
+            clicks += 1
+        self.assertGreaterEqual(clicks, 15)
+        self.assertLessEqual(clicks, 20)
+        self.assertTrue(self.intro.locator('#success-panel').is_visible())
+        self.assertEqual(self.intro.locator('#success-title').inner_text(), 'Tình bạn này trong sáng như gương')
+        self.intro.locator('.enter').click()
+        self.page.locator('#friendshipIntro').wait_for(state='detached')
+        self.assertTrue(self.page.locator('#studyApp').evaluate('(el) => !el.hidden && !el.inert'))
 
 
 if __name__ == '__main__':
